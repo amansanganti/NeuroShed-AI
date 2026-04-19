@@ -1,0 +1,686 @@
+{
+  "updated_at": 1776589480.730491,
+  "cycle": 339,
+  "demo_mode": true,
+  "dry_run": true,
+  "execution_mode": "Dry-run / simulated",
+  "intent": "Browsing",
+  "confidence": 92,
+  "scores": {
+    "Browsing": 92,
+    "Media": 31,
+    "Gaming": 2,
+    "Coding": 1,
+    "Meeting": 1,
+    "Productivity": 1
+  },
+  "analysis": {
+    "intent": "Browsing",
+    "confidence": 92,
+    "scores": {
+      "Browsing": 92,
+      "Media": 31,
+      "Gaming": 2,
+      "Coding": 1,
+      "Meeting": 1,
+      "Productivity": 1
+    },
+    "tokens": [
+      "google",
+      "chrome",
+      "google",
+      "chrome",
+      "helper",
+      "google",
+      "chrome",
+      "helper",
+      "renderer",
+      "backupd",
+      "spotify",
+      "google",
+      "chrome",
+      "google",
+      "chrome",
+      "helper",
+      "google",
+      "chrome",
+      "helper",
+      "renderer",
+      "backupd",
+      "spotify",
+      "google",
+      "chrome",
+      "google",
+      "chrome",
+      "google",
+      "chrome",
+      "google",
+      "chrome",
+      "google",
+      "chrome",
+      "google",
+      "chrome",
+      "google",
+      "chrome"
+    ],
+    "signals": {
+      "ml_scores": {
+        "Coding": 14,
+        "Gaming": 11,
+        "Meeting": 16,
+        "Media": 19,
+        "Productivity": 12,
+        "Browsing": 28
+      },
+      "behavior_scores": {
+        "Coding": 1,
+        "Gaming": 1,
+        "Meeting": 1,
+        "Media": 1,
+        "Productivity": 1,
+        "Browsing": 99
+      },
+      "heuristic_scores": {
+        "Coding": 1,
+        "Gaming": 1,
+        "Meeting": 1,
+        "Media": 56,
+        "Productivity": 1,
+        "Browsing": 100
+      },
+      "priority_bias": {
+        "Coding": 3,
+        "Gaming": 8,
+        "Meeting": 0,
+        "Media": -4,
+        "Productivity": 0,
+        "Browsing": 0
+      },
+      "temporal_scores": {
+        "Coding": 0,
+        "Gaming": 0,
+        "Meeting": 0,
+        "Media": 0,
+        "Productivity": 0,
+        "Browsing": 60
+      },
+      "resource_pressure": "medium",
+      "recent_intents": [
+        "Media",
+        "Browsing",
+        "Meeting",
+        "Browsing",
+        "Browsing",
+        "Browsing",
+        "Browsing",
+        "Browsing"
+      ],
+      "used_rule_fallback": true,
+      "ml_top_probability": 0.28,
+      "ml_confidence_threshold": 0.55
+    },
+    "recommendations": {
+      "focus_mode": false,
+      "zero_lag": false,
+      "adaptive_aggression": 1,
+      "active_window_hint": "google chrome"
+    }
+  },
+  "actions": [],
+  "feedback": {
+    "timestamp": 1776586201.5402648,
+    "enabled": true,
+    "result": "improved",
+    "outcome": "improved",
+    "summary": "Load dropped after scheduling: sampled CPU 82.9% -> 21.4% and memory 74.8% -> 74.0%. Focus CPU 107.4% -> 98.3%.",
+    "predicted_intent": "Coding",
+    "effective_intent": "Coding",
+    "confidence": 92,
+    "active_app": "Google Chrome",
+    "matched_processes": [
+      "google chrome",
+      "google chrome helper",
+      "google chrome helper (renderer)"
+    ],
+    "focus_app": "google chrome",
+    "previous_priority_level": "below",
+    "before": {
+      "cpu_total": 31.8,
+      "ram_percent": 74.8,
+      "focus_cpu_percent": 107.4,
+      "focus_memory_mb": 3227.6
+    },
+    "after": {
+      "cpu_total": 11.5,
+      "ram_percent": 73.9,
+      "focus_cpu_percent": 98.3,
+      "focus_memory_mb": 3262.7
+    },
+    "delta": {
+      "cpu_total": -20.3,
+      "focus_cpu_percent": -9.1,
+      "focus_memory_mb": 35.1
+    },
+    "performance": {
+      "before": {
+        "cpu": 82.9,
+        "memory": 74.8
+      },
+      "after": {
+        "cpu": 21.4,
+        "memory": 74.0
+      },
+      "delta": {
+        "cpu": -61.5,
+        "memory": -0.8
+      },
+      "result": "improved"
+    },
+    "adaptive_aggression": 0,
+    "ml_recommended_aggression": 1,
+    "adaptive_weights": {
+      "process_cpu": 0.1714,
+      "intent_weight": 0.2435,
+      "history_score": 0.2769,
+      "system_load": 0.3081
+    }
+  },
+  "performance_comparison": {
+    "rows": [
+      {
+        "metric": "CPU %",
+        "before": 82.9,
+        "after": 21.4,
+        "unit": "%",
+        "source": "measured"
+      },
+      {
+        "metric": "Response Time",
+        "before": 202.2,
+        "after": 79.9,
+        "unit": "ms",
+        "source": "estimated_proxy"
+      },
+      {
+        "metric": "FPS",
+        "before": 49.1,
+        "after": 56.4,
+        "unit": "fps",
+        "source": "estimated_ui_fps"
+      }
+    ],
+    "estimated_metrics": [
+      "Response Time",
+      "FPS"
+    ],
+    "mode_label": "Dry-run / simulated",
+    "comparison_ready": true
+  },
+  "safety": {
+    "safe_mode_enabled": true,
+    "assessment": {
+      "risk": "low",
+      "reasons": [],
+      "allow_zero_lag_suspend": true,
+      "max_actions": 12,
+      "max_zero_lag_suspends": 5
+    },
+    "protected_processes": {
+      "always_protected_names": [
+        "audio",
+        "csrss.exe",
+        "idle",
+        "kernel_task",
+        "launchd",
+        "neurosched",
+        "registry",
+        "sandbox",
+        "services.exe",
+        "smss.exe",
+        "svchost.exe",
+        "system",
+        "system idle process",
+        "vtencoder",
+        "wininit.exe",
+        "winlogon.exe"
+      ],
+      "protected_name_count": 16,
+      "protected_patterns": [
+        "activity monitor",
+        "audio",
+        "bluetooth",
+        "controlcenter",
+        "coreaudiod",
+        "flask",
+        "iterm",
+        "loginwindow",
+        "python",
+        "sandbox",
+        "taskmgr",
+        "terminal",
+        "vtencoder",
+        "windowserver"
+      ],
+      "protected_pattern_count": 14
+    },
+    "suspended_processes": {}
+  },
+  "controls": {
+    "focus_mode_enabled": false,
+    "zero_lag_enabled": false
+  },
+  "explanation": {
+    "decision_system": "Context-aware decision system",
+    "inference": "Behavior-based inference with heuristic guardrails",
+    "mode": "Dry-run / simulated"
+  },
+  "snapshot": {
+    "cpu_total": 31.8,
+    "ram_percent": 74.8,
+    "gpu_percent": 0.0,
+    "cpu_temp": "N/A",
+    "active_window": "Google Chrome",
+    "top_procs": [
+      {
+        "pid": 5391,
+        "name": "google chrome",
+        "cpu": 35.8,
+        "ram_mb": 1613.8,
+        "nice": 0,
+        "status": "running",
+        "username": "demo"
+      },
+      {
+        "pid": 5392,
+        "name": "google chrome helper",
+        "cpu": 35.8,
+        "ram_mb": 1613.8,
+        "nice": 0,
+        "status": "running",
+        "username": "demo"
+      },
+      {
+        "pid": 5393,
+        "name": "google chrome helper (renderer)",
+        "cpu": 35.8,
+        "ram_mb": 128.0,
+        "nice": 0,
+        "status": "running",
+        "username": "demo"
+      },
+      {
+        "pid": 3330,
+        "name": "backupd",
+        "cpu": 2.0,
+        "ram_mb": 180.0,
+        "nice": 0,
+        "status": "sleeping",
+        "username": "demo"
+      },
+      {
+        "pid": 3331,
+        "name": "spotify",
+        "cpu": 1.2,
+        "ram_mb": 220.0,
+        "nice": 0,
+        "status": "sleeping",
+        "username": "demo"
+      }
+    ],
+    "history": [
+      {
+        "timestamp": 1776579444.212225,
+        "cpu_total": 0.0,
+        "ram_percent": 73.6,
+        "gpu_percent": 0.0,
+        "cpu_temp": "N/A"
+      },
+      {
+        "timestamp": 1776579462.283911,
+        "cpu_total": 16.9,
+        "ram_percent": 74.9,
+        "gpu_percent": 0.0,
+        "cpu_temp": "N/A"
+      },
+      {
+        "timestamp": 1776579480.34978,
+        "cpu_total": 16.0,
+        "ram_percent": 74.8,
+        "gpu_percent": 0.0,
+        "cpu_temp": "N/A"
+      },
+      {
+        "timestamp": 1776579498.4397,
+        "cpu_total": 44.8,
+        "ram_percent": 77.8,
+        "gpu_percent": 0.0,
+        "cpu_temp": "N/A"
+      },
+      {
+        "timestamp": 1776579516.291362,
+        "cpu_total": 25.5,
+        "ram_percent": 79.1,
+        "gpu_percent": 0.0,
+        "cpu_temp": "N/A"
+      },
+      {
+        "timestamp": 1776579534.288424,
+        "cpu_total": 27.1,
+        "ram_percent": 78.8,
+        "gpu_percent": 0.0,
+        "cpu_temp": "N/A"
+      },
+      {
+        "timestamp": 1776579552.338408,
+        "cpu_total": 19.3,
+        "ram_percent": 79.1,
+        "gpu_percent": 0.0,
+        "cpu_temp": "N/A"
+      },
+      {
+        "timestamp": 1776582035.54429,
+        "cpu_total": 0.0,
+        "ram_percent": 77.9,
+        "gpu_percent": 0.0,
+        "cpu_temp": "N/A"
+      },
+      {
+        "timestamp": 1776582053.24405,
+        "cpu_total": 0.0,
+        "ram_percent": 76.6,
+        "gpu_percent": 0.0,
+        "cpu_temp": "N/A"
+      },
+      {
+        "timestamp": 1776582071.2365692,
+        "cpu_total": 0.0,
+        "ram_percent": 77.2,
+        "gpu_percent": 0.0,
+        "cpu_temp": "N/A"
+      },
+      {
+        "timestamp": 1776582089.179051,
+        "cpu_total": 28.9,
+        "ram_percent": 74.3,
+        "gpu_percent": 0.0,
+        "cpu_temp": "N/A"
+      },
+      {
+        "timestamp": 1776582107.27519,
+        "cpu_total": 16.2,
+        "ram_percent": 74.9,
+        "gpu_percent": 0.0,
+        "cpu_temp": "N/A"
+      },
+      {
+        "timestamp": 1776582125.295166,
+        "cpu_total": 15.8,
+        "ram_percent": 75.6,
+        "gpu_percent": 0.0,
+        "cpu_temp": "N/A"
+      },
+      {
+        "timestamp": 1776582143.328227,
+        "cpu_total": 18.9,
+        "ram_percent": 71.4,
+        "gpu_percent": 0.0,
+        "cpu_temp": "N/A"
+      },
+      {
+        "timestamp": 1776582161.22283,
+        "cpu_total": 20.9,
+        "ram_percent": 72.9,
+        "gpu_percent": 0.0,
+        "cpu_temp": "N/A"
+      },
+      {
+        "timestamp": 1776582179.175362,
+        "cpu_total": 11.7,
+        "ram_percent": 71.2,
+        "gpu_percent": 0.0,
+        "cpu_temp": "N/A"
+      },
+      {
+        "timestamp": 1776582197.168465,
+        "cpu_total": 22.1,
+        "ram_percent": 69.8,
+        "gpu_percent": 0.0,
+        "cpu_temp": "N/A"
+      },
+      {
+        "timestamp": 1776584529.363203,
+        "cpu_total": 0.0,
+        "ram_percent": 77.4,
+        "gpu_percent": 0.0,
+        "cpu_temp": "N/A"
+      },
+      {
+        "timestamp": 1776584547.273691,
+        "cpu_total": 0.0,
+        "ram_percent": 77.3,
+        "gpu_percent": 0.0,
+        "cpu_temp": "N/A"
+      },
+      {
+        "timestamp": 1776586201.5402648,
+        "cpu_total": 31.8,
+        "ram_percent": 74.8,
+        "gpu_percent": 0.0,
+        "cpu_temp": "N/A"
+      }
+    ]
+  },
+  "trend": [
+    {
+      "timestamp": 1776582107.27519,
+      "cycle": 1776582107,
+      "cpu_before": 18.4,
+      "cpu_after": 15.3,
+      "ram_before": 74.9,
+      "ram_after": 74.5,
+      "focus_cpu_delta": -100.0,
+      "confidence": 92
+    },
+    {
+      "timestamp": 1776582125.295166,
+      "cycle": 1776582125,
+      "cpu_before": 15.2,
+      "cpu_after": 0.0,
+      "ram_before": 75.7,
+      "ram_after": 74.9,
+      "focus_cpu_delta": 9.0,
+      "confidence": 92
+    },
+    {
+      "timestamp": 1776582143.328227,
+      "cycle": 1776582143,
+      "cpu_before": 14.6,
+      "cpu_after": 12.3,
+      "ram_before": 71.4,
+      "ram_after": 74.4,
+      "focus_cpu_delta": -100.0,
+      "confidence": 92
+    },
+    {
+      "timestamp": 1776582161.22283,
+      "cycle": 1776582161,
+      "cpu_before": 11.7,
+      "cpu_after": 9.4,
+      "ram_before": 73.0,
+      "ram_after": 72.3,
+      "focus_cpu_delta": -100.0,
+      "confidence": 92
+    },
+    {
+      "timestamp": 1776582179.175362,
+      "cycle": 1776582179,
+      "cpu_before": 12.9,
+      "cpu_after": 27.7,
+      "ram_before": 71.1,
+      "ram_after": 69.5,
+      "focus_cpu_delta": -100.0,
+      "confidence": 92
+    },
+    {
+      "timestamp": 1776582197.168465,
+      "cycle": 1776582197,
+      "cpu_before": 10.8,
+      "cpu_after": 18.4,
+      "ram_before": 70.3,
+      "ram_after": 70.5,
+      "focus_cpu_delta": 21.5,
+      "confidence": 92
+    },
+    {
+      "timestamp": 1776584529.363203,
+      "cycle": 1776584529,
+      "cpu_before": 25.2,
+      "cpu_after": 14.6,
+      "ram_before": 77.4,
+      "ram_after": 75.6,
+      "focus_cpu_delta": -0.5,
+      "confidence": 92
+    },
+    {
+      "timestamp": 1776584547.273691,
+      "cycle": 1776584547,
+      "cpu_before": 14.6,
+      "cpu_after": 21.4,
+      "ram_before": 76.9,
+      "ram_after": 76.6,
+      "focus_cpu_delta": 0.8,
+      "confidence": 92
+    },
+    {
+      "timestamp": 1776586201.5402648,
+      "cycle": 1776586201,
+      "cpu_before": 82.9,
+      "cpu_after": 21.4,
+      "ram_before": 74.8,
+      "ram_after": 74.0,
+      "focus_cpu_delta": -9.1,
+      "confidence": 92
+    },
+    {
+      "timestamp": 1776586219.420633,
+      "cycle": 1776586219,
+      "cpu_before": 21.4,
+      "cpu_after": 15.6,
+      "ram_before": 75.4,
+      "ram_after": 75.6,
+      "focus_cpu_delta": 12.6,
+      "confidence": 92
+    },
+    {
+      "timestamp": 1776586237.352297,
+      "cycle": 1776586237,
+      "cpu_before": 12.7,
+      "cpu_after": 14.5,
+      "ram_before": 75.7,
+      "ram_after": 74.4,
+      "focus_cpu_delta": 11.3,
+      "confidence": 92
+    },
+    {
+      "timestamp": 1776586255.3927581,
+      "cycle": 1776586255,
+      "cpu_before": 13.7,
+      "cpu_after": 12.1,
+      "ram_before": 74.7,
+      "ram_after": 74.7,
+      "focus_cpu_delta": -14.4,
+      "confidence": 92
+    },
+    {
+      "timestamp": 1776586273.316121,
+      "cycle": 1776586273,
+      "cpu_before": 27.9,
+      "cpu_after": 21.4,
+      "ram_before": 75.5,
+      "ram_after": 74.2,
+      "focus_cpu_delta": -10.0,
+      "confidence": 92
+    },
+    {
+      "timestamp": 1776586291.3966742,
+      "cycle": 1776586291,
+      "cpu_before": 21.4,
+      "cpu_after": 14.4,
+      "ram_before": 74.9,
+      "ram_after": 76.7,
+      "focus_cpu_delta": 4.8,
+      "confidence": 92
+    },
+    {
+      "timestamp": 1776586309.343267,
+      "cycle": 1776586309,
+      "cpu_before": 27.6,
+      "cpu_after": 23.6,
+      "ram_before": 76.1,
+      "ram_after": 77.5,
+      "focus_cpu_delta": 15.3,
+      "confidence": 92
+    },
+    {
+      "timestamp": 1776586327.555957,
+      "cycle": 1776586327,
+      "cpu_before": 11.8,
+      "cpu_after": 18.6,
+      "ram_before": 73.8,
+      "ram_after": 77.7,
+      "focus_cpu_delta": 3.1,
+      "confidence": 92
+    },
+    {
+      "timestamp": 1776586345.322616,
+      "cycle": 1776586345,
+      "cpu_before": 24.1,
+      "cpu_after": 11.9,
+      "ram_before": 76.7,
+      "ram_after": 76.1,
+      "focus_cpu_delta": -3.4,
+      "confidence": 92
+    },
+    {
+      "timestamp": 1776586363.339802,
+      "cycle": 1776586363,
+      "cpu_before": 15.2,
+      "cpu_after": 13.1,
+      "ram_before": 79.5,
+      "ram_after": 77.8,
+      "focus_cpu_delta": -37.3,
+      "confidence": 92
+    },
+    {
+      "timestamp": 1776586379.166077,
+      "cycle": 1776586379,
+      "cpu_before": 100.0,
+      "cpu_after": 22.6,
+      "ram_before": 73.1,
+      "ram_after": 75.9,
+      "focus_cpu_delta": -6.1,
+      "confidence": 92
+    },
+    {
+      "timestamp": 1776586396.4021811,
+      "cycle": 1776586396,
+      "cpu_before": 11.8,
+      "cpu_after": 10.0,
+      "ram_before": 76.2,
+      "ram_after": 76.5,
+      "focus_cpu_delta": -100.0,
+      "confidence": 92
+    }
+  ],
+  "history_summary": {
+    "cycles": 50,
+    "avg_cpu_reduction": 2.9,
+    "avg_focus_delta": -5.5
+  },
+  "accuracy": {
+    "available": true,
+    "samples": 100,
+    "folds": 5,
+    "accuracy_pct": 64.0
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "intent_rules": {
+    "Gaming": {
+      "valorant|csgo|cs2|minecraft|fortnite|league|gta|steam_api|gameoverlay": "high",
+      "discord": "above",
+      "chrome|firefox|edge|brave|opera": "idle",
+      "torrent|backup|update|antivirus|onedrive|dropbox": "idle",
+      "steam(?!_api|web)": "below"
+    },
+    "Meeting": {
+      "zoom|teams|webex|skype|whereby|jitsi": "high",
+      "chrome|firefox|edge": "above",
+      "slack": "normal",
+      "spotify|music|vlc|mpv": "idle",
+      "torrent|backup|update|onedrive|dropbox": "idle",
+      "steam|game|valorant|minecraft": "idle"
+    },
+    "Coding": {
+      "code|vscode|vscodium|intellij|pycharm|webstorm|xcode": "high",
+      "node|npm|npx|webpack|vite|gulp|grunt": "high",
+      "python|python3|java\\b|javac|gcc|g\\+\\+|make\\b|cmake": "high",
+      "git\\b|git\\.exe": "above",
+      "terminal|konsole|bash|zsh|cmd|powershell": "above",
+      "docker|postgres|mysql|mongod|redis": "above",
+      "chrome|firefox|edge": "normal",
+      "slack|discord|teams": "below",
+      "spotify|music|vlc": "below",
+      "torrent|backup|update|onedrive": "idle"
+    },
+    "Media": {
+      "vlc|mpv|mplayer|plex|jellyfin|kodi": "high",
+      "spotify|spotifyd": "high",
+      "obs|obs-studio|obs64": "high",
+      "chrome|firefox|edge": "above",
+      "discord|slack": "normal",
+      "torrent|backup|update|antivirus": "idle",
+      "steam(?!_api)|game": "below"
+    },
+    "Browsing": {
+      "chrome|chromium|firefox|edge|brave|safari|opera": "above",
+      "slack|discord": "normal",
+      "torrent|backup|update": "idle"
+    },
+    "Productivity": {
+      "notion|obsidian|word|winword|excel|powerpoint|libreoffice": "high",
+      "figma|photoshop|illustrator|lightroom": "high",
+      "chrome|firefox|edge": "above",
+      "slack|teams": "normal",
+      "torrent|backup|update": "idle"
+    }
+  },
+  "ram_limits": {
+    "Gaming": {
+      "chrome": 800,
+      "firefox": 800,
+      "slack": 300,
+      "spotify": 200
+    },
+    "Meeting": {
+      "spotify": 250,
+      "steam": 300,
+      "torrent": 100
+    },
+    "Coding": {
+      "spotify": 250,
+      "slack": 350,
+      "discord": 300
+    },
+    "Media": {
+      "steam": 300,
+      "torrent": 100
+    },
+    "Browsing": {},
+    "Productivity": {
+      "steam": 300,
+      "torrent": 100,
+      "spotify": 250
+    }
+  }
+}

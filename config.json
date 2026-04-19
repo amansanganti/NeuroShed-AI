@@ -1,0 +1,31 @@
+{
+  "gaming": {"priority": "high"},
+  "coding": {"priority": "medium"},
+  "entertainment": {"priority": "low"},
+  "priority_scoring": {
+    "weights": {
+      "process_cpu": 0.45,
+      "intent_weight": 0.25,
+      "history_score": 0.15,
+      "system_load": 0.15
+    },
+    "thresholds": {
+      "high": 65.0,
+      "medium": 35.0
+    },
+    "intent_weights": {
+      "high": 90.0,
+      "above": 75.0,
+      "normal": 50.0,
+      "below": 25.0,
+      "idle": 10.0
+    },
+    "history_weights": {
+      "improved": 80.0,
+      "stable": 55.0,
+      "no_change": 50.0,
+      "no_feedback": 45.0,
+      "regressed": 20.0
+    }
+  }
+}

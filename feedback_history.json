@@ -1,0 +1,2881 @@
+[
+  {
+    "timestamp": 1776596385.399432,
+    "enabled": true,
+    "result": "improved",
+    "outcome": "improved",
+    "summary": "Load dropped after scheduling: sampled CPU 99.0% -> 8.5% and memory 71.3% -> 71.1%. Focus CPU 999.9% -> 124.1%.",
+    "predicted_intent": "Coding",
+    "effective_intent": "Coding",
+    "confidence": 92,
+    "active_app": "Electron",
+    "matched_processes": [
+      "electron"
+    ],
+    "focus_app": "electron",
+    "previous_priority_level": "idle",
+    "before": {
+      "cpu_total": 97.3,
+      "ram_percent": 71.3,
+      "focus_cpu_percent": 999.9,
+      "focus_memory_mb": 811.1
+    },
+    "after": {
+      "cpu_total": 0.0,
+      "ram_percent": 71.0,
+      "focus_cpu_percent": 124.1,
+      "focus_memory_mb": 699.4
+    },
+    "delta": {
+      "cpu_total": -97.3,
+      "focus_cpu_percent": -100.0,
+      "focus_memory_mb": -111.7
+    },
+    "performance": {
+      "before": {
+        "cpu": 99.0,
+        "memory": 71.3
+      },
+      "after": {
+        "cpu": 8.5,
+        "memory": 71.1
+      },
+      "delta": {
+        "cpu": -90.5,
+        "memory": -0.2
+      },
+      "result": "improved"
+    },
+    "adaptive_aggression": 0,
+    "ml_recommended_aggression": 0,
+    "adaptive_weights": {
+      "process_cpu": 0.5208,
+      "intent_weight": 0.3829,
+      "history_score": 0.0481,
+      "system_load": 0.0481
+    }
+  },
+  {
+    "timestamp": 1776596501.9475808,
+    "enabled": true,
+    "result": "improved",
+    "outcome": "improved",
+    "summary": "Load dropped after scheduling: sampled CPU 34.7% -> 19.9% and memory 76.7% -> 71.3%. Focus CPU 175.0% -> 104.8%.",
+    "predicted_intent": "Coding",
+    "effective_intent": "Coding",
+    "confidence": 92,
+    "active_app": "Google Chrome",
+    "matched_processes": [
+      "google chrome",
+      "google chrome helper",
+      "google chrome helper (renderer)"
+    ],
+    "focus_app": "google chrome",
+    "previous_priority_level": "below",
+    "before": {
+      "cpu_total": 44.1,
+      "ram_percent": 76.7,
+      "focus_cpu_percent": 175.0,
+      "focus_memory_mb": 4527.6
+    },
+    "after": {
+      "cpu_total": 22.1,
+      "ram_percent": 71.3,
+      "focus_cpu_percent": 104.8,
+      "focus_memory_mb": 4439.4
+    },
+    "delta": {
+      "cpu_total": -22.0,
+      "focus_cpu_percent": -70.2,
+      "focus_memory_mb": -88.2
+    },
+    "performance": {
+      "before": {
+        "cpu": 34.7,
+        "memory": 76.7
+      },
+      "after": {
+        "cpu": 19.9,
+        "memory": 71.3
+      },
+      "delta": {
+        "cpu": -14.8,
+        "memory": -5.4
+      },
+      "result": "improved"
+    },
+    "adaptive_aggression": 0,
+    "ml_recommended_aggression": 0,
+    "adaptive_weights": {
+      "process_cpu": 0.5205,
+      "intent_weight": 0.3829,
+      "history_score": 0.0483,
+      "system_load": 0.0483
+    }
+  },
+  {
+    "timestamp": 1776596517.476869,
+    "enabled": true,
+    "result": "improved",
+    "outcome": "improved",
+    "summary": "Load dropped after scheduling: sampled CPU 100.0% -> 9.4% and memory 71.4% -> 70.9%. Focus CPU 399.7% -> 99.3%.",
+    "predicted_intent": "Coding",
+    "effective_intent": "Coding",
+    "confidence": 92,
+    "active_app": "Google Chrome",
+    "matched_processes": [
+      "google chrome",
+      "google chrome helper",
+      "google chrome helper (renderer)"
+    ],
+    "focus_app": "google chrome",
+    "previous_priority_level": "idle",
+    "before": {
+      "cpu_total": 98.3,
+      "ram_percent": 71.4,
+      "focus_cpu_percent": 399.7,
+      "focus_memory_mb": 4445.0
+    },
+    "after": {
+      "cpu_total": 0.0,
+      "ram_percent": 71.0,
+      "focus_cpu_percent": 99.3,
+      "focus_memory_mb": 4390.1
+    },
+    "delta": {
+      "cpu_total": -98.3,
+      "focus_cpu_percent": -100.0,
+      "focus_memory_mb": -54.9
+    },
+    "performance": {
+      "before": {
+        "cpu": 100.0,
+        "memory": 71.4
+      },
+      "after": {
+        "cpu": 9.4,
+        "memory": 70.9
+      },
+      "delta": {
+        "cpu": -90.6,
+        "memory": -0.5
+      },
+      "result": "improved"
+    },
+    "adaptive_aggression": 0,
+    "ml_recommended_aggression": 0,
+    "adaptive_weights": {
+      "process_cpu": 0.5205,
+      "intent_weight": 0.3832,
+      "history_score": 0.0482,
+      "system_load": 0.0482
+    }
+  },
+  {
+    "timestamp": 1776596533.014622,
+    "enabled": true,
+    "result": "improved",
+    "outcome": "improved",
+    "summary": "Load dropped after scheduling: sampled CPU 98.6% -> 12.2% and memory 71.6% -> 71.1%. Focus CPU 91.9% -> 114.8%.",
+    "predicted_intent": "Coding",
+    "effective_intent": "Coding",
+    "confidence": 92,
+    "active_app": "Google Chrome",
+    "matched_processes": [
+      "google chrome",
+      "google chrome helper",
+      "google chrome helper (renderer)"
+    ],
+    "focus_app": "google chrome",
+    "previous_priority_level": "idle",
+    "before": {
+      "cpu_total": 98.7,
+      "ram_percent": 71.6,
+      "focus_cpu_percent": 91.9,
+      "focus_memory_mb": 4455.5
+    },
+    "after": {
+      "cpu_total": 15.8,
+      "ram_percent": 71.2,
+      "focus_cpu_percent": 114.8,
+      "focus_memory_mb": 4448.0
+    },
+    "delta": {
+      "cpu_total": -82.9,
+      "focus_cpu_percent": 22.9,
+      "focus_memory_mb": -7.5
+    },
+    "performance": {
+      "before": {
+        "cpu": 98.6,
+        "memory": 71.6
+      },
+      "after": {
+        "cpu": 12.2,
+        "memory": 71.1
+      },
+      "delta": {
+        "cpu": -86.4,
+        "memory": -0.5
+      },
+      "result": "improved"
+    },
+    "adaptive_aggression": 1,
+    "ml_recommended_aggression": 1,
+    "adaptive_weights": {
+      "process_cpu": 0.5204,
+      "intent_weight": 0.3834,
+      "history_score": 0.0481,
+      "system_load": 0.0481
+    }
+  },
+  {
+    "timestamp": 1776596548.566607,
+    "enabled": true,
+    "result": "improved",
+    "outcome": "improved",
+    "summary": "Load dropped after scheduling: sampled CPU 100.0% -> 12.2% and memory 74.2% -> 71.6%. Focus CPU 112.7% -> 109.2%.",
+    "predicted_intent": "Coding",
+    "effective_intent": "Coding",
+    "confidence": 92,
+    "active_app": "Google Chrome",
+    "matched_processes": [
+      "google chrome",
+      "google chrome helper",
+      "google chrome helper (renderer)"
+    ],
+    "focus_app": "google chrome",
+    "previous_priority_level": "idle",
+    "before": {
+      "cpu_total": 100.0,
+      "ram_percent": 74.4,
+      "focus_cpu_percent": 112.7,
+      "focus_memory_mb": 4455.9
+    },
+    "after": {
+      "cpu_total": 15.1,
+      "ram_percent": 75.1,
+      "focus_cpu_percent": 109.2,
+      "focus_memory_mb": 4550.2
+    },
+    "delta": {
+      "cpu_total": -84.9,
+      "focus_cpu_percent": -3.5,
+      "focus_memory_mb": 94.3
+    },
+    "performance": {
+      "before": {
+        "cpu": 100.0,
+        "memory": 74.2
+      },
+      "after": {
+        "cpu": 12.2,
+        "memory": 71.6
+      },
+      "delta": {
+        "cpu": -87.8,
+        "memory": -2.6
+      },
+      "result": "improved"
+    },
+    "adaptive_aggression": 0,
+    "ml_recommended_aggression": 0,
+    "adaptive_weights": {
+      "process_cpu": 0.5202,
+      "intent_weight": 0.3835,
+      "history_score": 0.0481,
+      "system_load": 0.0481
+    }
+  },
+  {
+    "timestamp": 1776596564.097632,
+    "enabled": true,
+    "result": "improved",
+    "outcome": "improved",
+    "summary": "Load dropped after scheduling: sampled CPU 100.0% -> 7.8% and memory 72.9% -> 71.6%. Focus CPU 91.9% -> 114.8%.",
+    "predicted_intent": "Coding",
+    "effective_intent": "Coding",
+    "confidence": 92,
+    "active_app": "Google Chrome",
+    "matched_processes": [
+      "google chrome",
+      "google chrome helper",
+      "google chrome helper (renderer)"
+    ],
+    "focus_app": "google chrome",
+    "previous_priority_level": "idle",
+    "before": {
+      "cpu_total": 98.0,
+      "ram_percent": 72.8,
+      "focus_cpu_percent": 91.9,
+      "focus_memory_mb": 4556.0
+    },
+    "after": {
+      "cpu_total": 7.3,
+      "ram_percent": 71.5,
+      "focus_cpu_percent": 114.8,
+      "focus_memory_mb": 4570.1
+    },
+    "delta": {
+      "cpu_total": -90.7,
+      "focus_cpu_percent": 22.9,
+      "focus_memory_mb": 14.1
+    },
+    "performance": {
+      "before": {
+        "cpu": 100.0,
+        "memory": 72.9
+      },
+      "after": {
+        "cpu": 7.8,
+        "memory": 71.6
+      },
+      "delta": {
+        "cpu": -92.2,
+        "memory": -1.3
+      },
+      "result": "improved"
+    },
+    "adaptive_aggression": 1,
+    "ml_recommended_aggression": 1,
+    "adaptive_weights": {
+      "process_cpu": 0.5201,
+      "intent_weight": 0.3837,
+      "history_score": 0.0481,
+      "system_load": 0.0481
+    }
+  },
+  {
+    "timestamp": 1776596579.6722791,
+    "enabled": true,
+    "result": "improved",
+    "outcome": "improved",
+    "summary": "Load dropped after scheduling: sampled CPU 99.5% -> 12.7% and memory 72.7% -> 71.4%. Focus CPU 112.2% -> 35.7%.",
+    "predicted_intent": "Coding",
+    "effective_intent": "Coding",
+    "confidence": 92,
+    "active_app": "Google Chrome",
+    "matched_processes": [
+      "google chrome",
+      "google chrome helper",
+      "google chrome helper (renderer)"
+    ],
+    "focus_app": "google chrome",
+    "previous_priority_level": "idle",
+    "before": {
+      "cpu_total": 97.4,
+      "ram_percent": 72.8,
+      "focus_cpu_percent": 112.2,
+      "focus_memory_mb": 4596.8
+    },
+    "after": {
+      "cpu_total": 0.0,
+      "ram_percent": 71.4,
+      "focus_cpu_percent": 35.7,
+      "focus_memory_mb": 1874.1
+    },
+    "delta": {
+      "cpu_total": -97.4,
+      "focus_cpu_percent": -76.5,
+      "focus_memory_mb": -2722.7
+    },
+    "performance": {
+      "before": {
+        "cpu": 99.5,
+        "memory": 72.7
+      },
+      "after": {
+        "cpu": 12.7,
+        "memory": 71.4
+      },
+      "delta": {
+        "cpu": -86.8,
+        "memory": -1.3
+      },
+      "result": "improved"
+    },
+    "adaptive_aggression": 0,
+    "ml_recommended_aggression": 0,
+    "adaptive_weights": {
+      "process_cpu": 0.5199,
+      "intent_weight": 0.3838,
+      "history_score": 0.0481,
+      "system_load": 0.0481
+    }
+  },
+  {
+    "timestamp": 1776596595.116929,
+    "enabled": true,
+    "result": "improved",
+    "outcome": "improved",
+    "summary": "Load dropped after scheduling: sampled CPU 100.0% -> 12.4% and memory 71.9% -> 72.0%. Focus CPU 101.9% -> 134.7%.",
+    "predicted_intent": "Coding",
+    "effective_intent": "Coding",
+    "confidence": 92,
+    "active_app": "Google Chrome",
+    "matched_processes": [
+      "google chrome",
+      "google chrome helper",
+      "google chrome helper (renderer)"
+    ],
+    "focus_app": "google chrome",
+    "previous_priority_level": "idle",
+    "before": {
+      "cpu_total": 99.0,
+      "ram_percent": 71.8,
+      "focus_cpu_percent": 101.9,
+      "focus_memory_mb": 4533.4
+    },
+    "after": {
+      "cpu_total": 12.3,
+      "ram_percent": 72.0,
+      "focus_cpu_percent": 134.7,
+      "focus_memory_mb": 4483.6
+    },
+    "delta": {
+      "cpu_total": -86.7,
+      "focus_cpu_percent": 32.8,
+      "focus_memory_mb": -49.8
+    },
+    "performance": {
+      "before": {
+        "cpu": 100.0,
+        "memory": 71.9
+      },
+      "after": {
+        "cpu": 12.4,
+        "memory": 72.0
+      },
+      "delta": {
+        "cpu": -87.6,
+        "memory": 0.1
+      },
+      "result": "improved"
+    },
+    "adaptive_aggression": 1,
+    "ml_recommended_aggression": 1,
+    "adaptive_weights": {
+      "process_cpu": 0.5198,
+      "intent_weight": 0.3839,
+      "history_score": 0.0481,
+      "system_load": 0.0481
+    }
+  },
+  {
+    "timestamp": 1776596610.633525,
+    "enabled": true,
+    "result": "improved",
+    "outcome": "improved",
+    "summary": "Load dropped after scheduling: sampled CPU 100.0% -> 13.8% and memory 72.4% -> 71.8%. Focus CPU 69.2% -> 96.0%.",
+    "predicted_intent": "Coding",
+    "effective_intent": "Coding",
+    "confidence": 92,
+    "active_app": "Google Chrome",
+    "matched_processes": [
+      "google chrome",
+      "google chrome helper",
+      "google chrome helper (renderer)"
+    ],
+    "focus_app": "google chrome",
+    "previous_priority_level": "idle",
+    "before": {
+      "cpu_total": 99.0,
+      "ram_percent": 72.3,
+      "focus_cpu_percent": 69.2,
+      "focus_memory_mb": 4504.0
+    },
+    "after": {
+      "cpu_total": 31.5,
+      "ram_percent": 74.6,
+      "focus_cpu_percent": 96.0,
+      "focus_memory_mb": 4520.3
+    },
+    "delta": {
+      "cpu_total": -67.5,
+      "focus_cpu_percent": 26.8,
+      "focus_memory_mb": 16.3
+    },
+    "performance": {
+      "before": {
+        "cpu": 100.0,
+        "memory": 72.4
+      },
+      "after": {
+        "cpu": 13.8,
+        "memory": 71.8
+      },
+      "delta": {
+        "cpu": -86.2,
+        "memory": -0.6
+      },
+      "result": "improved"
+    },
+    "adaptive_aggression": 1,
+    "ml_recommended_aggression": 1,
+    "adaptive_weights": {
+      "process_cpu": 0.5197,
+      "intent_weight": 0.384,
+      "history_score": 0.0481,
+      "system_load": 0.0481
+    }
+  },
+  {
+    "timestamp": 1776596626.1824,
+    "enabled": true,
+    "result": "improved",
+    "outcome": "improved",
+    "summary": "Load dropped after scheduling: sampled CPU 100.0% -> 6.6% and memory 74.6% -> 71.4%. Focus CPU 115.4% -> 314.3%.",
+    "predicted_intent": "Coding",
+    "effective_intent": "Coding",
+    "confidence": 92,
+    "active_app": "Electron",
+    "matched_processes": [
+      "electron"
+    ],
+    "focus_app": "electron",
+    "previous_priority_level": "idle",
+    "before": {
+      "cpu_total": 99.0,
+      "ram_percent": 74.2,
+      "focus_cpu_percent": 115.4,
+      "focus_memory_mb": 718.7
+    },
+    "after": {
+      "cpu_total": 6.2,
+      "ram_percent": 71.5,
+      "focus_cpu_percent": 314.3,
+      "focus_memory_mb": 709.3
+    },
+    "delta": {
+      "cpu_total": -92.8,
+      "focus_cpu_percent": 100.0,
+      "focus_memory_mb": -9.4
+    },
+    "performance": {
+      "before": {
+        "cpu": 100.0,
+        "memory": 74.6
+      },
+      "after": {
+        "cpu": 6.6,
+        "memory": 71.4
+      },
+      "delta": {
+        "cpu": -93.4,
+        "memory": -3.2
+      },
+      "result": "improved"
+    },
+    "adaptive_aggression": 1,
+    "ml_recommended_aggression": 1,
+    "adaptive_weights": {
+      "process_cpu": 0.5196,
+      "intent_weight": 0.3841,
+      "history_score": 0.0481,
+      "system_load": 0.0481
+    }
+  },
+  {
+    "timestamp": 1776596641.660627,
+    "enabled": true,
+    "result": "improved",
+    "outcome": "improved",
+    "summary": "Load dropped after scheduling: sampled CPU 98.1% -> 8.1% and memory 72.7% -> 72.0%. Focus CPU 118.7% -> 112.7%.",
+    "predicted_intent": "Coding",
+    "effective_intent": "Coding",
+    "confidence": 92,
+    "active_app": "Electron",
+    "matched_processes": [
+      "electron"
+    ],
+    "focus_app": "electron",
+    "previous_priority_level": "below",
+    "before": {
+      "cpu_total": 0.0,
+      "ram_percent": 72.7,
+      "focus_cpu_percent": 118.7,
+      "focus_memory_mb": 719.4
+    },
+    "after": {
+      "cpu_total": 15.5,
+      "ram_percent": 71.9,
+      "focus_cpu_percent": 112.7,
+      "focus_memory_mb": 719.6
+    },
+    "delta": {
+      "cpu_total": 15.5,
+      "focus_cpu_percent": -6.0,
+      "focus_memory_mb": 0.2
+    },
+    "performance": {
+      "before": {
+        "cpu": 98.1,
+        "memory": 72.7
+      },
+      "after": {
+        "cpu": 8.1,
+        "memory": 72.0
+      },
+      "delta": {
+        "cpu": -90.0,
+        "memory": -0.7
+      },
+      "result": "improved"
+    },
+    "adaptive_aggression": 0,
+    "ml_recommended_aggression": 0,
+    "adaptive_weights": {
+      "process_cpu": 0.5195,
+      "intent_weight": 0.3842,
+      "history_score": 0.0481,
+      "system_load": 0.0481
+    }
+  },
+  {
+    "timestamp": 1776597298.8532748,
+    "enabled": true,
+    "result": "improved",
+    "outcome": "improved",
+    "summary": "Load dropped after scheduling: sampled CPU 19.5% -> 31.3% and memory 76.2% -> 73.0%. Focus CPU 203.1% -> 189.0%.",
+    "predicted_intent": "Coding",
+    "effective_intent": "Coding",
+    "confidence": 92,
+    "active_app": "Google Chrome",
+    "matched_processes": [
+      "google chrome",
+      "google chrome helper",
+      "google chrome helper (renderer)"
+    ],
+    "focus_app": "google chrome",
+    "previous_priority_level": "below",
+    "before": {
+      "cpu_total": 26.6,
+      "ram_percent": 76.3,
+      "focus_cpu_percent": 203.1,
+      "focus_memory_mb": 5456.7
+    },
+    "after": {
+      "cpu_total": 24.9,
+      "ram_percent": 73.1,
+      "focus_cpu_percent": 189.0,
+      "focus_memory_mb": 5292.0
+    },
+    "delta": {
+      "cpu_total": -1.7,
+      "focus_cpu_percent": -14.1,
+      "focus_memory_mb": -164.7
+    },
+    "performance": {
+      "before": {
+        "cpu": 19.5,
+        "memory": 76.2
+      },
+      "after": {
+        "cpu": 31.3,
+        "memory": 73.0
+      },
+      "delta": {
+        "cpu": 11.8,
+        "memory": -3.2
+      },
+      "result": "improved"
+    },
+    "adaptive_aggression": 0,
+    "ml_recommended_aggression": 0,
+    "adaptive_weights": {
+      "process_cpu": 0.5192,
+      "intent_weight": 0.3842,
+      "history_score": 0.0483,
+      "system_load": 0.0483
+    }
+  },
+  {
+    "timestamp": 1776597316.732759,
+    "enabled": true,
+    "result": "regressed",
+    "outcome": "regressed",
+    "summary": "Load rose after scheduling: sampled CPU 17.0% -> 22.2% and memory 73.3% -> 73.2%. Focus CPU 318.9% -> 185.5%.",
+    "predicted_intent": "Coding",
+    "effective_intent": "Coding",
+    "confidence": 92,
+    "active_app": "Google Chrome",
+    "matched_processes": [
+      "google chrome",
+      "google chrome helper",
+      "google chrome helper (renderer)"
+    ],
+    "focus_app": "google chrome",
+    "previous_priority_level": "below",
+    "before": {
+      "cpu_total": 20.5,
+      "ram_percent": 73.5,
+      "focus_cpu_percent": 318.9,
+      "focus_memory_mb": 5633.1
+    },
+    "after": {
+      "cpu_total": 19.7,
+      "ram_percent": 73.1,
+      "focus_cpu_percent": 185.5,
+      "focus_memory_mb": 5380.9
+    },
+    "delta": {
+      "cpu_total": -0.8,
+      "focus_cpu_percent": -100.0,
+      "focus_memory_mb": -252.2
+    },
+    "performance": {
+      "before": {
+        "cpu": 17.0,
+        "memory": 73.3
+      },
+      "after": {
+        "cpu": 22.2,
+        "memory": 73.2
+      },
+      "delta": {
+        "cpu": 5.2,
+        "memory": -0.1
+      },
+      "result": "regressed"
+    },
+    "adaptive_aggression": 1,
+    "ml_recommended_aggression": 0,
+    "adaptive_weights": {
+      "process_cpu": 0.4792,
+      "intent_weight": 0.3742,
+      "history_score": 0.0733,
+      "system_load": 0.0733
+    }
+  },
+  {
+    "timestamp": 1776597334.7405062,
+    "enabled": true,
+    "result": "stable",
+    "outcome": "stable",
+    "summary": "Performance stayed roughly flat after scheduling: sampled CPU 17.7% -> 16.0% and memory 73.6% -> 72.9%. Focus CPU 182.8% -> 161.1%.",
+    "predicted_intent": "Coding",
+    "effective_intent": "Coding",
+    "confidence": 92,
+    "active_app": "Google Chrome",
+    "matched_processes": [
+      "google chrome",
+      "google chrome helper",
+      "google chrome helper (renderer)"
+    ],
+    "focus_app": "google chrome",
+    "previous_priority_level": "below",
+    "before": {
+      "cpu_total": 0.0,
+      "ram_percent": 73.8,
+      "focus_cpu_percent": 182.8,
+      "focus_memory_mb": 5194.1
+    },
+    "after": {
+      "cpu_total": 21.7,
+      "ram_percent": 73.3,
+      "focus_cpu_percent": 161.1,
+      "focus_memory_mb": 5093.4
+    },
+    "delta": {
+      "cpu_total": 21.7,
+      "focus_cpu_percent": -21.7,
+      "focus_memory_mb": -100.7
+    },
+    "performance": {
+      "before": {
+        "cpu": 17.7,
+        "memory": 73.6
+      },
+      "after": {
+        "cpu": 16.0,
+        "memory": 72.9
+      },
+      "delta": {
+        "cpu": -1.7,
+        "memory": -0.7
+      },
+      "result": "stable"
+    },
+    "adaptive_aggression": 0,
+    "ml_recommended_aggression": 0,
+    "adaptive_weights": {
+      "process_cpu": 0.4748,
+      "intent_weight": 0.3556,
+      "history_score": 0.0848,
+      "system_load": 0.0848
+    }
+  },
+  {
+    "timestamp": 1776597352.729564,
+    "enabled": true,
+    "result": "improved",
+    "outcome": "improved",
+    "summary": "Load dropped after scheduling: sampled CPU 17.7% -> 11.8% and memory 75.1% -> 73.3%. Focus CPU 322.3% -> 225.3%.",
+    "predicted_intent": "Coding",
+    "effective_intent": "Coding",
+    "confidence": 92,
+    "active_app": "Brave Browser",
+    "matched_processes": [
+      "brave browser",
+      "brave browser helper",
+      "brave browser helper (renderer)"
+    ],
+    "focus_app": "brave browser",
+    "previous_priority_level": "below",
+    "before": {
+      "cpu_total": 0.0,
+      "ram_percent": 73.7,
+      "focus_cpu_percent": 322.3,
+      "focus_memory_mb": 2070.7
+    },
+    "after": {
+      "cpu_total": 21.3,
+      "ram_percent": 73.4,
+      "focus_cpu_percent": 225.3,
+      "focus_memory_mb": 1974.2
+    },
+    "delta": {
+      "cpu_total": 21.3,
+      "focus_cpu_percent": -97.0,
+      "focus_memory_mb": -96.5
+    },
+    "performance": {
+      "before": {
+        "cpu": 17.7,
+        "memory": 75.1
+      },
+      "after": {
+        "cpu": 11.8,
+        "memory": 73.3
+      },
+      "delta": {
+        "cpu": -5.9,
+        "memory": -1.8
+      },
+      "result": "improved"
+    },
+    "adaptive_aggression": 0,
+    "ml_recommended_aggression": 0,
+    "adaptive_weights": {
+      "process_cpu": 0.4948,
+      "intent_weight": 0.3706,
+      "history_score": 0.0648,
+      "system_load": 0.0698
+    }
+  },
+  {
+    "timestamp": 1776597370.7834308,
+    "enabled": true,
+    "result": "regressed",
+    "outcome": "regressed",
+    "summary": "Load rose after scheduling: sampled CPU 14.2% -> 18.3% and memory 72.7% -> 72.8%. Focus CPU 208.3% -> 257.1%.",
+    "predicted_intent": "Coding",
+    "effective_intent": "Coding",
+    "confidence": 92,
+    "active_app": "Brave Browser",
+    "matched_processes": [
+      "brave browser",
+      "brave browser helper",
+      "brave browser helper (renderer)"
+    ],
+    "focus_app": "brave browser",
+    "previous_priority_level": "below",
+    "before": {
+      "cpu_total": 0.0,
+      "ram_percent": 72.6,
+      "focus_cpu_percent": 208.3,
+      "focus_memory_mb": 1976.3
+    },
+    "after": {
+      "cpu_total": 20.4,
+      "ram_percent": 72.9,
+      "focus_cpu_percent": 257.1,
+      "focus_memory_mb": 1949.0
+    },
+    "delta": {
+      "cpu_total": 20.4,
+      "focus_cpu_percent": 48.8,
+      "focus_memory_mb": -27.3
+    },
+    "performance": {
+      "before": {
+        "cpu": 14.2,
+        "memory": 72.7
+      },
+      "after": {
+        "cpu": 18.3,
+        "memory": 72.8
+      },
+      "delta": {
+        "cpu": 4.1,
+        "memory": 0.1
+      },
+      "result": "regressed"
+    },
+    "adaptive_aggression": 2,
+    "ml_recommended_aggression": 1,
+    "adaptive_weights": {
+      "process_cpu": 0.4548,
+      "intent_weight": 0.3606,
+      "history_score": 0.0898,
+      "system_load": 0.0948
+    }
+  },
+  {
+    "timestamp": 1776597388.801124,
+    "enabled": true,
+    "result": "improved",
+    "outcome": "improved",
+    "summary": "Load dropped after scheduling: sampled CPU 19.3% -> 15.4% and memory 74.1% -> 71.7%. Focus CPU 198.2% -> 211.9%.",
+    "predicted_intent": "Coding",
+    "effective_intent": "Coding",
+    "confidence": 92,
+    "active_app": "Google Chrome",
+    "matched_processes": [
+      "google chrome",
+      "google chrome helper",
+      "google chrome helper (renderer)"
+    ],
+    "focus_app": "google chrome",
+    "previous_priority_level": "below",
+    "before": {
+      "cpu_total": 17.9,
+      "ram_percent": 74.4,
+      "focus_cpu_percent": 198.2,
+      "focus_memory_mb": 4989.3
+    },
+    "after": {
+      "cpu_total": 18.8,
+      "ram_percent": 71.7,
+      "focus_cpu_percent": 211.9,
+      "focus_memory_mb": 4979.1
+    },
+    "delta": {
+      "cpu_total": 0.9,
+      "focus_cpu_percent": 13.7,
+      "focus_memory_mb": -10.2
+    },
+    "performance": {
+      "before": {
+        "cpu": 19.3,
+        "memory": 74.1
+      },
+      "after": {
+        "cpu": 15.4,
+        "memory": 71.7
+      },
+      "delta": {
+        "cpu": -3.9,
+        "memory": -2.4
+      },
+      "result": "improved"
+    },
+    "adaptive_aggression": 0,
+    "ml_recommended_aggression": 1,
+    "adaptive_weights": {
+      "process_cpu": 0.4748,
+      "intent_weight": 0.3756,
+      "history_score": 0.0698,
+      "system_load": 0.0798
+    }
+  },
+  {
+    "timestamp": 1776597406.7969868,
+    "enabled": true,
+    "result": "regressed",
+    "outcome": "regressed",
+    "summary": "Load rose after scheduling: sampled CPU 16.3% -> 25.5% and memory 75.1% -> 75.3%. Focus CPU 173.5% -> 289.1%.",
+    "predicted_intent": "Coding",
+    "effective_intent": "Coding",
+    "confidence": 92,
+    "active_app": "WhatsApp",
+    "matched_processes": [
+      "whatsapp"
+    ],
+    "focus_app": "whatsapp",
+    "previous_priority_level": "below",
+    "before": {
+      "cpu_total": 0.0,
+      "ram_percent": 75.2,
+      "focus_cpu_percent": 173.5,
+      "focus_memory_mb": 692.5
+    },
+    "after": {
+      "cpu_total": 20.1,
+      "ram_percent": 75.4,
+      "focus_cpu_percent": 289.1,
+      "focus_memory_mb": 749.4
+    },
+    "delta": {
+      "cpu_total": 20.1,
+      "focus_cpu_percent": 100.0,
+      "focus_memory_mb": 56.9
+    },
+    "performance": {
+      "before": {
+        "cpu": 16.3,
+        "memory": 75.1
+      },
+      "after": {
+        "cpu": 25.5,
+        "memory": 75.3
+      },
+      "delta": {
+        "cpu": 9.2,
+        "memory": 0.2
+      },
+      "result": "regressed"
+    },
+    "adaptive_aggression": 2,
+    "ml_recommended_aggression": 1,
+    "adaptive_weights": {
+      "process_cpu": 0.4348,
+      "intent_weight": 0.3656,
+      "history_score": 0.0948,
+      "system_load": 0.1048
+    }
+  },
+  {
+    "timestamp": 1776597424.7875662,
+    "enabled": true,
+    "result": "regressed",
+    "outcome": "regressed",
+    "summary": "Load rose after scheduling: sampled CPU 16.9% -> 25.2% and memory 75.5% -> 75.6%. Focus CPU 182.0% -> 226.9%.",
+    "predicted_intent": "Coding",
+    "effective_intent": "Coding",
+    "confidence": 92,
+    "active_app": "ChatGPT",
+    "matched_processes": [
+      "chatgpt"
+    ],
+    "focus_app": "chatgpt",
+    "previous_priority_level": "below",
+    "before": {
+      "cpu_total": 22.4,
+      "ram_percent": 75.4,
+      "focus_cpu_percent": 182.0,
+      "focus_memory_mb": 737.2
+    },
+    "after": {
+      "cpu_total": 0.0,
+      "ram_percent": 75.3,
+      "focus_cpu_percent": 226.9,
+      "focus_memory_mb": 744.2
+    },
+    "delta": {
+      "cpu_total": -22.4,
+      "focus_cpu_percent": 44.9,
+      "focus_memory_mb": 7.0
+    },
+    "performance": {
+      "before": {
+        "cpu": 16.9,
+        "memory": 75.5
+      },
+      "after": {
+        "cpu": 25.2,
+        "memory": 75.6
+      },
+      "delta": {
+        "cpu": 8.3,
+        "memory": 0.1
+      },
+      "result": "regressed"
+    },
+    "adaptive_aggression": 2,
+    "ml_recommended_aggression": 1,
+    "adaptive_weights": {
+      "process_cpu": 0.3948,
+      "intent_weight": 0.3556,
+      "history_score": 0.1198,
+      "system_load": 0.1298
+    }
+  },
+  {
+    "timestamp": 1776597442.7364328,
+    "enabled": true,
+    "result": "stable",
+    "outcome": "stable",
+    "summary": "Performance stayed roughly flat after scheduling: sampled CPU 16.7% -> 18.5% and memory 75.6% -> 75.2%. Focus CPU 339.6% -> 388.0%.",
+    "predicted_intent": "Coding",
+    "effective_intent": "Coding",
+    "confidence": 92,
+    "active_app": "Google Chrome",
+    "matched_processes": [
+      "google chrome",
+      "google chrome helper",
+      "google chrome helper (renderer)"
+    ],
+    "focus_app": "google chrome",
+    "previous_priority_level": "below",
+    "before": {
+      "cpu_total": 18.1,
+      "ram_percent": 76.4,
+      "focus_cpu_percent": 339.6,
+      "focus_memory_mb": 2367.8
+    },
+    "after": {
+      "cpu_total": 29.5,
+      "ram_percent": 74.3,
+      "focus_cpu_percent": 388.0,
+      "focus_memory_mb": 1264.7
+    },
+    "delta": {
+      "cpu_total": 11.4,
+      "focus_cpu_percent": 48.4,
+      "focus_memory_mb": -1103.1
+    },
+    "performance": {
+      "before": {
+        "cpu": 16.7,
+        "memory": 75.6
+      },
+      "after": {
+        "cpu": 18.5,
+        "memory": 75.2
+      },
+      "delta": {
+        "cpu": 1.8,
+        "memory": -0.4
+      },
+      "result": "stable"
+    },
+    "adaptive_aggression": 1,
+    "ml_recommended_aggression": 1,
+    "adaptive_weights": {
+      "process_cpu": 0.4031,
+      "intent_weight": 0.3398,
+      "history_score": 0.1243,
+      "system_load": 0.1328
+    }
+  },
+  {
+    "timestamp": 1776597458.2475278,
+    "enabled": true,
+    "result": "improved",
+    "outcome": "improved",
+    "summary": "Load dropped after scheduling: sampled CPU 99.0% -> 22.3% and memory 73.3% -> 76.3%. Focus CPU 215.6% -> 243.7%.",
+    "predicted_intent": "Coding",
+    "effective_intent": "Coding",
+    "confidence": 92,
+    "active_app": "WhatsApp",
+    "matched_processes": [
+      "whatsapp"
+    ],
+    "focus_app": "whatsapp",
+    "previous_priority_level": "idle",
+    "before": {
+      "cpu_total": 99.3,
+      "ram_percent": 73.4,
+      "focus_cpu_percent": 215.6,
+      "focus_memory_mb": 860.0
+    },
+    "after": {
+      "cpu_total": 20.5,
+      "ram_percent": 76.1,
+      "focus_cpu_percent": 243.7,
+      "focus_memory_mb": 960.1
+    },
+    "delta": {
+      "cpu_total": -78.8,
+      "focus_cpu_percent": 28.1,
+      "focus_memory_mb": 100.1
+    },
+    "performance": {
+      "before": {
+        "cpu": 99.0,
+        "memory": 73.3
+      },
+      "after": {
+        "cpu": 22.3,
+        "memory": 76.3
+      },
+      "delta": {
+        "cpu": -76.7,
+        "memory": 3.0
+      },
+      "result": "improved"
+    },
+    "adaptive_aggression": 1,
+    "ml_recommended_aggression": 1,
+    "adaptive_weights": {
+      "process_cpu": 0.4231,
+      "intent_weight": 0.3548,
+      "history_score": 0.1043,
+      "system_load": 0.1178
+    }
+  },
+  {
+    "timestamp": 1776597473.796553,
+    "enabled": true,
+    "result": "improved",
+    "outcome": "improved",
+    "summary": "Load dropped after scheduling: sampled CPU 99.5% -> 26.3% and memory 77.1% -> 74.3%. Focus CPU 210.1% -> 167.2%.",
+    "predicted_intent": "Coding",
+    "effective_intent": "Coding",
+    "confidence": 92,
+    "active_app": "WhatsApp",
+    "matched_processes": [
+      "whatsapp"
+    ],
+    "focus_app": "whatsapp",
+    "previous_priority_level": "below",
+    "before": {
+      "cpu_total": 0.0,
+      "ram_percent": 77.0,
+      "focus_cpu_percent": 210.1,
+      "focus_memory_mb": 941.8
+    },
+    "after": {
+      "cpu_total": 19.3,
+      "ram_percent": 74.2,
+      "focus_cpu_percent": 167.2,
+      "focus_memory_mb": 948.1
+    },
+    "delta": {
+      "cpu_total": 19.3,
+      "focus_cpu_percent": -42.9,
+      "focus_memory_mb": 6.3
+    },
+    "performance": {
+      "before": {
+        "cpu": 99.5,
+        "memory": 77.1
+      },
+      "after": {
+        "cpu": 26.3,
+        "memory": 74.3
+      },
+      "delta": {
+        "cpu": -73.2,
+        "memory": -2.8
+      },
+      "result": "improved"
+    },
+    "adaptive_aggression": 0,
+    "ml_recommended_aggression": 0,
+    "adaptive_weights": {
+      "process_cpu": 0.4431,
+      "intent_weight": 0.3698,
+      "history_score": 0.0843,
+      "system_load": 0.1028
+    }
+  },
+  {
+    "timestamp": 1776597489.399658,
+    "enabled": true,
+    "result": "improved",
+    "outcome": "improved",
+    "summary": "Load dropped after scheduling: sampled CPU 100.0% -> 31.7% and memory 74.0% -> 74.4%. Focus CPU 152.4% -> 243.7%.",
+    "predicted_intent": "Coding",
+    "effective_intent": "Coding",
+    "confidence": 92,
+    "active_app": "WhatsApp",
+    "matched_processes": [
+      "whatsapp"
+    ],
+    "focus_app": "whatsapp",
+    "previous_priority_level": "below",
+    "before": {
+      "cpu_total": 0.0,
+      "ram_percent": 74.6,
+      "focus_cpu_percent": 152.4,
+      "focus_memory_mb": 941.9
+    },
+    "after": {
+      "cpu_total": 0.0,
+      "ram_percent": 74.3,
+      "focus_cpu_percent": 243.7,
+      "focus_memory_mb": 942.5
+    },
+    "delta": {
+      "cpu_total": 0.0,
+      "focus_cpu_percent": 91.3,
+      "focus_memory_mb": 0.6
+    },
+    "performance": {
+      "before": {
+        "cpu": 100.0,
+        "memory": 74.0
+      },
+      "after": {
+        "cpu": 31.7,
+        "memory": 74.4
+      },
+      "delta": {
+        "cpu": -68.3,
+        "memory": 0.4
+      },
+      "result": "improved"
+    },
+    "adaptive_aggression": 0,
+    "ml_recommended_aggression": 1,
+    "adaptive_weights": {
+      "process_cpu": 0.4631,
+      "intent_weight": 0.3848,
+      "history_score": 0.0643,
+      "system_load": 0.0878
+    }
+  },
+  {
+    "timestamp": 1776597507.6818922,
+    "enabled": true,
+    "result": "improved",
+    "outcome": "improved",
+    "summary": "Load dropped after scheduling: sampled CPU 31.0% -> 18.0% and memory 75.0% -> 71.4%. Focus CPU 358.4% -> 327.7%.",
+    "predicted_intent": "Coding",
+    "effective_intent": "Coding",
+    "confidence": 92,
+    "active_app": "WhatsApp",
+    "matched_processes": [
+      "whatsapp"
+    ],
+    "focus_app": "whatsapp",
+    "previous_priority_level": "below",
+    "before": {
+      "cpu_total": 26.8,
+      "ram_percent": 74.6,
+      "focus_cpu_percent": 358.4,
+      "focus_memory_mb": 1159.6
+    },
+    "after": {
+      "cpu_total": 15.3,
+      "ram_percent": 71.4,
+      "focus_cpu_percent": 327.7,
+      "focus_memory_mb": 1050.8
+    },
+    "delta": {
+      "cpu_total": -11.5,
+      "focus_cpu_percent": -30.7,
+      "focus_memory_mb": -108.8
+    },
+    "performance": {
+      "before": {
+        "cpu": 31.0,
+        "memory": 75.0
+      },
+      "after": {
+        "cpu": 18.0,
+        "memory": 71.4
+      },
+      "delta": {
+        "cpu": -13.0,
+        "memory": -3.6
+      },
+      "result": "improved"
+    },
+    "adaptive_aggression": 0,
+    "ml_recommended_aggression": 0,
+    "adaptive_weights": {
+      "process_cpu": 0.4804,
+      "intent_weight": 0.3975,
+      "history_score": 0.0497,
+      "system_load": 0.0724
+    }
+  },
+  {
+    "timestamp": 1776597525.684171,
+    "enabled": true,
+    "result": "improved",
+    "outcome": "improved",
+    "summary": "Load dropped after scheduling: sampled CPU 24.4% -> 11.8% and memory 73.1% -> 71.2%. Focus CPU 162.5% -> 252.1%.",
+    "predicted_intent": "Coding",
+    "effective_intent": "Coding",
+    "confidence": 92,
+    "active_app": "WhatsApp",
+    "matched_processes": [
+      "whatsapp"
+    ],
+    "focus_app": "whatsapp",
+    "previous_priority_level": "below",
+    "before": {
+      "cpu_total": 0.0,
+      "ram_percent": 73.0,
+      "focus_cpu_percent": 162.5,
+      "focus_memory_mb": 1082.9
+    },
+    "after": {
+      "cpu_total": 16.8,
+      "ram_percent": 71.2,
+      "focus_cpu_percent": 252.1,
+      "focus_memory_mb": 1086.5
+    },
+    "delta": {
+      "cpu_total": 16.8,
+      "focus_cpu_percent": 89.6,
+      "focus_memory_mb": 3.6
+    },
+    "performance": {
+      "before": {
+        "cpu": 24.4,
+        "memory": 73.1
+      },
+      "after": {
+        "cpu": 11.8,
+        "memory": 71.2
+      },
+      "delta": {
+        "cpu": -12.6,
+        "memory": -1.9
+      },
+      "result": "improved"
+    },
+    "adaptive_aggression": 0,
+    "ml_recommended_aggression": 1,
+    "adaptive_weights": {
+      "process_cpu": 0.4904,
+      "intent_weight": 0.4043,
+      "history_score": 0.049,
+      "system_load": 0.0563
+    }
+  },
+  {
+    "timestamp": 1776597543.641648,
+    "enabled": true,
+    "result": "stable",
+    "outcome": "stable",
+    "summary": "Performance stayed roughly flat after scheduling: sampled CPU 20.8% -> 22.1% and memory 72.7% -> 71.5%. Focus CPU 158.5% -> 250.0%.",
+    "predicted_intent": "Coding",
+    "effective_intent": "Coding",
+    "confidence": 92,
+    "active_app": "WhatsApp",
+    "matched_processes": [
+      "whatsapp"
+    ],
+    "focus_app": "whatsapp",
+    "previous_priority_level": "below",
+    "before": {
+      "cpu_total": 16.3,
+      "ram_percent": 72.5,
+      "focus_cpu_percent": 158.5,
+      "focus_memory_mb": 1114.4
+    },
+    "after": {
+      "cpu_total": 23.2,
+      "ram_percent": 72.5,
+      "focus_cpu_percent": 250.0,
+      "focus_memory_mb": 1169.5
+    },
+    "delta": {
+      "cpu_total": 6.9,
+      "focus_cpu_percent": 91.5,
+      "focus_memory_mb": 55.1
+    },
+    "performance": {
+      "before": {
+        "cpu": 20.8,
+        "memory": 72.7
+      },
+      "after": {
+        "cpu": 22.1,
+        "memory": 71.5
+      },
+      "delta": {
+        "cpu": 1.3,
+        "memory": -1.2
+      },
+      "result": "stable"
+    },
+    "adaptive_aggression": 1,
+    "ml_recommended_aggression": 1,
+    "adaptive_weights": {
+      "process_cpu": 0.4843,
+      "intent_weight": 0.3812,
+      "history_score": 0.0641,
+      "system_load": 0.0704
+    }
+  },
+  {
+    "timestamp": 1776599593.4663522,
+    "enabled": true,
+    "result": "improved",
+    "outcome": "improved",
+    "summary": "Load dropped after scheduling: sampled CPU 39.2% -> 41.7% and memory 64.2% -> 60.4%. Focus CPU 182.7% -> 1807.6%.",
+    "predicted_intent": "Coding",
+    "effective_intent": "Coding",
+    "confidence": 92,
+    "active_app": "Google Chrome",
+    "matched_processes": [
+      "google chrome",
+      "google chrome helper",
+      "google chrome helper (renderer)"
+    ],
+    "focus_app": "google chrome",
+    "previous_priority_level": "below",
+    "before": {
+      "cpu_total": 40.3,
+      "ram_percent": 63.1,
+      "focus_cpu_percent": 182.7,
+      "focus_memory_mb": 4180.8
+    },
+    "after": {
+      "cpu_total": 50.0,
+      "ram_percent": 60.3,
+      "focus_cpu_percent": 1807.6,
+      "focus_memory_mb": 4205.8
+    },
+    "delta": {
+      "cpu_total": 9.7,
+      "focus_cpu_percent": 100.0,
+      "focus_memory_mb": 25.0
+    },
+    "performance": {
+      "before": {
+        "cpu": 39.2,
+        "memory": 64.2
+      },
+      "after": {
+        "cpu": 41.7,
+        "memory": 60.4
+      },
+      "delta": {
+        "cpu": 2.5,
+        "memory": -3.8
+      },
+      "result": "improved"
+    },
+    "adaptive_aggression": 0,
+    "ml_recommended_aggression": 1,
+    "adaptive_weights": {
+      "process_cpu": 0.5013,
+      "intent_weight": 0.3939,
+      "history_score": 0.0497,
+      "system_load": 0.0551
+    }
+  },
+  {
+    "timestamp": 1776599611.358409,
+    "enabled": true,
+    "result": "regressed",
+    "outcome": "regressed",
+    "summary": "Load rose after scheduling: sampled CPU 29.5% -> 36.6% and memory 61.4% -> 61.6%. Focus CPU 234.3% -> 188.4%.",
+    "predicted_intent": "Coding",
+    "effective_intent": "Coding",
+    "confidence": 92,
+    "active_app": "Google Chrome",
+    "matched_processes": [
+      "google chrome",
+      "google chrome helper",
+      "google chrome helper (renderer)"
+    ],
+    "focus_app": "google chrome",
+    "previous_priority_level": "below",
+    "before": {
+      "cpu_total": 29.7,
+      "ram_percent": 62.1,
+      "focus_cpu_percent": 234.3,
+      "focus_memory_mb": 4521.0
+    },
+    "after": {
+      "cpu_total": 27.5,
+      "ram_percent": 61.5,
+      "focus_cpu_percent": 188.4,
+      "focus_memory_mb": 5025.5
+    },
+    "delta": {
+      "cpu_total": -2.2,
+      "focus_cpu_percent": -45.9,
+      "focus_memory_mb": 504.5
+    },
+    "performance": {
+      "before": {
+        "cpu": 29.5,
+        "memory": 61.4
+      },
+      "after": {
+        "cpu": 36.6,
+        "memory": 61.6
+      },
+      "delta": {
+        "cpu": 7.1,
+        "memory": 0.2
+      },
+      "result": "regressed"
+    },
+    "adaptive_aggression": 1,
+    "ml_recommended_aggression": 0,
+    "adaptive_weights": {
+      "process_cpu": 0.4613,
+      "intent_weight": 0.3839,
+      "history_score": 0.0747,
+      "system_load": 0.0801
+    }
+  },
+  {
+    "timestamp": 1776599629.204969,
+    "enabled": true,
+    "result": "improved",
+    "outcome": "improved",
+    "summary": "Load dropped after scheduling: sampled CPU 64.9% -> 48.5% and memory 62.5% -> 61.4%. Focus CPU 554.1% -> 220.1%.",
+    "predicted_intent": "Coding",
+    "effective_intent": "Coding",
+    "confidence": 92,
+    "active_app": "Google Chrome",
+    "matched_processes": [
+      "google chrome",
+      "google chrome helper",
+      "google chrome helper (renderer)"
+    ],
+    "focus_app": "google chrome",
+    "previous_priority_level": "below",
+    "before": {
+      "cpu_total": 37.8,
+      "ram_percent": 62.2,
+      "focus_cpu_percent": 554.1,
+      "focus_memory_mb": 5055.5
+    },
+    "after": {
+      "cpu_total": 36.9,
+      "ram_percent": 61.4,
+      "focus_cpu_percent": 220.1,
+      "focus_memory_mb": 4652.7
+    },
+    "delta": {
+      "cpu_total": -0.9,
+      "focus_cpu_percent": -100.0,
+      "focus_memory_mb": -402.8
+    },
+    "performance": {
+      "before": {
+        "cpu": 64.9,
+        "memory": 62.5
+      },
+      "after": {
+        "cpu": 48.5,
+        "memory": 61.4
+      },
+      "delta": {
+        "cpu": -16.4,
+        "memory": -1.1
+      },
+      "result": "improved"
+    },
+    "adaptive_aggression": 0,
+    "ml_recommended_aggression": 0,
+    "adaptive_weights": {
+      "process_cpu": 0.4813,
+      "intent_weight": 0.3989,
+      "history_score": 0.0547,
+      "system_load": 0.0651
+    }
+  },
+  {
+    "timestamp": 1776599647.349302,
+    "enabled": true,
+    "result": "stable",
+    "outcome": "stable",
+    "summary": "Performance stayed roughly flat after scheduling: sampled CPU 29.2% -> 28.2% and memory 61.6% -> 61.0%. Focus CPU 269.8% -> 61.7%.",
+    "predicted_intent": "Coding",
+    "effective_intent": "Coding",
+    "confidence": 92,
+    "active_app": "Google Chrome",
+    "matched_processes": [
+      "google chrome",
+      "google chrome helper",
+      "google chrome helper (renderer)"
+    ],
+    "focus_app": "google chrome",
+    "previous_priority_level": "below",
+    "before": {
+      "cpu_total": 27.1,
+      "ram_percent": 62.5,
+      "focus_cpu_percent": 269.8,
+      "focus_memory_mb": 4692.5
+    },
+    "after": {
+      "cpu_total": 31.0,
+      "ram_percent": 61.2,
+      "focus_cpu_percent": 61.7,
+      "focus_memory_mb": 3308.5
+    },
+    "delta": {
+      "cpu_total": 3.9,
+      "focus_cpu_percent": -100.0,
+      "focus_memory_mb": -1384.0
+    },
+    "performance": {
+      "before": {
+        "cpu": 29.2,
+        "memory": 61.6
+      },
+      "after": {
+        "cpu": 28.2,
+        "memory": 61.0
+      },
+      "delta": {
+        "cpu": -1.0,
+        "memory": -0.6
+      },
+      "result": "stable"
+    },
+    "adaptive_aggression": 0,
+    "ml_recommended_aggression": 0,
+    "adaptive_weights": {
+      "process_cpu": 0.4766,
+      "intent_weight": 0.3766,
+      "history_score": 0.069,
+      "system_load": 0.0778
+    }
+  },
+  {
+    "timestamp": 1776600944.3465412,
+    "enabled": true,
+    "result": "improved",
+    "outcome": "improved",
+    "summary": "Load dropped after scheduling: sampled CPU 50.5% -> 28.6% and memory 67.1% -> 64.2%. Focus CPU 328.6% -> 199.1%.",
+    "predicted_intent": "Coding",
+    "effective_intent": "Coding",
+    "confidence": 92,
+    "active_app": "Google Chrome",
+    "matched_processes": [
+      "google chrome",
+      "google chrome helper",
+      "google chrome helper (renderer)"
+    ],
+    "focus_app": "google chrome",
+    "previous_priority_level": "below",
+    "before": {
+      "cpu_total": 37.9,
+      "ram_percent": 66.2,
+      "focus_cpu_percent": 328.6,
+      "focus_memory_mb": 3727.1
+    },
+    "after": {
+      "cpu_total": 30.3,
+      "ram_percent": 64.0,
+      "focus_cpu_percent": 199.1,
+      "focus_memory_mb": 3119.9
+    },
+    "delta": {
+      "cpu_total": -7.6,
+      "focus_cpu_percent": -100.0,
+      "focus_memory_mb": -607.2
+    },
+    "performance": {
+      "before": {
+        "cpu": 50.5,
+        "memory": 67.1
+      },
+      "after": {
+        "cpu": 28.6,
+        "memory": 64.2
+      },
+      "delta": {
+        "cpu": -21.9,
+        "memory": -2.9
+      },
+      "result": "improved"
+    },
+    "adaptive_aggression": 0,
+    "ml_recommended_aggression": 0,
+    "adaptive_weights": {
+      "process_cpu": 0.4961,
+      "intent_weight": 0.3912,
+      "history_score": 0.05,
+      "system_load": 0.0627
+    }
+  },
+  {
+    "timestamp": 1776600962.198005,
+    "enabled": true,
+    "result": "improved",
+    "outcome": "improved",
+    "summary": "Load dropped after scheduling: sampled CPU 100.0% -> 29.4% and memory 65.3% -> 65.1%. Focus CPU 438.6% -> 242.6%.",
+    "predicted_intent": "Coding",
+    "effective_intent": "Coding",
+    "confidence": 92,
+    "active_app": "Google Chrome",
+    "matched_processes": [
+      "google chrome",
+      "google chrome helper",
+      "google chrome helper (renderer)"
+    ],
+    "focus_app": "google chrome",
+    "previous_priority_level": "idle",
+    "before": {
+      "cpu_total": 91.1,
+      "ram_percent": 64.9,
+      "focus_cpu_percent": 438.6,
+      "focus_memory_mb": 3321.5
+    },
+    "after": {
+      "cpu_total": 35.1,
+      "ram_percent": 64.8,
+      "focus_cpu_percent": 242.6,
+      "focus_memory_mb": 3781.2
+    },
+    "delta": {
+      "cpu_total": -56.0,
+      "focus_cpu_percent": -100.0,
+      "focus_memory_mb": 459.7
+    },
+    "performance": {
+      "before": {
+        "cpu": 100.0,
+        "memory": 65.3
+      },
+      "after": {
+        "cpu": 29.4,
+        "memory": 65.1
+      },
+      "delta": {
+        "cpu": -70.6,
+        "memory": -0.2
+      },
+      "result": "improved"
+    },
+    "adaptive_aggression": 0,
+    "ml_recommended_aggression": 0,
+    "adaptive_weights": {
+      "process_cpu": 0.5048,
+      "intent_weight": 0.3973,
+      "history_score": 0.0489,
+      "system_load": 0.0489
+    }
+  },
+  {
+    "timestamp": 1776600980.1173508,
+    "enabled": true,
+    "result": "improved",
+    "outcome": "improved",
+    "summary": "Load dropped after scheduling: sampled CPU 99.0% -> 41.5% and memory 65.2% -> 63.1%. Focus CPU 201.8% -> 186.7%.",
+    "predicted_intent": "Coding",
+    "effective_intent": "Coding",
+    "confidence": 92,
+    "active_app": "Finder",
+    "matched_processes": [
+      "finder"
+    ],
+    "focus_app": "finder",
+    "previous_priority_level": "below",
+    "before": {
+      "cpu_total": 52.3,
+      "ram_percent": 65.6,
+      "focus_cpu_percent": 201.8,
+      "focus_memory_mb": 467.0
+    },
+    "after": {
+      "cpu_total": 39.3,
+      "ram_percent": 63.1,
+      "focus_cpu_percent": 186.7,
+      "focus_memory_mb": 2999.2
+    },
+    "delta": {
+      "cpu_total": -13.0,
+      "focus_cpu_percent": -15.1,
+      "focus_memory_mb": 2532.2
+    },
+    "performance": {
+      "before": {
+        "cpu": 99.0,
+        "memory": 65.2
+      },
+      "after": {
+        "cpu": 41.5,
+        "memory": 63.1
+      },
+      "delta": {
+        "cpu": -57.5,
+        "memory": -2.1
+      },
+      "result": "improved"
+    },
+    "adaptive_aggression": 0,
+    "ml_recommended_aggression": 0,
+    "adaptive_weights": {
+      "process_cpu": 0.506,
+      "intent_weight": 0.3976,
+      "history_score": 0.0482,
+      "system_load": 0.0482
+    }
+  },
+  {
+    "timestamp": 1776604767.6480398,
+    "enabled": true,
+    "result": "improved",
+    "outcome": "improved",
+    "summary": "Load dropped after scheduling: sampled CPU 44.3% -> 31.2% and memory 68.8% -> 65.1%. Focus CPU 101.3% -> 63.8%.",
+    "predicted_intent": "Coding",
+    "effective_intent": "Coding",
+    "confidence": 92,
+    "active_app": "Google Chrome",
+    "matched_processes": [
+      "google chrome",
+      "google chrome helper",
+      "google chrome helper (alerts)",
+      "google chrome helper (renderer)"
+    ],
+    "focus_app": "google chrome",
+    "previous_priority_level": "below",
+    "before": {
+      "cpu_total": 52.0,
+      "ram_percent": 67.6,
+      "focus_cpu_percent": 101.3,
+      "focus_memory_mb": 3544.9
+    },
+    "after": {
+      "cpu_total": 42.2,
+      "ram_percent": 65.4,
+      "focus_cpu_percent": 63.8,
+      "focus_memory_mb": 3743.3
+    },
+    "delta": {
+      "cpu_total": -9.8,
+      "focus_cpu_percent": -37.5,
+      "focus_memory_mb": 198.4
+    },
+    "performance": {
+      "before": {
+        "cpu": 44.3,
+        "memory": 68.8
+      },
+      "after": {
+        "cpu": 31.2,
+        "memory": 65.1
+      },
+      "delta": {
+        "cpu": -13.1,
+        "memory": -3.7
+      },
+      "result": "improved"
+    },
+    "adaptive_aggression": 0,
+    "ml_recommended_aggression": 0,
+    "adaptive_weights": {
+      "process_cpu": 0.5063,
+      "intent_weight": 0.3971,
+      "history_score": 0.0483,
+      "system_load": 0.0483
+    }
+  },
+  {
+    "timestamp": 1776604785.638943,
+    "enabled": true,
+    "result": "stable",
+    "outcome": "stable",
+    "summary": "Performance stayed roughly flat after scheduling: sampled CPU 36.5% -> 38.0% and memory 66.6% -> 66.1%. Focus CPU 100.4% -> 102.1%.",
+    "predicted_intent": "Coding",
+    "effective_intent": "Coding",
+    "confidence": 92,
+    "active_app": "Google Chrome",
+    "matched_processes": [
+      "google chrome",
+      "google chrome helper",
+      "google chrome helper (alerts)",
+      "google chrome helper (renderer)"
+    ],
+    "focus_app": "google chrome",
+    "previous_priority_level": "below",
+    "before": {
+      "cpu_total": 0.0,
+      "ram_percent": 66.6,
+      "focus_cpu_percent": 100.4,
+      "focus_memory_mb": 3850.3
+    },
+    "after": {
+      "cpu_total": 27.7,
+      "ram_percent": 65.7,
+      "focus_cpu_percent": 102.1,
+      "focus_memory_mb": 3586.6
+    },
+    "delta": {
+      "cpu_total": 27.7,
+      "focus_cpu_percent": 1.7,
+      "focus_memory_mb": -263.7
+    },
+    "performance": {
+      "before": {
+        "cpu": 36.5,
+        "memory": 66.6
+      },
+      "after": {
+        "cpu": 38.0,
+        "memory": 66.1
+      },
+      "delta": {
+        "cpu": 1.5,
+        "memory": -0.5
+      },
+      "result": "stable"
+    },
+    "adaptive_aggression": 1,
+    "ml_recommended_aggression": 1,
+    "adaptive_weights": {
+      "process_cpu": 0.4979,
+      "intent_weight": 0.375,
+      "history_score": 0.0636,
+      "system_load": 0.0636
+    }
+  },
+  {
+    "timestamp": 1776604803.588785,
+    "enabled": true,
+    "result": "improved",
+    "outcome": "improved",
+    "summary": "Load dropped after scheduling: sampled CPU 42.8% -> 36.3% and memory 66.2% -> 65.2%. Focus CPU 100.1% -> 88.1%.",
+    "predicted_intent": "Coding",
+    "effective_intent": "Coding",
+    "confidence": 92,
+    "active_app": "Google Chrome",
+    "matched_processes": [
+      "google chrome",
+      "google chrome helper",
+      "google chrome helper (alerts)",
+      "google chrome helper (renderer)"
+    ],
+    "focus_app": "google chrome",
+    "previous_priority_level": "below",
+    "before": {
+      "cpu_total": 25.4,
+      "ram_percent": 65.9,
+      "focus_cpu_percent": 100.1,
+      "focus_memory_mb": 3653.8
+    },
+    "after": {
+      "cpu_total": 0.0,
+      "ram_percent": 65.1,
+      "focus_cpu_percent": 88.1,
+      "focus_memory_mb": 3433.8
+    },
+    "delta": {
+      "cpu_total": -25.4,
+      "focus_cpu_percent": -12.0,
+      "focus_memory_mb": -220.0
+    },
+    "performance": {
+      "before": {
+        "cpu": 42.8,
+        "memory": 66.2
+      },
+      "after": {
+        "cpu": 36.3,
+        "memory": 65.2
+      },
+      "delta": {
+        "cpu": -6.5,
+        "memory": -1.0
+      },
+      "result": "improved"
+    },
+    "adaptive_aggression": 0,
+    "ml_recommended_aggression": 0,
+    "adaptive_weights": {
+      "process_cpu": 0.5138,
+      "intent_weight": 0.3869,
+      "history_score": 0.0496,
+      "system_load": 0.0496
+    }
+  },
+  {
+    "timestamp": 1776604821.514693,
+    "enabled": true,
+    "result": "improved",
+    "outcome": "improved",
+    "summary": "Load dropped after scheduling: sampled CPU 38.7% -> 20.0% and memory 66.1% -> 64.5%. Focus CPU 1049.9% -> 101.0%.",
+    "predicted_intent": "Coding",
+    "effective_intent": "Coding",
+    "confidence": 92,
+    "active_app": "Google Chrome",
+    "matched_processes": [
+      "google chrome",
+      "google chrome helper",
+      "google chrome helper (alerts)",
+      "google chrome helper (renderer)"
+    ],
+    "focus_app": "google chrome",
+    "previous_priority_level": "below",
+    "before": {
+      "cpu_total": 32.1,
+      "ram_percent": 65.6,
+      "focus_cpu_percent": 1049.9,
+      "focus_memory_mb": 3793.8
+    },
+    "after": {
+      "cpu_total": 29.4,
+      "ram_percent": 64.4,
+      "focus_cpu_percent": 101.0,
+      "focus_memory_mb": 3437.3
+    },
+    "delta": {
+      "cpu_total": -2.7,
+      "focus_cpu_percent": -100.0,
+      "focus_memory_mb": -356.5
+    },
+    "performance": {
+      "before": {
+        "cpu": 38.7,
+        "memory": 66.1
+      },
+      "after": {
+        "cpu": 20.0,
+        "memory": 64.5
+      },
+      "delta": {
+        "cpu": -18.7,
+        "memory": -1.6
+      },
+      "result": "improved"
+    },
+    "adaptive_aggression": 0,
+    "ml_recommended_aggression": 0,
+    "adaptive_weights": {
+      "process_cpu": 0.5154,
+      "intent_weight": 0.388,
+      "history_score": 0.0483,
+      "system_load": 0.0483
+    }
+  },
+  {
+    "timestamp": 1776604840.525377,
+    "enabled": true,
+    "result": "regressed",
+    "outcome": "regressed",
+    "summary": "Load rose after scheduling: sampled CPU 33.2% -> 39.4% and memory 65.9% -> 65.4%. Focus CPU 357.2% -> 475.2%.",
+    "predicted_intent": "Coding",
+    "effective_intent": "Coding",
+    "confidence": 92,
+    "active_app": "Electron",
+    "matched_processes": [
+      "electron"
+    ],
+    "focus_app": "electron",
+    "previous_priority_level": "below",
+    "before": {
+      "cpu_total": 29.5,
+      "ram_percent": 65.8,
+      "focus_cpu_percent": 357.2,
+      "focus_memory_mb": 1582.4
+    },
+    "after": {
+      "cpu_total": 34.9,
+      "ram_percent": 65.8,
+      "focus_cpu_percent": 475.2,
+      "focus_memory_mb": 1249.9
+    },
+    "delta": {
+      "cpu_total": 5.4,
+      "focus_cpu_percent": 100.0,
+      "focus_memory_mb": -332.5
+    },
+    "performance": {
+      "before": {
+        "cpu": 33.2,
+        "memory": 65.9
+      },
+      "after": {
+        "cpu": 39.4,
+        "memory": 65.4
+      },
+      "delta": {
+        "cpu": 6.2,
+        "memory": -0.5
+      },
+      "result": "regressed"
+    },
+    "adaptive_aggression": 2,
+    "ml_recommended_aggression": 1,
+    "adaptive_weights": {
+      "process_cpu": 0.4754,
+      "intent_weight": 0.378,
+      "history_score": 0.0733,
+      "system_load": 0.0733
+    }
+  },
+  {
+    "timestamp": 1776604858.316705,
+    "enabled": true,
+    "result": "improved",
+    "outcome": "improved",
+    "summary": "Load dropped after scheduling: sampled CPU 58.8% -> 29.5% and memory 64.8% -> 64.9%. Focus CPU 103.1% -> 752.9%.",
+    "predicted_intent": "Coding",
+    "effective_intent": "Coding",
+    "confidence": 92,
+    "active_app": "Electron",
+    "matched_processes": [
+      "electron"
+    ],
+    "focus_app": "electron",
+    "previous_priority_level": "below",
+    "before": {
+      "cpu_total": 39.1,
+      "ram_percent": 64.6,
+      "focus_cpu_percent": 103.1,
+      "focus_memory_mb": 694.8
+    },
+    "after": {
+      "cpu_total": 30.8,
+      "ram_percent": 64.8,
+      "focus_cpu_percent": 752.9,
+      "focus_memory_mb": 3145.9
+    },
+    "delta": {
+      "cpu_total": -8.3,
+      "focus_cpu_percent": 100.0,
+      "focus_memory_mb": 2451.1
+    },
+    "performance": {
+      "before": {
+        "cpu": 58.8,
+        "memory": 64.8
+      },
+      "after": {
+        "cpu": 29.5,
+        "memory": 64.9
+      },
+      "delta": {
+        "cpu": -29.3,
+        "memory": 0.1
+      },
+      "result": "improved"
+    },
+    "adaptive_aggression": 0,
+    "ml_recommended_aggression": 1,
+    "adaptive_weights": {
+      "process_cpu": 0.4954,
+      "intent_weight": 0.393,
+      "history_score": 0.0533,
+      "system_load": 0.0583
+    }
+  },
+  {
+    "timestamp": 1776604875.849358,
+    "enabled": true,
+    "result": "regressed",
+    "outcome": "regressed",
+    "summary": "Load rose after scheduling: sampled CPU 35.6% -> 44.6% and memory 65.2% -> 65.3%. Focus CPU 155.7% -> 305.8%.",
+    "predicted_intent": "Coding",
+    "effective_intent": "Coding",
+    "confidence": 92,
+    "active_app": "Google Chrome",
+    "matched_processes": [
+      "google chrome",
+      "google chrome helper",
+      "google chrome helper (alerts)",
+      "google chrome helper (renderer)"
+    ],
+    "focus_app": "google chrome",
+    "previous_priority_level": "below",
+    "before": {
+      "cpu_total": 0.0,
+      "ram_percent": 65.2,
+      "focus_cpu_percent": 155.7,
+      "focus_memory_mb": 3182.5
+    },
+    "after": {
+      "cpu_total": 31.6,
+      "ram_percent": 65.9,
+      "focus_cpu_percent": 305.8,
+      "focus_memory_mb": 1335.8
+    },
+    "delta": {
+      "cpu_total": 31.6,
+      "focus_cpu_percent": 100.0,
+      "focus_memory_mb": -1846.7
+    },
+    "performance": {
+      "before": {
+        "cpu": 35.6,
+        "memory": 65.2
+      },
+      "after": {
+        "cpu": 44.6,
+        "memory": 65.3
+      },
+      "delta": {
+        "cpu": 9.0,
+        "memory": 0.1
+      },
+      "result": "regressed"
+    },
+    "adaptive_aggression": 2,
+    "ml_recommended_aggression": 1,
+    "adaptive_weights": {
+      "process_cpu": 0.4554,
+      "intent_weight": 0.383,
+      "history_score": 0.0783,
+      "system_load": 0.0833
+    }
+  },
+  {
+    "timestamp": 1776604894.616488,
+    "enabled": true,
+    "result": "improved",
+    "outcome": "improved",
+    "summary": "Load dropped after scheduling: sampled CPU 98.0% -> 32.0% and memory 68.2% -> 67.3%. Focus CPU 110.0% -> 772.1%.",
+    "predicted_intent": "Coding",
+    "effective_intent": "Coding",
+    "confidence": 92,
+    "active_app": "Electron",
+    "matched_processes": [
+      "electron"
+    ],
+    "focus_app": "electron",
+    "previous_priority_level": "idle",
+    "before": {
+      "cpu_total": 81.5,
+      "ram_percent": 69.2,
+      "focus_cpu_percent": 110.0,
+      "focus_memory_mb": 718.7
+    },
+    "after": {
+      "cpu_total": 29.3,
+      "ram_percent": 66.3,
+      "focus_cpu_percent": 772.1,
+      "focus_memory_mb": 4791.7
+    },
+    "delta": {
+      "cpu_total": -52.2,
+      "focus_cpu_percent": 100.0,
+      "focus_memory_mb": 4073.0
+    },
+    "performance": {
+      "before": {
+        "cpu": 98.0,
+        "memory": 68.2
+      },
+      "after": {
+        "cpu": 32.0,
+        "memory": 67.3
+      },
+      "delta": {
+        "cpu": -66.0,
+        "memory": -0.9
+      },
+      "result": "improved"
+    },
+    "adaptive_aggression": 1,
+    "ml_recommended_aggression": 1,
+    "adaptive_weights": {
+      "process_cpu": 0.4754,
+      "intent_weight": 0.398,
+      "history_score": 0.0583,
+      "system_load": 0.0683
+    }
+  },
+  {
+    "timestamp": 1776604912.207649,
+    "enabled": true,
+    "result": "improved",
+    "outcome": "improved",
+    "summary": "Load dropped after scheduling: sampled CPU 100.0% -> 58.6% and memory 70.7% -> 69.4%. Focus CPU 82.2% -> 115.7%.",
+    "predicted_intent": "Coding",
+    "effective_intent": "Coding",
+    "confidence": 92,
+    "active_app": "Google Chrome",
+    "matched_processes": [
+      "google chrome",
+      "google chrome helper",
+      "google chrome helper (alerts)",
+      "google chrome helper (renderer)"
+    ],
+    "focus_app": "google chrome",
+    "previous_priority_level": "below",
+    "before": {
+      "cpu_total": 0.0,
+      "ram_percent": 71.0,
+      "focus_cpu_percent": 82.2,
+      "focus_memory_mb": 2099.8
+    },
+    "after": {
+      "cpu_total": 47.2,
+      "ram_percent": 69.2,
+      "focus_cpu_percent": 115.7,
+      "focus_memory_mb": 5132.3
+    },
+    "delta": {
+      "cpu_total": 47.2,
+      "focus_cpu_percent": 33.5,
+      "focus_memory_mb": 3032.5
+    },
+    "performance": {
+      "before": {
+        "cpu": 100.0,
+        "memory": 70.7
+      },
+      "after": {
+        "cpu": 58.6,
+        "memory": 69.4
+      },
+      "delta": {
+        "cpu": -41.4,
+        "memory": -1.3
+      },
+      "result": "improved"
+    },
+    "adaptive_aggression": 0,
+    "ml_recommended_aggression": 1,
+    "adaptive_weights": {
+      "process_cpu": 0.4897,
+      "intent_weight": 0.4082,
+      "history_score": 0.0494,
+      "system_load": 0.0527
+    }
+  },
+  {
+    "timestamp": 1776604929.5383968,
+    "enabled": true,
+    "result": "improved",
+    "outcome": "improved",
+    "summary": "Load dropped after scheduling: sampled CPU 100.0% -> 42.8% and memory 69.3% -> 69.9%. Focus CPU 100.4% -> 480.3%.",
+    "predicted_intent": "Coding",
+    "effective_intent": "Coding",
+    "confidence": 92,
+    "active_app": "Google Chrome",
+    "matched_processes": [
+      "google chrome",
+      "google chrome helper",
+      "google chrome helper (alerts)",
+      "google chrome helper (renderer)"
+    ],
+    "focus_app": "google chrome",
+    "previous_priority_level": "below",
+    "before": {
+      "cpu_total": 0.0,
+      "ram_percent": 69.1,
+      "focus_cpu_percent": 100.4,
+      "focus_memory_mb": 2182.5
+    },
+    "after": {
+      "cpu_total": 57.0,
+      "ram_percent": 69.9,
+      "focus_cpu_percent": 480.3,
+      "focus_memory_mb": 4878.5
+    },
+    "delta": {
+      "cpu_total": 57.0,
+      "focus_cpu_percent": 100.0,
+      "focus_memory_mb": 2696.0
+    },
+    "performance": {
+      "before": {
+        "cpu": 100.0,
+        "memory": 69.3
+      },
+      "after": {
+        "cpu": 42.8,
+        "memory": 69.9
+      },
+      "delta": {
+        "cpu": -57.2,
+        "memory": 0.6
+      },
+      "result": "improved"
+    },
+    "adaptive_aggression": 0,
+    "ml_recommended_aggression": 1,
+    "adaptive_weights": {
+      "process_cpu": 0.4935,
+      "intent_weight": 0.4097,
+      "history_score": 0.0484,
+      "system_load": 0.0484
+    }
+  },
+  {
+    "timestamp": 1776604946.3020291,
+    "enabled": true,
+    "result": "improved",
+    "outcome": "improved",
+    "summary": "Load dropped after scheduling: sampled CPU 100.0% -> 37.3% and memory 70.1% -> 68.2%. Focus CPU 102.0% -> 165.3%.",
+    "predicted_intent": "Coding",
+    "effective_intent": "Coding",
+    "confidence": 92,
+    "active_app": "Google Chrome",
+    "matched_processes": [
+      "google chrome",
+      "google chrome helper",
+      "google chrome helper (alerts)",
+      "google chrome helper (renderer)"
+    ],
+    "focus_app": "google chrome",
+    "previous_priority_level": "idle",
+    "before": {
+      "cpu_total": 100.0,
+      "ram_percent": 70.1,
+      "focus_cpu_percent": 102.0,
+      "focus_memory_mb": 2462.8
+    },
+    "after": {
+      "cpu_total": 49.7,
+      "ram_percent": 69.0,
+      "focus_cpu_percent": 165.3,
+      "focus_memory_mb": 5358.3
+    },
+    "delta": {
+      "cpu_total": -50.3,
+      "focus_cpu_percent": 63.3,
+      "focus_memory_mb": 2895.5
+    },
+    "performance": {
+      "before": {
+        "cpu": 100.0,
+        "memory": 70.1
+      },
+      "after": {
+        "cpu": 37.3,
+        "memory": 68.2
+      },
+      "delta": {
+        "cpu": -62.7,
+        "memory": -1.9
+      },
+      "result": "improved"
+    },
+    "adaptive_aggression": 1,
+    "ml_recommended_aggression": 1,
+    "adaptive_weights": {
+      "process_cpu": 0.4946,
+      "intent_weight": 0.4091,
+      "history_score": 0.0482,
+      "system_load": 0.0482
+    }
+  },
+  {
+    "timestamp": 1776604963.4315488,
+    "enabled": true,
+    "result": "improved",
+    "outcome": "improved",
+    "summary": "Load dropped after scheduling: sampled CPU 100.0% -> 35.3% and memory 68.7% -> 68.5%. Focus CPU 695.4% -> 752.9%.",
+    "predicted_intent": "Coding",
+    "effective_intent": "Coding",
+    "confidence": 92,
+    "active_app": "Google Chrome",
+    "matched_processes": [
+      "google chrome",
+      "google chrome helper",
+      "google chrome helper (alerts)",
+      "google chrome helper (renderer)"
+    ],
+    "focus_app": "google chrome",
+    "previous_priority_level": "idle",
+    "before": {
+      "cpu_total": 99.7,
+      "ram_percent": 68.7,
+      "focus_cpu_percent": 695.4,
+      "focus_memory_mb": 5634.8
+    },
+    "after": {
+      "cpu_total": 45.5,
+      "ram_percent": 68.5,
+      "focus_cpu_percent": 752.9,
+      "focus_memory_mb": 5967.7
+    },
+    "delta": {
+      "cpu_total": -54.2,
+      "focus_cpu_percent": 57.5,
+      "focus_memory_mb": 332.9
+    },
+    "performance": {
+      "before": {
+        "cpu": 100.0,
+        "memory": 68.7
+      },
+      "after": {
+        "cpu": 35.3,
+        "memory": 68.5
+      },
+      "delta": {
+        "cpu": -64.7,
+        "memory": -0.2
+      },
+      "result": "improved"
+    },
+    "adaptive_aggression": 1,
+    "ml_recommended_aggression": 1,
+    "adaptive_weights": {
+      "process_cpu": 0.4954,
+      "intent_weight": 0.4083,
+      "history_score": 0.0481,
+      "system_load": 0.0481
+    }
+  },
+  {
+    "timestamp": 1776604980.464551,
+    "enabled": true,
+    "result": "improved",
+    "outcome": "improved",
+    "summary": "Load dropped after scheduling: sampled CPU 100.0% -> 45.4% and memory 69.9% -> 68.8%. Focus CPU 317.8% -> 102.4%.",
+    "predicted_intent": "Coding",
+    "effective_intent": "Coding",
+    "confidence": 92,
+    "active_app": "Google Chrome",
+    "matched_processes": [
+      "google chrome",
+      "google chrome helper",
+      "google chrome helper (alerts)",
+      "google chrome helper (renderer)"
+    ],
+    "focus_app": "google chrome",
+    "previous_priority_level": "idle",
+    "before": {
+      "cpu_total": 100.0,
+      "ram_percent": 69.9,
+      "focus_cpu_percent": 317.8,
+      "focus_memory_mb": 6067.4
+    },
+    "after": {
+      "cpu_total": 59.0,
+      "ram_percent": 69.0,
+      "focus_cpu_percent": 102.4,
+      "focus_memory_mb": 5174.8
+    },
+    "delta": {
+      "cpu_total": -41.0,
+      "focus_cpu_percent": -100.0,
+      "focus_memory_mb": -892.6
+    },
+    "performance": {
+      "before": {
+        "cpu": 100.0,
+        "memory": 69.9
+      },
+      "after": {
+        "cpu": 45.4,
+        "memory": 68.8
+      },
+      "delta": {
+        "cpu": -54.6,
+        "memory": -1.1
+      },
+      "result": "improved"
+    },
+    "adaptive_aggression": 0,
+    "ml_recommended_aggression": 0,
+    "adaptive_weights": {
+      "process_cpu": 0.4962,
+      "intent_weight": 0.4075,
+      "history_score": 0.0481,
+      "system_load": 0.0481
+    }
+  },
+  {
+    "timestamp": 1776604997.811287,
+    "enabled": true,
+    "result": "improved",
+    "outcome": "improved",
+    "summary": "Load dropped after scheduling: sampled CPU 100.0% -> 56.3% and memory 69.0% -> 70.6%. Focus CPU 99.6% -> 450.2%.",
+    "predicted_intent": "Coding",
+    "effective_intent": "Coding",
+    "confidence": 92,
+    "active_app": "Google Chrome",
+    "matched_processes": [
+      "google chrome",
+      "google chrome helper",
+      "google chrome helper (alerts)",
+      "google chrome helper (renderer)"
+    ],
+    "focus_app": "google chrome",
+    "previous_priority_level": "idle",
+    "before": {
+      "cpu_total": 100.0,
+      "ram_percent": 69.1,
+      "focus_cpu_percent": 99.6,
+      "focus_memory_mb": 2462.5
+    },
+    "after": {
+      "cpu_total": 55.0,
+      "ram_percent": 69.9,
+      "focus_cpu_percent": 450.2,
+      "focus_memory_mb": 2170.7
+    },
+    "delta": {
+      "cpu_total": -45.0,
+      "focus_cpu_percent": 100.0,
+      "focus_memory_mb": -291.8
+    },
+    "performance": {
+      "before": {
+        "cpu": 100.0,
+        "memory": 69.0
+      },
+      "after": {
+        "cpu": 56.3,
+        "memory": 70.6
+      },
+      "delta": {
+        "cpu": -43.7,
+        "memory": 1.6
+      },
+      "result": "improved"
+    },
+    "adaptive_aggression": 1,
+    "ml_recommended_aggression": 1,
+    "adaptive_weights": {
+      "process_cpu": 0.497,
+      "intent_weight": 0.4068,
+      "history_score": 0.0481,
+      "system_load": 0.0481
+    }
+  },
+  {
+    "timestamp": 1776605015.587877,
+    "enabled": true,
+    "result": "improved",
+    "outcome": "improved",
+    "summary": "Load dropped after scheduling: sampled CPU 100.0% -> 39.1% and memory 69.3% -> 68.3%. Focus CPU 227.3% -> 226.0%.",
+    "predicted_intent": "Coding",
+    "effective_intent": "Coding",
+    "confidence": 92,
+    "active_app": "Google Chrome",
+    "matched_processes": [
+      "google chrome",
+      "google chrome helper",
+      "google chrome helper (alerts)",
+      "google chrome helper (renderer)"
+    ],
+    "focus_app": "google chrome",
+    "previous_priority_level": "idle",
+    "before": {
+      "cpu_total": 100.0,
+      "ram_percent": 69.2,
+      "focus_cpu_percent": 227.3,
+      "focus_memory_mb": 2438.2
+    },
+    "after": {
+      "cpu_total": 43.7,
+      "ram_percent": 68.2,
+      "focus_cpu_percent": 226.0,
+      "focus_memory_mb": 4244.6
+    },
+    "delta": {
+      "cpu_total": -56.3,
+      "focus_cpu_percent": -1.3,
+      "focus_memory_mb": 1806.4
+    },
+    "performance": {
+      "before": {
+        "cpu": 100.0,
+        "memory": 69.3
+      },
+      "after": {
+        "cpu": 39.1,
+        "memory": 68.3
+      },
+      "delta": {
+        "cpu": -60.9,
+        "memory": -1.0
+      },
+      "result": "improved"
+    },
+    "adaptive_aggression": 1,
+    "ml_recommended_aggression": 1,
+    "adaptive_weights": {
+      "process_cpu": 0.4977,
+      "intent_weight": 0.406,
+      "history_score": 0.0481,
+      "system_load": 0.0481
+    }
+  },
+  {
+    "timestamp": 1776605032.540233,
+    "enabled": true,
+    "result": "improved",
+    "outcome": "improved",
+    "summary": "Load dropped after scheduling: sampled CPU 99.0% -> 35.1% and memory 66.7% -> 68.6%. Focus CPU 215.5% -> 148.6%.",
+    "predicted_intent": "Coding",
+    "effective_intent": "Coding",
+    "confidence": 92,
+    "active_app": "Electron",
+    "matched_processes": [
+      "electron"
+    ],
+    "focus_app": "electron",
+    "previous_priority_level": "idle",
+    "before": {
+      "cpu_total": 99.7,
+      "ram_percent": 66.3,
+      "focus_cpu_percent": 215.5,
+      "focus_memory_mb": 1365.6
+    },
+    "after": {
+      "cpu_total": 0.0,
+      "ram_percent": 68.4,
+      "focus_cpu_percent": 148.6,
+      "focus_memory_mb": 4521.5
+    },
+    "delta": {
+      "cpu_total": -99.7,
+      "focus_cpu_percent": -66.9,
+      "focus_memory_mb": 3155.9
+    },
+    "performance": {
+      "before": {
+        "cpu": 99.0,
+        "memory": 66.7
+      },
+      "after": {
+        "cpu": 35.1,
+        "memory": 68.6
+      },
+      "delta": {
+        "cpu": -63.9,
+        "memory": 1.9
+      },
+      "result": "improved"
+    },
+    "adaptive_aggression": 0,
+    "ml_recommended_aggression": 0,
+    "adaptive_weights": {
+      "process_cpu": 0.4984,
+      "intent_weight": 0.4053,
+      "history_score": 0.0481,
+      "system_load": 0.0481
+    }
+  },
+  {
+    "timestamp": 1776605048.7897449,
+    "enabled": true,
+    "result": "improved",
+    "outcome": "improved",
+    "summary": "Load dropped after scheduling: sampled CPU 100.0% -> 40.8% and memory 67.9% -> 65.6%. Focus CPU 220.6% -> 196.1%.",
+    "predicted_intent": "Coding",
+    "effective_intent": "Coding",
+    "confidence": 92,
+    "active_app": "Google Chrome",
+    "matched_processes": [
+      "google chrome",
+      "google chrome helper"
+    ],
+    "focus_app": "google chrome",
+    "previous_priority_level": "idle",
+    "before": {
+      "cpu_total": 100.0,
+      "ram_percent": 67.8,
+      "focus_cpu_percent": 220.6,
+      "focus_memory_mb": 2919.2
+    },
+    "after": {
+      "cpu_total": 33.4,
+      "ram_percent": 65.6,
+      "focus_cpu_percent": 196.1,
+      "focus_memory_mb": 2876.8
+    },
+    "delta": {
+      "cpu_total": -66.6,
+      "focus_cpu_percent": -24.5,
+      "focus_memory_mb": -42.4
+    },
+    "performance": {
+      "before": {
+        "cpu": 100.0,
+        "memory": 67.9
+      },
+      "after": {
+        "cpu": 40.8,
+        "memory": 65.6
+      },
+      "delta": {
+        "cpu": -59.2,
+        "memory": -2.3
+      },
+      "result": "improved"
+    },
+    "adaptive_aggression": 0,
+    "ml_recommended_aggression": 0,
+    "adaptive_weights": {
+      "process_cpu": 0.4991,
+      "intent_weight": 0.4046,
+      "history_score": 0.0481,
+      "system_load": 0.0481
+    }
+  }
+]

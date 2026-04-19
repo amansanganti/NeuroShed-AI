@@ -1,0 +1,8 @@
+{
+  "weights": {
+    "process_cpu": 0.47,
+    "intent_weight": 0.265,
+    "history_score": 0.13,
+    "system_load": 0.135
+  }
+}

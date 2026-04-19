@@ -1,0 +1,1805 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --neon:#00f5c4;--neon2:#7c5cfc;--neon3:#ff6b6b;--amber:#ffb74c;
+  --bg0:#0a0b0f;--bg1:#111318;--bg2:#1a1d26;--bg3:#232738;
+  --t1:#e8eaf6;--t2:#8b90a8;--t3:#555a72;
+  --bdr:rgba(255,255,255,0.07);--bdr2:rgba(0,245,196,0.22);
+}
+html, body{min-height:100%;margin:0;padding:0;background:radial-gradient(circle at top, rgba(0,245,196,.16) 0%, transparent 30%), radial-gradient(circle at 15% 15%, rgba(124,92,252,.12) 0%, transparent 22%), #0a0b0f;color:var(--t1);font-family:'DM Sans',sans-serif;}
+body{padding:0;position:relative;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle at 80% 10%, rgba(255,107,107,.10), transparent 26%), radial-gradient(circle at 10% 80%, rgba(124,92,252,.08), transparent 22%);pointer-events:none;opacity:.85;}
+
+.loading-overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:0;background:radial-gradient(circle at 16% 16%,rgba(0,245,196,.18),transparent 18%),radial-gradient(circle at 80% 8%,rgba(124,92,252,.18),transparent 18%),linear-gradient(180deg,#020408 0%,#040610 44%,#090f1c 100%);z-index:999;overflow:hidden;color:#e8eaf6}
+.loading-overlay::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 18% 16%,rgba(0,245,196,.08),transparent 14%),radial-gradient(circle at 82% 8%,rgba(124,92,252,.12),transparent 12%);pointer-events:none;opacity:.56}
+.loading-overlay::after{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.02),rgba(255,255,255,.02) 1px,transparent 1px,transparent 18px),repeating-linear-gradient(90deg,rgba(255,255,255,.015),rgba(255,255,255,.015) 1px,transparent 1px,transparent 18px);pointer-events:none;opacity:.14;mix-blend-mode:screen}
+.loading-panel{position:relative;z-index:1;width:100%;height:100vh;padding:0;margin:0;display:flex;align-items:center;justify-content:center;background:transparent;border:none;box-shadow:none;backdrop-filter:none;overflow:hidden}
+.loading-scene{position:relative;width:100%;height:100%;max-width:1920px;overflow:hidden}
+.mist-layer{pointer-events:none;position:absolute;inset:0;background:radial-gradient(circle at 26% 18%,rgba(255,255,255,.06),transparent 14%),radial-gradient(circle at 72% 78%,rgba(255,255,255,.04),transparent 12%);opacity:.6}
+.mist-strip{position:absolute;left:-10%;top:0;width:120%;height:100%;background:repeating-linear-gradient(0deg,rgba(255,255,255,.015),rgba(255,255,255,.015) 3px,transparent 3px,transparent 9px);opacity:.08;animation:floatMist 16s linear infinite}
+.mist-strip:nth-child(2){top:10%;opacity:.05;animation-duration:20s;transform:rotate(12deg)}
+@keyframes floatMist{0%{transform:translate3d(0,0,0)}50%{transform:translate3d(12px,0,0)}100%{transform:translate3d(0,0,0)}}
+.scene-grid{position:absolute;inset:0;pointer-events:none;opacity:.18;background-image:radial-gradient(circle at center,rgba(255,255,255,.02),transparent 25%),linear-gradient(180deg,transparent 0%,rgba(0,245,196,.04) 100%);background-size:240px 240px}
+.brain-holo{position:absolute;left:10%;top:50%;width:520px;height:520px;transform:translateY(-50%);transform-style:preserve-3d;animation:rotateBrain 22s linear infinite}
+.brain-holo::before{content:'';position:absolute;inset:0;border-radius:50%;box-shadow:0 0 80px rgba(0,245,196,.22),inset 0 0 90px rgba(124,92,252,.2)}
+.brain-shell{position:absolute;left:50%;top:50%;width:420px;height:420px;transform:translate(-50%,-50%);border-radius:50%;box-shadow:0 0 90px rgba(0,245,196,.14),0 0 180px rgba(124,92,252,.08);background:radial-gradient(circle at 30% 30%,rgba(0,245,196,.22),transparent 38%),radial-gradient(circle at 70% 70%,rgba(124,92,252,.22),transparent 42%),radial-gradient(circle at 50% 50%,rgba(255,255,255,.04),transparent 72%);overflow:hidden;}
+.brain-shell::before{content:'';position:absolute;inset:8px;border-radius:50%;border:1px solid rgba(255,255,255,.07);box-shadow:0 0 80px rgba(0,245,196,.1);pointer-events:none;}
+.brain-grid{position:absolute;inset:24px;border-radius:50%;background:radial-gradient(circle at 40% 20%,rgba(124,92,252,.08),transparent 18%),radial-gradient(circle at 60% 70%,rgba(0,245,196,.08),transparent 20%),repeating-linear-gradient(0deg,transparent 0,transparent 10px,rgba(255,255,255,.02) 10px,rgba(255,255,255,.02) 11px),repeating-linear-gradient(90deg,transparent 0,transparent 10px,rgba(255,255,255,.02) 10px,rgba(255,255,255,.02) 11px);opacity:.7;mix-blend-mode:screen;pointer-events:none;}
+.brain-core{position:absolute;left:50%;top:50%;width:190px;height:190px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(0,245,196,.96),rgba(0,245,196,.12) 42%,transparent 70%),radial-gradient(circle at 70% 70%,rgba(124,92,252,.68),transparent 52%);box-shadow:0 0 140px rgba(0,245,196,.18),0 0 60px rgba(124,92,252,.14);animation:pulseCore 4s ease-in-out infinite;}
+.core-flare{position:absolute;left:50%;top:50%;width:120px;height:120px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(0,245,196,.45),transparent 55%);filter:blur(18px);mix-blend-mode:screen;}
+.holo-ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;mix-blend-mode:screen;}
+.holo-ring-1{width:540px;height:540px;border:1px solid rgba(124,92,252,.12);box-shadow:0 0 90px rgba(124,92,252,.12);animation:ringPulse 12s ease-in-out infinite;}
+.holo-ring-2{width:640px;height:640px;border:1px dashed rgba(0,245,196,.12);box-shadow:0 0 60px rgba(0,245,196,.1);animation:ringPulse 10s ease-in-out infinite reverse;}
+.brain-zone{position:absolute;border-radius:50%;mix-blend-mode:screen;opacity:.94}
+.brain-zone span{position:absolute;top:100%;left:50%;transform:translate(-50%,12px);font-size:11px;color:#fff;text-transform:uppercase;letter-spacing:.18em;opacity:.9;white-space:nowrap}
+.zone-gaming{width:118px;height:118px;left:16%;top:18%;background:rgba(255,107,107,.06);box-shadow:0 0 22px rgba(255,107,107,.18);}
+.zone-gaming span{color:#ffad99}
+.zone-coding{width:140px;height:140px;right:12%;top:18%;background:rgba(0,245,196,.08);box-shadow:0 0 28px rgba(0,245,196,.18);}
+.zone-coding span{color:#7c5cfc}
+.zone-background{width:98px;height:98px;left:28%;bottom:12%;background:rgba(124,92,252,.08);box-shadow:0 0 20px rgba(124,92,252,.16);}
+.zone-background span{color:#8bc8ff}
+.zone-cores{width:160px;height:160px;right:26%;bottom:18%;background:rgba(255,183,76,.08);box-shadow:0 0 30px rgba(255,183,76,.18);}
+.zone-cores span{color:#ffd380}
+.scan-beam{position:absolute;height:5px;left:-36%;width:340px;border-radius:999px;filter:blur(1px);mix-blend-mode:screen;opacity:.92;}
+.scan-one{top:18%;background:linear-gradient(90deg,transparent,rgba(124,92,252,.92),transparent);animation:scanSweep 2.4s ease-in-out infinite;}
+.scan-two{top:48%;background:linear-gradient(90deg,transparent,rgba(0,245,196,.94),transparent);animation:scanSweep 2.2s ease-in-out .5s infinite;}
+.scan-three{top:78%;width:380px;background:linear-gradient(90deg,transparent,rgba(255,183,76,.96),transparent);animation:scanSweep 2.8s ease-in-out 1s infinite;}
+@keyframes rotateBrain{0%{transform:translateY(-50%) rotate(0deg)}100%{transform:translateY(-50%) rotate(360deg)}}
+@keyframes scanSweep{0%{transform:translateX(-320px)}50%{transform:translateX(780px)}100%{transform:translateX(-320px)}}
+@keyframes pulseCore{0%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.04)}100%{transform:translate(-50%,-50%) scale(1)} }
+@keyframes ringPulse{0%{transform:translate(-50%,-50%) scale(0.96)}50%{transform:translate(-50%,-50%) scale(1.02)}100%{transform:translate(-50%,-50%) scale(0.96)}}
+.ui-frost{position:absolute;right:7%;top:50%;width:540px;max-width:47vw;min-width:340px;transform:translateY(-50%);padding:32px;border-radius:32px;background:rgba(8,10,16,.84);border:1px solid rgba(255,255,255,.1);box-shadow:0 40px 120px rgba(0,0,0,.45);backdrop-filter:blur(22px);}
+.ui-frost::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 20% 20%,rgba(0,245,196,.08),transparent 18%),radial-gradient(circle at 82% 20%,rgba(124,92,252,.08),transparent 18%);pointer-events:none;}
+.frost-headline{font-family:'Space Mono',monospace;font-size:11px;color:var(--neon);letter-spacing:.26em;text-transform:uppercase;margin-bottom:18px;}
+.network-grid{position:relative;height:260px;margin-bottom:28px;background:radial-gradient(circle at 20% 20%,rgba(0,245,196,.12),transparent 18%),radial-gradient(circle at 82% 24%,rgba(124,92,252,.12),transparent 18%);border-radius:26px;overflow:hidden;border:1px solid rgba(255,255,255,.08);}
+.network-grid::before{content:'';position:absolute;inset:0;background-image:linear-gradient(120deg,rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(60deg,rgba(255,255,255,.03) 1px,transparent 1px);opacity:.16;pointer-events:none}
+.node{position:absolute;width:12px;height:12px;border-radius:50%;background:rgba(0,245,196,.95);box-shadow:0 0 18px rgba(0,245,196,.35);}
+.node::after{content:'';position:absolute;right:-10px;top:50%;width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.1);transform:translateY(-50%);}
+.node-a{left:18%;top:38%;}
+.node-b{left:44%;top:16%;background:rgba(124,92,252,.95);box-shadow:0 0 20px rgba(124,92,252,.3);}
+.node-c{left:72%;top:42%;}
+.node-d{left:60%;top:72%;background:rgba(255,183,76,.95);box-shadow:0 0 20px rgba(255,183,76,.3);}
+.connector{position:absolute;width:2px;height:130px;left:20%;top:40%;background:linear-gradient(180deg,rgba(0,245,196,.9),transparent);transform:rotate(12deg);}
+.connector:nth-of-type(2){width:2px;height:100px;left:47%;top:20%;background:linear-gradient(180deg,rgba(124,92,252,.9),transparent);transform:rotate(48deg);}
+.connector:nth-of-type(3){width:2px;height:140px;left:68%;top:46%;background:linear-gradient(180deg,rgba(255,183,76,.9),transparent);transform:rotate(-32deg);}
+.trace{position:absolute;width:2px;height:120px;background:linear-gradient(180deg,rgba(0,245,196,.85),transparent);}
+.trace:nth-of-type(1){left:20%;top:40%;transform:rotate(12deg);}
+.trace:nth-of-type(2){left:46%;top:20%;height:100px;transform:rotate(48deg);background:linear-gradient(180deg,rgba(124,92,252,.85),transparent);}
+.trace:nth-of-type(3){left:68%;top:46%;height:140px;transform:rotate(-32deg);background:linear-gradient(180deg,rgba(255,183,76,.85),transparent);}
+.network-label{position:absolute;font-size:11px;color:var(--t2);letter-spacing:.16em;text-transform:uppercase;}
+.net-a{left:12%;top:70%;}
+.net-b{left:34%;top:4%;}
+.net-c{left:70%;top:68%;}
+.net-d{left:56%;top:90%;}
+.progress-card{display:flex;flex-direction:column;align-items:center;gap:18px;padding:26px;border-radius:28px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);}
+.progress-ring{position:relative;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle at center,rgba(255,255,255,.1),transparent 72%);box-shadow:0 0 50px rgba(0,245,196,.14);display:flex;align-items:center;justify-content:center;}
+.progress-ring::before{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(from -90deg,rgba(0,245,196,.95) 0%,rgba(0,245,196,.95) 72%,rgba(255,255,255,.06) 72%,rgba(255,255,255,.06) 100%);animation:rotateRing 5s linear infinite;}
+.progress-ring::after{content:'';position:absolute;inset:22px;border-radius:50%;background:rgba(6,8,14,.96);}
+.progress-ring span{position:relative;font-family:'Space Mono',monospace;font-size:32px;font-weight:800;color:#fff;z-index:1;}
+.progress-text{font-size:13px;text-align:center;color:var(--t2);letter-spacing:.18em;text-transform:uppercase;}
+.progress-meter{position:relative;width:82%;height:6px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;}
+.progress-fill{position:absolute;left:0;top:0;height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,rgba(0,245,196,.95),rgba(124,92,252,.95));transition:width .4s ease;}
+.ambient-ring{position:absolute;left:50%;top:50%;width:920px;height:920px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(0,245,196,.06),transparent 36%),radial-gradient(circle,rgba(124,92,252,.06),transparent 44%);filter:blur(38px);pointer-events:none;}
+.glass-haze{position:absolute;left:50%;top:54%;width:840px;height:420px;transform:translate(-50%,-50%) rotateX(18deg);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);box-shadow:0 0 120px rgba(255,255,255,.03);backdrop-filter:blur(30px);border-radius:42px;pointer-events:none;mix-blend-mode:screen;}
+.core-anchor{position:relative;width:560px;height:560px;display:flex;align-items:center;justify-content:center;z-index:2;}
+.quantum-core{position:relative;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle at 34% 34%,rgba(0,245,196,.98),rgba(0,245,196,.18) 32%,rgba(124,92,252,.16) 54%,transparent 80%);box-shadow:0 0 128px rgba(0,245,196,.24),0 0 180px rgba(124,92,252,.22);overflow:hidden;}
+.quantum-core::before{content:'';position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 38% 38%,rgba(255,255,255,.2),transparent 44%),radial-gradient(circle at 58% 58%,rgba(124,92,252,.22),transparent 42%);mix-blend-mode:screen;}
+.quantum-core::after{content:'';position:absolute;left:50%;top:50%;width:88%;height:88%;transform:translate(-50%,-50%);border-radius:50%;border:1px solid rgba(255,255,255,.14);box-shadow:0 0 32px rgba(0,245,196,.2),inset 0 0 48px rgba(124,92,252,.16);}
+.core-lattice{position:absolute;inset:18%;border-radius:50%;background-image:conic-gradient(from -40deg,rgba(0,245,196,.08),transparent 28%,rgba(124,92,252,.08),transparent 65%);opacity:.78;mix-blend-mode:screen;animation:latticeSpin 22s linear infinite;}
+.core-portal{position:absolute;left:50%;top:50%;width:170px;height:170px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.78),rgba(0,245,196,.24) 26%,rgba(124,92,252,.08) 46%,transparent 72%);box-shadow:0 0 32px rgba(0,245,196,.28);}
+.core-pulse{position:absolute;left:50%;top:50%;width:240px;height:240px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(0,245,196,.16),transparent 62%);animation:pulseGlow 3.4s ease-in-out infinite;}
+.core-flare{position:absolute;left:50%;top:50%;width:120px;height:120px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.62),rgba(0,245,196,.32) 36%,transparent 68%);filter:blur(20px);mix-blend-mode:screen;animation:flarePulse 4.4s ease-in-out infinite;}
+.stream-group{position:absolute;left:50%;top:52%;width:100%;height:100%;pointer-events:none;}
+.stream-line{position:absolute;height:3px;border-radius:999px;background:linear-gradient(90deg,transparent,rgba(0,245,196,.85),rgba(124,92,252,.95),rgba(255,255,255,.9));box-shadow:0 0 22px rgba(0,245,196,.22),0 0 36px rgba(124,92,252,.18);mix-blend-mode:screen;opacity:.92;filter:blur(.5px);animation:flowLine 4.6s linear infinite;}
+.stream-line.dim{background:linear-gradient(90deg,transparent,rgba(0,245,196,.35),rgba(124,92,252,.42),transparent);opacity:.55;box-shadow:0 0 14px rgba(0,245,196,.12),0 0 18px rgba(124,92,252,.1);animation-duration:7.8s;}
+.stream-line.bright{height:4px;box-shadow:0 0 32px rgba(0,245,196,.32),0 0 48px rgba(124,92,252,.26);opacity:1;animation-duration:3.2s;}
+.stream-line-one{top:22%;left:10%;width:240px;transform:rotate(-12deg);}
+.stream-line-two{top:30%;left:8%;width:280px;transform:rotate(-14deg);}
+.stream-line-three{top:38%;left:12%;width:260px;transform:rotate(-10deg);}
+.stream-line-four{top:46%;left:10%;width:320px;transform:rotate(-6deg);}
+.stream-line-five{top:54%;left:12%;width:300px;transform:rotate(6deg);}
+.stream-line-six{top:62%;left:14%;width:260px;transform:rotate(10deg);}
+.stream-line-seven{top:70%;left:18%;width:220px;transform:rotate(16deg);}
+.stream-line-eight{top:48%;left:38%;width:420px;transform:rotate(12deg);background:linear-gradient(90deg,rgba(0,245,196,.15),rgba(0,245,196,.92),rgba(124,92,252,.99),rgba(255,255,255,.96));box-shadow:0 0 54px rgba(0,245,196,.35),0 0 64px rgba(124,92,252,.28);opacity:1;animation-duration:2.8s;}
+.flow-target{position:absolute;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:18px 22px;border-radius:26px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(24px);box-shadow:0 24px 70px rgba(0,0,0,.26);max-width:210px;}
+.flow-boosted{right:7%;top:42%;transform:translateY(-4%);}
+.flow-throttled{left:7%;top:50%;transform:translateY(-4%);}
+.flow-tag{font-size:12px;color:#fff;font-weight:700;letter-spacing:.22em;text-transform:uppercase;}
+.flow-value{font-size:14px;font-weight:800;color:#d7f8ff;line-height:1.2;}
+.flow-note{font-size:11px;color:var(--t2);line-height:1.5;}
+.loader-footer{position:absolute;left:50%;bottom:10%;width:min(760px,90%);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:14px;padding:20px 24px;border-radius:26px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(28px);box-shadow:0 26px 90px rgba(0,0,0,.24);}
+.loader-caption{font-size:13px;color:var(--t2);letter-spacing:.18em;text-transform:uppercase;text-align:center;}
+@keyframes latticeSpin{100%{transform:rotate(360deg)}}
+@keyframes pulseGlow{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.07)}}
+@keyframes flarePulse{0%,100%{opacity:.7;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}}
+@keyframes flowLine{0%{transform:translateX(0)}50%{transform:translateX(10px)}100%{transform:translateX(0)}}
+@keyframes rotateRing{100%{transform:rotate(360deg)}}
+@keyframes fillMeter{0%{width:0%}100%{width:100%}}
+.welcome-logo{width:110px;height:110px;margin:0 auto;border-radius:26px;display:flex;align-items:center;justify-content:center;font-size:44px;background:linear-gradient(135deg,rgba(0,245,196,.22),rgba(124,92,252,.28));color:#fff;box-shadow:0 28px 80px rgba(0,245,196,.2);position:relative;z-index:2}
+.welcome-title{font-size:42px;font-weight:800;text-align:center;color:#f8fbff;line-height:1.02;margin:8px 0 8px;letter-spacing:.02em;position:relative;z-index:2}
+.welcome-copy{font-size:17px;text-align:center;color:var(--t2);line-height:1.75;margin:0 auto;max-width:840px;position:relative;z-index:2}
+.welcome-badges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:100%;max-width:820px;margin-top:16px;position:relative;z-index:2}
+.welcome-badge{display:flex;align-items:center;justify-content:center;min-height:54px;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);font-size:13px;color:var(--t2);font-weight:600;letter-spacing:.01em}
+.welcome-badge::before{content:'•';color:var(--neon);font-size:18px;line-height:1;}
+.welcome-start{width:auto;min-width:280px;padding:18px 34px;border-radius:999px;border:none;font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:#030505;background:linear-gradient(135deg,#00f5c4,#7c5cfc);box-shadow:0 24px 60px rgba(0,245,196,.24);transition:transform .22s,box-shadow .22s;position:relative;z-index:2}
+.welcome-start:hover{transform:translateY(-3px);box-shadow:0 28px 76px rgba(0,245,196,.32)}
+.welcome-note{margin-top:12px;text-align:center;font-size:13px;color:var(--t3);line-height:1.8;max-width:760px;position:relative;z-index:2}
+.welcome-panel .lbl{display:none}
+@media(max-width:960px){.welcome-panel{padding:32px;min-height:auto}.welcome-title{font-size:34px}.welcome-copy{font-size:15px}.welcome-badges{grid-template-columns:1fr}.welcome-start{min-width:100%}}
+#welcome-screen{padding:28px;overflow-y:auto;overflow-x:hidden;align-items:flex-start}
+.welcome-panel{position:relative;width:min(1040px,100%);display:grid;grid-template-columns:120px minmax(0,1fr);grid-template-rows:auto auto;align-items:start;column-gap:28px;row-gap:18px;padding:28px;border-radius:30px;background:rgba(8,10,16,.84);border:1px solid rgba(255,255,255,.1);box-shadow:0 34px 96px rgba(0,0,0,.38);backdrop-filter:blur(20px);overflow:visible;max-height:none;margin:auto}
+.welcome-panel::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 18% 18%,rgba(0,245,196,.08),transparent 18%),radial-gradient(circle at 82% 18%,rgba(124,92,252,.09),transparent 22%);pointer-events:none}
+.welcome-logo{grid-column:1;grid-row:1 / span 2;align-self:start;justify-self:start;width:120px;height:120px;margin:2px 0 0;border-radius:30px;overflow:hidden;box-shadow:0 24px 64px rgba(0,245,196,.1);background:linear-gradient(145deg,rgba(0,245,196,.16),rgba(124,92,252,.18));border:1px solid rgba(255,255,255,.08)}
+.welcome-logo img{width:100%;height:100%;display:block;object-fit:cover}
+.welcome-copy-panel{grid-column:2;grid-row:1;position:relative;z-index:1;display:flex;flex-direction:column;justify-content:flex-start;gap:10px;padding-right:0;max-width:620px}
+.welcome-kicker{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--neon);margin-top:4px}
+.welcome-title{text-align:left;font-size:clamp(34px,4vw,48px);line-height:1.02;margin:0}
+.welcome-copy{text-align:left;margin:0;max-width:none;font-size:15px;line-height:1.65;color:#aab0ca}
+.welcome-badges{max-width:none;margin-top:4px;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.welcome-badge{justify-content:flex-start;min-height:46px;padding:12px 14px;border-radius:16px;font-size:12px}
+.welcome-note{text-align:left;max-width:none;margin-top:2px;font-size:12px;line-height:1.65}
+.welcome-login-card{grid-column:2;grid-row:2;position:relative;z-index:1;padding:22px 22px 18px;border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.1);box-shadow:0 20px 54px rgba(0,0,0,.2);align-self:start;margin-top:2px;max-width:620px}
+.login-card-head{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--neon);margin-bottom:10px}
+.login-card-title{font-size:38px;font-weight:800;color:#f8fbff;line-height:1.02;margin-bottom:8px}
+.login-card-copy{font-size:14px;color:var(--t2);line-height:1.55;margin-bottom:16px;max-width:480px}
+.login-form{display:flex;flex-direction:column;gap:14px}
+.login-field{display:flex;flex-direction:column;gap:8px}
+.login-label{font-size:11px;color:var(--t2);text-transform:uppercase;letter-spacing:.1em}
+.login-input{width:100%;padding:14px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:rgba(7,9,14,.92);color:var(--t1);font:500 14px/1.4 'DM Sans',sans-serif;transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease}
+.login-input:focus{outline:none;border-color:rgba(0,245,196,.4);box-shadow:0 0 0 3px rgba(0,245,196,.12);transform:translateY(-1px)}
+.login-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.login-check{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--t2);cursor:pointer}
+.login-check input{accent-color:var(--neon)}
+.login-hint{font-size:12px;color:var(--t3)}
+.login-error{min-height:18px;font-size:12px;color:var(--neon3);line-height:1.4}
+.login-demo{margin-top:10px;padding:12px 14px;border-radius:14px;background:rgba(124,92,252,.08);border:1px solid rgba(124,92,252,.16);font-size:12px;color:#d9d1ff;line-height:1.6}
+.login-actions{display:flex;flex-direction:column;gap:10px}
+.welcome-start.secondary{background:rgba(255,255,255,.04);color:var(--t1);border:1px solid rgba(255,255,255,.12);box-shadow:none}
+.welcome-start.secondary:hover{box-shadow:none}
+.topbar-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.user-chip{display:inline-flex;align-items:center;gap:10px;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+.user-avatar{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(0,245,196,.3),rgba(124,92,252,.35));font-weight:700;color:#fff}
+.user-copy{display:flex;flex-direction:column;gap:1px}
+.user-name{font-size:12px;font-weight:700;color:var(--t1)}
+.user-role{font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:.08em}
+.logout-btn{width:auto;min-width:unset;padding:10px 14px;border-radius:999px}
+@media(max-width:960px){#welcome-screen{align-items:flex-start;padding:16px}.welcome-panel{grid-template-columns:1fr;grid-template-rows:auto auto auto;row-gap:16px;padding:20px}.welcome-logo{grid-column:1;grid-row:1;align-self:start;justify-self:start;width:92px;height:92px;border-radius:24px}.welcome-copy-panel{grid-column:1;grid-row:2;max-width:none}.welcome-login-card{grid-column:1;grid-row:3;padding:18px;margin-top:0;max-width:none}.welcome-title{font-size:36px}.welcome-copy,.welcome-note{text-align:left}.welcome-badges{grid-template-columns:1fr}}
+
+.mono{font-family:'Space Mono',monospace}
+.card{background:rgba(17,19,24,.96);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:20px;position:relative;overflow:hidden;box-shadow:0 28px 80px rgba(0,0,0,.24);backdrop-filter:blur(10px)}
+.card.glow{border-color:var(--bdr2);box-shadow:0 32px 110px rgba(0,245,196,.12)}
+.lbl{font-size:10px;text-transform:uppercase;letter-spacing:.16em;color:var(--t3);margin-bottom:12px;display:inline-flex;align-items:center;gap:8px}
+.lbl::before{content:'';width:6px;height:6px;border-radius:50%;background:linear-gradient(135deg,var(--neon),var(--neon2));box-shadow:0 0 12px rgba(0,245,196,.2)}
+
+/* TOP BAR */
+#topbar{background:rgba(11,13,21,.96);border:1px solid rgba(255,255,255,.10);box-shadow:0 24px 60px rgba(0,0,0,.28);border-radius:18px;margin:14px 18px 0 18px;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#topbar-left{display:flex;align-items:center;gap:12px}
+.logo-box{width:52px;height:52px;border-radius:16px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(0,245,196,.18),rgba(124,92,252,.24));border:1px solid rgba(255,255,255,.08);box-shadow:0 14px 38px rgba(0,245,196,.14)}
+.logo-box img{width:100%;height:100%;display:block;object-fit:cover}
+.logo-name{font-family:'Space Mono',monospace;font-size:15px;font-weight:700;letter-spacing:.08em}
+.logo-sub{font-size:11px;color:var(--t3);letter-spacing:.08em;text-transform:uppercase;margin-top:3px}
+#hero-panel{background:linear-gradient(180deg,rgba(0,245,196,.08),rgba(124,92,252,.04));border:1px solid rgba(0,245,196,.12);border-radius:22px;padding:20px 24px;margin:18px auto 6px;max-width:1540px;display:grid;grid-template-columns:1fr auto;gap:18px;box-shadow:0 28px 70px rgba(0,0,0,.16)}
+#hero-copy{display:flex;flex-direction:column;justify-content:center;gap:8px}
+#hero-copy .hero-title{font-size:18px;font-weight:700}
+#hero-copy .hero-sub{font-size:12px;color:var(--t2);max-width:640px;line-height:1.6}
+#hero-widgets{display:grid;grid-template-columns:repeat(3,minmax(180px,1fr));gap:14px;align-self:stretch}
+.hero-widget{position:relative;min-height:172px;background:linear-gradient(180deg,rgba(15,18,27,.96),rgba(10,12,18,.98));border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.18);isolation:isolate}
+.hero-widget::before{content:'';position:absolute;inset:auto -28% 58% auto;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.08),transparent 68%);opacity:.6;pointer-events:none;z-index:0}
+.hero-widget::after{content:'';position:absolute;left:16px;right:16px;bottom:14px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent);pointer-events:none;z-index:0}
+.hero-widget > *{position:relative;z-index:1}
+.hero-widget.teal{background:linear-gradient(180deg,rgba(10,22,24,.96),rgba(9,13,20,.98));border-color:rgba(0,245,196,.16)}
+.hero-widget.violet{background:linear-gradient(180deg,rgba(18,16,30,.96),rgba(10,12,18,.98));border-color:rgba(124,92,252,.16)}
+.hero-widget.amber{background:linear-gradient(180deg,rgba(28,18,14,.94),rgba(10,12,18,.98));border-color:rgba(255,183,76,.16)}
+.hero-widget.teal::before{background:radial-gradient(circle,rgba(0,245,196,.18),transparent 66%)}
+.hero-widget.violet::before{background:radial-gradient(circle,rgba(124,92,252,.18),transparent 66%)}
+.hero-widget.amber::before{background:radial-gradient(circle,rgba(255,183,76,.18),transparent 66%)}
+.widget-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.widget-icon{width:40px;height:40px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.hero-widget.teal .widget-icon{background:linear-gradient(135deg,rgba(0,245,196,.22),rgba(0,245,196,.08));color:#9fffe9}
+.hero-widget.violet .widget-icon{background:linear-gradient(135deg,rgba(124,92,252,.24),rgba(124,92,252,.08));color:#d4c8ff}
+.hero-widget.amber .widget-icon{background:linear-gradient(135deg,rgba(255,183,76,.24),rgba(255,183,76,.08));color:#ffe1a8}
+.widget-kicker{display:flex;flex-direction:column;gap:5px}
+.hero-widget .widget-label{font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:var(--t3)}
+.widget-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;font-size:10px;font-family:'Space Mono',monospace;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);color:#cdd3ef}
+.hero-widget.teal .widget-pill{background:rgba(0,245,196,.08);border-color:rgba(0,245,196,.16);color:#a8ffef}
+.hero-widget.violet .widget-pill{background:rgba(124,92,252,.1);border-color:rgba(124,92,252,.16);color:#ddd2ff}
+.hero-widget.amber .widget-pill{background:rgba(255,183,76,.1);border-color:rgba(255,183,76,.16);color:#ffe0ad}
+.widget-dot{width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 12px currentColor}
+.widget-main{display:flex;flex-direction:column;gap:8px}
+.hero-widget .widget-value{font-size:28px;font-weight:800;color:var(--t1);line-height:1.02;letter-spacing:-.03em}
+.hero-widget .widget-note{font-size:12px;color:var(--t2);line-height:1.55;max-width:28ch}
+.widget-footer{margin-top:auto;display:flex;flex-direction:column;gap:10px}
+.widget-strip{display:flex;gap:6px;align-items:flex-end}
+.widget-bar{flex:1;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;height:6px}
+.widget-bar > span{display:block;height:100%;border-radius:999px}
+.hero-widget.teal .widget-bar > span{background:linear-gradient(90deg,rgba(0,245,196,.95),rgba(0,245,196,.35))}
+.hero-widget.violet .widget-bar > span{background:linear-gradient(90deg,rgba(124,92,252,.95),rgba(124,92,252,.35))}
+.hero-widget.amber .widget-bar > span{background:linear-gradient(90deg,rgba(255,183,76,.95),rgba(255,183,76,.35))}
+.widget-tags{display:flex;flex-wrap:wrap;gap:8px}
+.widget-tag{padding:6px 9px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#d7dbef}
+.widget-ticks{display:flex;align-items:flex-end;gap:6px;height:28px}
+.widget-ticks span{flex:1;border-radius:999px 999px 3px 3px;background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,.04))}
+.hero-widget.violet .widget-ticks span:nth-child(1){height:34%}
+.hero-widget.violet .widget-ticks span:nth-child(2){height:52%}
+.hero-widget.violet .widget-ticks span:nth-child(3){height:88%}
+.hero-widget.violet .widget-ticks span:nth-child(4){height:56%}
+.hero-widget.violet .widget-ticks span:nth-child(5){height:76%}
+.widget-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.widget-cell{padding:9px 8px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06)}
+.widget-cell strong{display:block;font-size:12px;color:#fff}
+.widget-cell span{display:block;margin-top:3px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--t3)}
+@media(max-width:1160px){#hero-widgets{grid-template-columns:1fr}.hero-widget{min-height:unset}.hero-widget .widget-note{max-width:none}}
+@media(max-width:860px){#hero-panel{grid-template-columns:1fr}}
+.hero-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+.offer-banner{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:rgba(255,183,76,.1);border:1px solid rgba(255,183,76,.22);font-size:11px;color:#ffd8a0;font-family:'Space Mono',monospace;text-transform:uppercase;letter-spacing:.08em}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:20px;padding:4px 12px;font-size:11px;font-family:'Space Mono',monospace}
+.pill-on{background:rgba(0,245,196,.1);border:1px solid rgba(0,245,196,.28);color:var(--neon)}
+.pill-off{background:rgba(255,255,255,.04);border:1px solid var(--bdr);color:var(--t3)}
+.dot{width:6px;height:6px;border-radius:50%}
+.dot-on{background:var(--neon);animation:blink 1.3s ease-in-out infinite}
+.dot-off{background:var(--t3)}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* TAB BAR */
+#tabbar{background:rgba(13,15,23,.95);border:1px solid rgba(255,255,255,.08);border-radius:16px;backdrop-filter:blur(12px);padding:10px 18px;display:flex;gap:8px;align-items:flex-end;overflow-x:auto;margin:0 18px;box-shadow:0 22px 50px rgba(0,0,0,.18)}
+.tab-btn{padding:11px 16px;border-radius:14px;border:1px solid transparent;background:rgba(255,255,255,.04);font-size:12px;color:var(--t3);cursor:pointer;display:flex;align-items:center;gap:8px;transition:transform .18s,background .18s,color .18s,box-shadow .18s;white-space:nowrap;margin-top:6px}
+.tab-btn:hover{background:rgba(255,255,255,.08);color:var(--t1);transform:translateY(-1px);box-shadow:0 12px 30px rgba(0,0,0,.16)}
+.tab-btn.active-tab{background:var(--bg1);border-color:var(--bdr2);color:var(--t1);box-shadow:0 16px 45px rgba(0,245,196,.12)}
+.tab-favicon{width:14px;height:14px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0}
+.tab-close{margin-left:4px;color:var(--t3);font-size:12px;padding:0 2px;cursor:pointer;border-radius:3px}
+.tab-close:hover{background:rgba(255,107,107,.2);color:var(--neon3)}
+.add-tab-btn{padding:8px 12px;background:none;border:none;color:var(--t3);cursor:pointer;font-size:16px;margin-bottom:2px;border-radius:6px}
+.add-tab-btn:hover{background:var(--bg3);color:var(--t1)}
+
+/* MAIN GRID */
+#maingrid{display:grid;grid-template-columns:repeat(3,minmax(260px,1fr));gap:18px;padding:22px 18px 30px;max-width:1540px;margin:0 auto 22px}
+.span2{grid-column:span 2}
+.span3{grid-column:span 3}
+@media(max-width:1120px){#maingrid{grid-template-columns:1fr 1fr}}
+@media(max-width:780px){#maingrid{grid-template-columns:1fr;padding:16px}.span3{grid-column:span 1}.span2{grid-column:span 1}}
+.offers-page{max-width:1540px;margin:18px auto 26px;padding:0 18px}
+.offers-shell{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.08);border-radius:28px;padding:28px;box-shadow:0 28px 70px rgba(0,0,0,.2);overflow:hidden;position:relative}
+.offers-shell::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 10% 10%,rgba(0,245,196,.08),transparent 18%),radial-gradient(circle at 90% 18%,rgba(124,92,252,.1),transparent 20%),radial-gradient(circle at 50% 100%,rgba(255,183,76,.08),transparent 24%);pointer-events:none}
+.offers-head,.offers-grid,.offers-footer{position:relative;z-index:1}
+.offers-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.offers-kicker{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--amber);margin-bottom:10px}
+.offers-title{font-size:34px;font-weight:800;color:#f8fbff;line-height:1.05}
+.offers-copy{margin-top:10px;max-width:760px;font-size:14px;line-height:1.7;color:var(--t2)}
+.offers-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.offer-card{background:rgba(10,12,18,.84);border:1px solid rgba(255,255,255,.08);border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:14px;box-shadow:0 22px 52px rgba(0,0,0,.18)}
+.offer-card.featured{border-color:rgba(0,245,196,.32);box-shadow:0 24px 70px rgba(0,245,196,.12)}
+.offer-badge{display:inline-flex;align-self:flex-start;padding:6px 10px;border-radius:999px;font-size:10px;font-family:'Space Mono',monospace;letter-spacing:.12em;text-transform:uppercase;background:rgba(255,255,255,.06);color:var(--t2)}
+.offer-card.featured .offer-badge{background:rgba(0,245,196,.12);color:var(--neon)}
+.offer-name{font-size:22px;font-weight:800;color:#fff}
+.offer-price{display:flex;align-items:flex-end;gap:8px}
+.offer-amount{font-size:34px;font-weight:800;color:#f8fbff;line-height:1}
+.offer-term{font-size:13px;color:var(--t2);padding-bottom:4px}
+.offer-desc{font-size:13px;color:var(--t2);line-height:1.6;min-height:42px}
+.offer-list{display:flex;flex-direction:column;gap:10px}
+.offer-item{font-size:13px;color:#d5daf2;line-height:1.5;padding-left:18px;position:relative}
+.offer-item::before{content:'';position:absolute;left:0;top:7px;width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--neon),var(--amber));box-shadow:0 0 12px rgba(0,245,196,.25)}
+.offer-note{margin-top:auto;font-size:11px;color:var(--t3);line-height:1.5}
+.offers-footer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:22px;padding-top:20px;border-top:1px solid rgba(255,255,255,.07)}
+.offers-footnote{font-size:12px;color:var(--t2);line-height:1.6;max-width:760px}
+@media(max-width:1080px){.offers-grid{grid-template-columns:1fr}.offers-title{font-size:30px}}
+
+/* ACTIVE WINDOW */
+#active-window-card{background:linear-gradient(135deg,rgba(0,245,196,.06),rgba(124,92,252,.04));border:1px solid var(--bdr2);border-radius:12px;padding:14px;display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.aw-favicon{width:36px;height:36px;border-radius:9px;background:rgba(0,245,196,.1);border:1px solid rgba(0,245,196,.2);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.aw-title{font-size:14px;font-weight:500}
+.aw-sub{font-size:11px;color:var(--t3);margin-top:2px}
+.aw-badge{margin-left:auto;font-size:10px;font-family:'Space Mono',monospace;background:rgba(0,245,196,.1);color:var(--neon);border:1px solid rgba(0,245,196,.2);border-radius:4px;padding:3px 8px;white-space:nowrap;text-align:center}
+
+/* INTENT BARS */
+.intent-list{display:flex;flex-direction:column;gap:8px}
+.intent-row{display:flex;align-items:center;gap:8px}
+.intent-label{font-size:12px;color:var(--t2);width:80px;flex-shrink:0}
+.intent-track{flex:1;height:6px;background:var(--bg3);border-radius:3px;overflow:hidden}
+.intent-fill{height:100%;border-radius:3px;transition:width .7s cubic-bezier(.4,0,.2,1)}
+.intent-pct{font-family:'Space Mono',monospace;font-size:11px;width:34px;text-align:right;flex-shrink:0}
+
+/* DECISION BOX */
+.decision-box{background:linear-gradient(135deg,rgba(0,245,196,.05),rgba(124,92,252,.05));border:1px solid rgba(0,245,196,.15);border-radius:10px;padding:12px;margin-top:10px}
+.decision-tag{font-size:9px;font-family:'Space Mono',monospace;color:var(--neon);text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+.decision-text{font-size:12px;color:var(--t2);line-height:1.55}
+.last-action-box{margin-top:8px;padding-top:8px;border-top:1px solid rgba(0,245,196,.1);display:flex;gap:8px;align-items:flex-start}
+.la-icon{width:20px;height:20px;border-radius:4px;background:rgba(255,183,76,.12);border:1px solid rgba(255,183,76,.22);display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0;margin-top:1px}
+.la-tag{font-size:9px;font-family:'Space Mono',monospace;color:var(--amber);text-transform:uppercase;letter-spacing:.1em}
+.la-text{font-size:11px;color:var(--t2);margin-top:2px;line-height:1.4}
+.la-text strong{color:var(--t1);font-weight:500}
+
+/* TICKER */
+.ticker{border-top:1px solid rgba(255,255,255,.04);margin-top:8px;padding-top:8px;min-height:18px}
+.ticker-line{font-size:10px;color:var(--neon);font-family:'Space Mono',monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* APP TABLE */
+.app-tbl{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px}
+.app-tbl th{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--t3);padding:0 0 10px;text-align:left;border-bottom:1px solid rgba(255,255,255,.08)}
+.app-tbl td{padding:11px 0;border-bottom:1px solid rgba(255,255,255,.05);vertical-align:middle;font-size:12px}
+.app-tbl tr:last-child td{border-bottom:none}
+.app-tbl tr{transition:background .4s}
+.app-tbl tr:hover{background:rgba(255,255,255,.03)}
+@keyframes rowPop{0%{background:rgba(0,245,196,.1)}100%{background:transparent}}
+@keyframes rowDim{0%{background:rgba(255,107,107,.08)}100%{background:transparent}}
+.pop{animation:rowPop 1.1s ease forwards}
+.dim{animation:rowDim 1.1s ease forwards}
+.app-name-cell{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:500}
+.app-favicon{width:18px;height:18px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
+.priority-pill{font-size:10px;border-radius:4px;padding:2px 8px;font-weight:500;display:inline-block;transition:all .5s}
+.p-high{background:rgba(0,245,196,.1);color:var(--neon);border:1px solid rgba(0,245,196,.2)}
+.p-med{background:rgba(255,183,76,.1);color:var(--amber);border:1px solid rgba(255,183,76,.2)}
+.p-low{background:rgba(139,144,168,.1);color:var(--t2);border:1px solid rgba(139,144,168,.15)}
+.status-txt{font-size:11px;font-family:'Space Mono',monospace}
+.s-boost{color:var(--neon)}
+.s-prot{color:var(--amber)}
+.s-thro{color:var(--neon3)}
+.s-norm{color:var(--t3)}
+.cpu-txt{font-family:'Space Mono',monospace;font-size:11px;color:var(--t2)}
+.cpu-boost{color:var(--neon)}
+.cpu-thro{color:var(--neon3)}
+.ap-tag{font-size:9px;font-family:'Space Mono',monospace;background:rgba(0,245,196,.08);color:var(--neon);border-radius:3px;padding:1px 5px;margin-left:4px;opacity:0;transition:opacity .4s}
+.ap-tag.show{opacity:1}
+
+/* STATS */
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat-box{background:var(--bg2);border-radius:9px;padding:12px}
+.stat-lbl{font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px}
+.stat-val{font-family:'Space Mono',monospace;font-size:20px;font-weight:700}
+.v-teal{color:var(--neon)}.v-purple{color:var(--neon2)}.v-amber{color:var(--amber)}.v-red{color:var(--neon3)}
+.bar-track{background:var(--bg3);border-radius:3px;height:3px;margin-top:6px;overflow:hidden}
+.bar-fill{height:100%;border-radius:3px;transition:width .9s ease}
+.f-teal{background:var(--neon)}.f-purple{background:var(--neon2)}.f-amber{background:var(--amber)}.f-red{background:var(--neon3)}
+.trend-card{margin-top:10px;background:var(--bg2);border-radius:10px;padding:12px}
+.trend-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.trend-title{font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:.08em}
+.trend-meta{font-size:10px;color:var(--t2);font-family:'Space Mono',monospace}
+.trend-svg{width:100%;height:88px;display:block}
+.trend-labels{display:flex;justify-content:space-between;font-size:10px;color:var(--t3);margin-top:6px}
+
+/* PREDICTION */
+.pred-list{display:flex;flex-direction:column;gap:7px}
+.pred-row{display:flex;align-items:center;gap:8px;background:var(--bg2);border-radius:8px;padding:9px 11px}
+.pred-arrow{font-family:'Space Mono',monospace;font-size:13px;color:var(--neon)}
+.pred-txt{flex:1;font-size:11px;color:var(--t2)}
+.pred-prob{font-family:'Space Mono',monospace;font-size:10px;background:rgba(0,245,196,.08);color:var(--neon);border-radius:3px;padding:2px 6px}
+
+/* CONTROLS */
+.ctrl-row{display:flex;gap:10px;flex-wrap:wrap}
+.ctrl-wrap{flex:1;min-width:120px}
+.ctrl-btn{width:100%;padding:13px 16px;border-radius:14px;border:1px solid transparent;cursor:pointer;font-size:13px;font-weight:600;font-family:'DM Sans',sans-serif;transition:transform .22s,background .22s,color .22s,box-shadow .22s;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 10px 26px rgba(0,0,0,.15)}
+.ctrl-btn:hover{transform:translateY(-1px)}
+.c-primary{background:var(--neon);color:#05060a;box-shadow:0 12px 32px rgba(0,245,196,.18)}
+.c-primary:hover{opacity:.96}
+.c-primary.off{background:rgba(255,255,255,.05);color:var(--t2);border:1px solid rgba(255,255,255,.08);box-shadow:none}
+.c-danger{background:rgba(255,107,107,.14);color:var(--neon3);border:1px solid rgba(255,107,107,.3)}
+.c-danger:hover{background:rgba(255,107,107,.22)}
+.c-danger.active-z{background:var(--neon3);color:#000;border-color:var(--neon3)}
+.c-purple{background:rgba(124,92,252,.12);color:var(--neon2);border:1px solid rgba(124,92,252,.24)}
+.c-purple:hover{background:rgba(124,92,252,.2)}
+.c-purple.active-focus{background:var(--neon2);color:#05060a;border-color:var(--neon2)}
+.c-neutral{background:var(--bg2);border:1px solid var(--bdr);color:var(--t2)}
+.ctrl-sub{font-size:10px;color:var(--t3);margin-top:4px;text-align:center;line-height:1.4}
+.profile-panel{margin-top:14px;padding:14px;border-radius:10px;background:linear-gradient(135deg,rgba(124,92,252,.08),rgba(0,245,196,.04));border:1px solid rgba(124,92,252,.18)}
+.profile-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.profile-title{font-size:12px;font-weight:600}
+.profile-hint{font-size:10px;color:var(--t3)}
+.profile-textarea{width:100%;min-height:78px;resize:vertical;border-radius:10px;border:1px solid var(--bdr);background:var(--bg2);color:var(--t1);padding:12px;font:500 12px/1.5 'DM Sans',sans-serif}
+.profile-textarea:focus{outline:none;border-color:rgba(0,245,196,.35);box-shadow:0 0 0 1px rgba(0,245,196,.15)}
+.profile-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.profile-actions .ctrl-btn{width:auto;min-width:160px}
+.profile-status{margin-top:10px;font-size:11px;color:var(--t2);line-height:1.5}
+.profile-chip-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.profile-chip{font-size:10px;font-family:'Space Mono',monospace;padding:4px 8px;border-radius:999px;background:rgba(0,245,196,.08);border:1px solid rgba(0,245,196,.18);color:var(--neon)}
+.verify-grid{display:grid;grid-template-columns:1.1fr 1.9fr;gap:14px}
+.verify-box{background:rgba(17,19,24,.94);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:16px;box-shadow:0 18px 40px rgba(0,0,0,.16)}
+.verify-mode{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;font-size:11px;font-family:'Space Mono',monospace}
+.verify-live{background:rgba(0,245,196,.1);border:1px solid rgba(0,245,196,.2);color:var(--neon)}
+.verify-dry{background:rgba(255,183,76,.12);border:1px solid rgba(255,183,76,.22);color:var(--amber)}
+.verify-copy{font-size:11px;color:var(--t2);line-height:1.5;margin-top:10px}
+.verify-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.verify-metric{background:var(--bg1);border:1px solid var(--bdr);border-radius:8px;padding:10px}
+.verify-metric .k{font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:.06em}
+.verify-metric .v{font-family:'Space Mono',monospace;font-size:18px;margin-top:4px}
+.verify-rule{margin-top:10px;font-size:11px;color:var(--t2)}
+.verify-table{width:100%;border-collapse:collapse}
+.verify-table th{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--t3);padding:0 0 8px;text-align:left;border-bottom:1px solid var(--bdr)}
+.verify-table td{padding:9px 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:11px;vertical-align:top}
+.verify-badge{display:inline-block;padding:2px 7px;border-radius:999px;font-size:10px;font-family:'Space Mono',monospace}
+.vb-live{background:rgba(0,245,196,.1);color:var(--neon);border:1px solid rgba(0,245,196,.2)}
+.vb-dry{background:rgba(255,183,76,.12);color:var(--amber);border:1px solid rgba(255,183,76,.22)}
+.vb-warn{background:rgba(255,107,107,.12);color:var(--neon3);border:1px solid rgba(255,107,107,.22)}
+
+/* CONSENT / SECURITY MODAL */
+.consent-modal{position:fixed;inset:0;background:rgba(5,6,10,.85);display:none;align-items:center;justify-content:center;z-index:9999;padding:20px;backdrop-filter:blur(4px)}
+.consent-modal.show{display:flex}
+.consent-panel{max-width:520px;width:100%;background:rgba(17,19,24,.98);border:1px solid rgba(0,245,196,.16);border-radius:18px;padding:24px;box-shadow:0 30px 90px rgba(0,0,0,.55)}
+.consent-head{font-family:'Space Mono',monospace;font-size:14px;font-weight:700;color:var(--neon);margin-bottom:12px;letter-spacing:.04em}
+.consent-body{font-size:12px;color:var(--t2);line-height:1.55;margin-bottom:14px}
+.consent-check{display:flex;gap:10px;align-items:flex-start;font-size:11px;color:var(--t2);line-height:1.45;cursor:pointer;margin-bottom:16px}
+.consent-check input{margin-top:3px;accent-color:var(--neon)}
+.consent-actions{display:flex;gap:10px;flex-wrap:wrap}
+.consent-actions .ctrl-btn{flex:1;min-width:120px}
+.consent-foot{font-size:10px;color:var(--t3);line-height:1.45;margin-top:14px;padding-top:12px;border-top:1px solid var(--bdr)}
+.consent-pill{cursor:pointer}
+.hidden{display:none!important}
+.fade-pane{transition:opacity .45s ease,transform .45s ease;opacity:1;transform:translateY(0)}
+.fade-in{opacity:1;transform:translateY(0)}
+.fade-out{opacity:0;transform:translateY(-18px)}
+
+/* AP STRIP */
+.ap-strip{background:rgba(0,245,196,.05);border:1px solid rgba(0,245,196,.12);border-radius:10px;padding:10px 14px;margin-top:12px;display:flex;align-items:center;gap:10px;transition:opacity .4s,transform .4s;backdrop-filter:blur(8px)}
+.ap-strip.hidden{opacity:0;pointer-events:none;height:0;padding:0;margin:0;border:none;transform:scaleY(.85)}
+.strip-dot{width:5px;height:5px;background:var(--neon);border-radius:50%;animation:blink 1.3s ease-in-out infinite}
+.strip-txt{font-size:10px;color:var(--t2);font-family:'Space Mono',monospace;flex:1}
+.strip-count{font-family:'Space Mono',monospace;font-size:10px;color:var(--neon)}
+
+/* TAB SWITCHER LABEL */
+.tab-section-label{font-size:11px;color:var(--t2);text-transform:uppercase;letter-spacing:.14em;padding:12px 20px 6px;background:rgba(13,15,23,.95);border:1px solid rgba(255,255,255,.08);border-radius:14px;margin:0 18px 0 18px;box-shadow:0 16px 40px rgba(0,0,0,.12)}
+
+@media(max-width:780px){#maingrid{grid-template-columns:1fr;padding:16px}.span3{grid-column:span 1}.span2{grid-column:span 1}}
+@media(max-width:540px){#maingrid{grid-template-columns:1fr;padding:12px}.span2,.span3{grid-column:span 1}}
+</style>
+
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<div id="loading-screen" class="loading-overlay">
+  <div class="loading-panel">
+    <div class="loading-scene">
+      <div class="mist-layer"></div>
+      <div class="mist-strip"></div>
+      <div class="mist-strip"></div>
+      <div class="scene-grid"></div>
+      <div class="brain-holo">
+        <div class="holo-ring holo-ring-1"></div>
+        <div class="holo-ring holo-ring-2"></div>
+        <div class="brain-shell">
+          <div class="brain-grid"></div>
+          <div class="brain-core">
+            <div class="core-flare"></div>
+          </div>
+        </div>
+        <div class="brain-zone zone-gaming"><span>Gaming</span></div>
+        <div class="brain-zone zone-coding"><span>Coding</span></div>
+        <div class="brain-zone zone-background"><span>Background Tasks</span></div>
+        <div class="brain-zone zone-cores"><span>Core Systems</span></div>
+        <div class="scan-beam scan-one"></div>
+        <div class="scan-beam scan-two"></div>
+        <div class="scan-beam scan-three"></div>
+      </div>
+      <div class="ui-frost">
+        <div class="frost-headline">NEUROSCHED | CORE ANALYTICS</div>
+        <div class="network-grid">
+          <div class="node node-a"></div>
+          <div class="node node-b"></div>
+          <div class="node node-c"></div>
+          <div class="node node-d"></div>
+          <div class="trace"></div>
+          <div class="trace"></div>
+          <div class="trace"></div>
+          <div class="network-label net-a">Latency</div>
+          <div class="network-label net-b">Throughput</div>
+          <div class="network-label net-c">Load</div>
+          <div class="network-label net-d">Stability</div>
+        </div>
+        <div class="progress-card">
+          <div class="progress-ring"><span>38%</span></div>
+          <div class="progress-text">Identifying Active Intent...</div>
+          <div class="progress-meter"><div class="progress-fill"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="welcome-screen" class="loading-overlay hidden fade-pane">
+  <div class="welcome-panel">
+    <div class="welcome-logo">
+      <img src="brain-stick.webp" alt="NeuroSched AI login logo">
+    </div>
+    <div class="welcome-copy-panel">
+      <div class="welcome-kicker">Secure command access</div>
+      <div class="welcome-title">Login to NeuroSched AI</div>
+      <div class="welcome-copy">Sign in to open your live process control dashboard and workload tools.</div>
+      <div class="welcome-badges">
+        <div class="welcome-badge">Immersive dashboard</div>
+        <div class="welcome-badge">Live system insight</div>
+        <div class="welcome-badge">Safe local access</div>
+      </div>
+      <div class="welcome-note">Use the login form below. Your session can stay remembered on this machine until you log out.</div>
+    </div>
+    <div class="welcome-login-card">
+      <div class="login-card-head">Login</div>
+      <div class="login-card-title">Welcome back</div>
+      <div class="login-card-copy">Enter your email and password to continue to the dashboard.</div>
+      <form class="login-form" id="login-form" onsubmit="handleLogin(event)">
+        <div class="login-field">
+          <label class="login-label" for="login-email">Email</label>
+          <input class="login-input" id="login-email" name="email" type="email" autocomplete="username" placeholder="admin@neurosched.ai" required>
+        </div>
+        <div class="login-field">
+          <label class="login-label" for="login-password">Password</label>
+          <input class="login-input" id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Enter password" required>
+        </div>
+        <div class="login-row">
+          <label class="login-check"><input type="checkbox" id="remember-login" checked> <span>Remember this device</span></label>
+          <div class="login-hint">Local demo access</div>
+        </div>
+        <div class="login-error" id="login-error" aria-live="polite"></div>
+        <div class="login-actions">
+          <button class="ctrl-btn c-primary welcome-start" type="submit">Login to dashboard</button>
+          <button class="ctrl-btn welcome-start secondary" type="button" onclick="bypassLogin()">Open dashboard directly</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div id="main-app" class="hidden fade-pane">
+  <div id="topbar">
+  <div id="topbar-left">
+    <div class="logo-box">
+      <img src="brain-stick.webp" alt="NeuroSched AI brain logo">
+    </div>
+    <div>
+      <div class="logo-name">NeuroSched AI</div>
+      <div class="logo-sub">Live process control engine</div>
+    </div>
+  </div>
+  <div class="topbar-actions">
+    <div class="pill pill-on" id="ap-pill"><div class="dot dot-on" id="ap-dot"></div><span id="ap-pill-txt">AutoPilot active</span></div>
+    <div class="pill" style="background:rgba(124,92,252,.08);border:1px solid rgba(124,92,252,.2);color:var(--neon2)"><div class="dot" style="background:var(--neon2)"></div><span id="tab-count-pill">6 items monitored</span></div>
+    <button class="ctrl-btn c-primary" type="button" onclick="openOffersPage()">Offers</button>
+    <div class="user-chip">
+      <div class="user-avatar" id="user-avatar">A</div>
+      <div class="user-copy">
+        <div class="user-name" id="user-name">Admin</div>
+        <div class="user-role">Signed in</div>
+      </div>
+    </div>
+    <button class="ctrl-btn c-neutral logout-btn" type="button" onclick="logoutExperience()">Logout</button>
+    <div class="pill pill-off consent-pill hidden" id="consent-pill" title="Review permissions" role="button" tabindex="0"><div class="dot dot-off"></div><span id="consent-pill-txt">Consent · tap to review</span></div>
+  </div>
+</div>
+
+<div id="consent-modal" class="consent-modal" aria-hidden="true">
+  <div class="consent-panel" role="dialog" aria-labelledby="consent-title">
+    <div class="consent-head" id="consent-title">Allow system optimization?</div>
+    <p class="consent-body" id="consent-risk-text">Loading security information from the backend…</p>
+    <label class="consent-check"><input type="checkbox" id="consent-ack" autocomplete="off"> <span>I understand the risks and authorize NeuroSched to adjust process priority and related OS scheduling settings on this computer.</span></label>
+    <div class="consent-actions">
+      <button class="ctrl-btn c-neutral" type="button" onclick="closeConsentModal()">Not now</button>
+      <button class="ctrl-btn c-primary" type="button" onclick="submitOptimizationConsent()">Allow optimization</button>
+    </div>
+    <div class="consent-foot" id="consent-trust-note"></div>
+    <button type="button" class="ctrl-btn c-neutral" style="margin-top:12px;width:100%" onclick="revokeOptimizationConsent()">Revoke optimization consent</button>
+  </div>
+</div>
+
+<div id="hero-panel">
+  <div id="hero-copy">
+    <div class="hero-title">NeuroSched AI dashboard</div>
+    <div class="hero-sub">Live process intent detection with adaptive priority tuning, verification, and workload planning — all in a polished local UI.</div>
+    <div class="hero-actions">
+      <button class="ctrl-btn c-primary" type="button" onclick="openOffersPage()">View offers</button>
+      <div class="offer-banner">Limited pricing in INR</div>
+    </div>
+  </div>
+  <div id="hero-widgets">
+    <div class="hero-widget teal">
+      <div class="widget-top">
+        <div class="widget-kicker">
+          <div class="widget-label">AutoPilot status</div>
+          <div class="widget-pill"><span class="widget-dot"></span> Automation live</div>
+        </div>
+        <div class="widget-icon">AP</div>
+      </div>
+      <div class="widget-main">
+        <div class="widget-value">Active</div>
+        <div class="widget-note">Intent-aware scheduling is running with adaptive priority balancing across your tracked workloads.</div>
+      </div>
+      <div class="widget-footer">
+        <div class="widget-strip">
+          <div class="widget-bar"><span style="width:92%"></span></div>
+          <div class="widget-bar"><span style="width:74%"></span></div>
+          <div class="widget-bar"><span style="width:84%"></span></div>
+        </div>
+        <div class="widget-tags">
+          <div class="widget-tag">Focus synced</div>
+          <div class="widget-tag">Priority tuned</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-widget violet">
+      <div class="widget-top">
+        <div class="widget-kicker">
+          <div class="widget-label">Last refresh</div>
+          <div class="widget-pill"><span class="widget-dot"></span> Pulse check</div>
+        </div>
+        <div class="widget-icon">T</div>
+      </div>
+      <div class="widget-main">
+        <div class="widget-value" id="hero-refresh">just now</div>
+        <div class="widget-note">Dashboard data is stamped on each backend cycle so the top row always feels alive.</div>
+      </div>
+      <div class="widget-footer">
+        <div class="widget-ticks">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <div class="widget-tags">
+          <div class="widget-tag">Live clock</div>
+          <div class="widget-tag">Fast refresh</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-widget amber">
+      <div class="widget-top">
+        <div class="widget-kicker">
+          <div class="widget-label">Live preview</div>
+          <div class="widget-pill"><span class="widget-dot"></span> Hybrid mode</div>
+        </div>
+        <div class="widget-icon">UX</div>
+      </div>
+      <div class="widget-main">
+        <div class="widget-value">Demo / API-ready</div>
+        <div class="widget-note">The interface can present local demo visuals now, then switch into live Flask-backed state as soon as the service responds.</div>
+      </div>
+      <div class="widget-footer">
+        <div class="widget-grid">
+          <div class="widget-cell"><strong>Local</strong><span>Fallback</span></div>
+          <div class="widget-cell"><strong>Flask</strong><span>Connected</span></div>
+          <div class="widget-cell"><strong>Ready</strong><span>Preview</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="offers-page" class="offers-page hidden fade-pane">
+  <div class="offers-shell">
+    <div class="offers-head">
+      <div>
+        <div class="offers-kicker">NeuroSched offers</div>
+        <div class="offers-title">Choose an INR plan that fits your workflow.</div>
+        <div class="offers-copy">These offers are shown directly inside the main dashboard so users can jump from the home screen into a clean pricing view and back again without leaving the app.</div>
+      </div>
+      <button class="ctrl-btn c-neutral" type="button" onclick="closeOffersPage()">Back to dashboard</button>
+    </div>
+    <div class="offers-grid">
+      <div class="offer-card">
+        <div class="offer-badge">Starter</div>
+        <div class="offer-name">Focus Start</div>
+        <div class="offer-price">
+          <div class="offer-amount">INR 499</div>
+          <div class="offer-term">per month</div>
+        </div>
+        <div class="offer-desc">For solo users who want lightweight workload intelligence and a smoother day-to-day desktop flow.</div>
+        <div class="offer-list">
+          <div class="offer-item">Real-time dashboard visibility for active tasks and app groups</div>
+          <div class="offer-item">Smart intent suggestions for coding, meetings, browsing, and media</div>
+          <div class="offer-item">Basic priority planner with local device memory</div>
+        </div>
+        <div class="offer-note">Best for students, freelancers, and personal productivity setups.</div>
+      </div>
+      <div class="offer-card featured">
+        <div class="offer-badge">Most popular</div>
+        <div class="offer-name">Pro Control</div>
+        <div class="offer-price">
+          <div class="offer-amount">INR 1,499</div>
+          <div class="offer-term">per month</div>
+        </div>
+        <div class="offer-desc">Built for developers and creators who want stronger automation, better focus control, and richer system tuning.</div>
+        <div class="offer-list">
+          <div class="offer-item">Everything in Focus Start plus advanced workload automation</div>
+          <div class="offer-item">Priority presets for coding sessions, meetings, gaming, and deep work</div>
+          <div class="offer-item">Enhanced verification logs and live apply controls</div>
+        </div>
+        <div class="offer-note">Best value for regular daily use across demanding workflows.</div>
+      </div>
+      <div class="offer-card">
+        <div class="offer-badge">Lifetime deal</div>
+        <div class="offer-name">Studio Lifetime</div>
+        <div class="offer-price">
+          <div class="offer-amount">INR 9,999</div>
+          <div class="offer-term">one-time</div>
+        </div>
+        <div class="offer-desc">A one-time offer for teams or power users who want permanent access to the complete local control experience.</div>
+        <div class="offer-list">
+          <div class="offer-item">All Pro Control capabilities with long-term access</div>
+          <div class="offer-item">Priority profile support for multiple workflows and machines</div>
+          <div class="offer-item">Early access styling for future premium dashboard modules</div>
+        </div>
+        <div class="offer-note">Strong fit for studio desks, labs, and multi-role workstations.</div>
+      </div>
+    </div>
+    <div class="offers-footer">
+      <div class="offers-footnote">All pricing is displayed in INR. You can update the plan names, amounts, or offer copy later if you want this page to match a real checkout flow.</div>
+      <button class="ctrl-btn c-primary" type="button" onclick="closeOffersPage()">Continue to dashboard</button>
+    </div>
+  </div>
+</div>
+
+<div class="tab-section-label" id="tab-section-label">Demo tabs while backend loads</div>
+
+<div id="tabbar">
+</div>
+
+<div id="maingrid">
+
+  <div class="card glow">
+    <div class="lbl">🧠 AI intent detection</div>
+    <div id="active-window-card">
+      <div class="aw-favicon" id="aw-favicon">🌐</div>
+      <div>
+        <div class="aw-title" id="aw-title">ChatGPT — Chrome</div>
+        <div class="aw-sub" id="aw-sub">Active window · focus detected</div>
+      </div>
+      <div class="aw-badge" id="aw-badge">AI TOOL<br>BROWSING</div>
+    </div>
+    <div class="intent-list" id="intent-list"></div>
+    <div class="decision-box">
+      <div class="decision-tag">⚡ AI decision</div>
+      <div class="decision-text" id="decision-text">Analyzing active tab...</div>
+      <div class="last-action-box">
+        <div class="la-icon">📋</div>
+        <div>
+          <div class="la-tag">Last action taken</div>
+          <div class="la-text" id="last-action-text"><strong>Initializing...</strong></div>
+        </div>
+      </div>
+      <div class="ticker"><div class="ticker-line" id="ticker-line">↻ Watching for workload events...</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="lbl">📊 System stats</div>
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-lbl">CPU</div><div class="stat-val v-teal" id="sv-cpu">42%</div><div class="bar-track"><div class="bar-fill f-teal" id="sb-cpu" style="width:42%"></div></div></div>
+      <div class="stat-box"><div class="stat-lbl">RAM</div><div class="stat-val v-purple" id="sv-ram">61%</div><div class="bar-track"><div class="bar-fill f-purple" id="sb-ram" style="width:61%"></div></div></div>
+      <div class="stat-box"><div class="stat-lbl">GPU</div><div class="stat-val v-amber" id="sv-gpu">55%</div><div class="bar-track"><div class="bar-fill f-amber" id="sb-gpu" style="width:55%"></div></div></div>
+      <div class="stat-box"><div class="stat-lbl">Temp</div><div class="stat-val v-red" id="sv-tmp">61°C</div><div class="bar-track"><div class="bar-fill f-red" id="sb-tmp" style="width:61%"></div></div></div>
+    </div>
+    <div class="trend-card">
+      <div class="trend-head">
+        <div class="trend-title">Utilization Trend</div>
+        <div class="trend-meta" id="trend-meta">Last 20 backend samples</div>
+      </div>
+      <svg class="trend-svg" id="trend-svg" viewBox="0 0 320 88" preserveAspectRatio="none">
+        <polyline id="trend-cpu" fill="none" stroke="var(--neon)" stroke-width="2.5" points=""></polyline>
+        <polyline id="trend-ram" fill="none" stroke="var(--neon2)" stroke-width="2" opacity="0.9" points=""></polyline>
+        <polyline id="trend-gpu" fill="none" stroke="var(--amber)" stroke-width="2" opacity="0.85" points=""></polyline>
+      </svg>
+      <div class="trend-labels"><span>Older</span><span>Latest</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="lbl">🔮 Prediction engine</div>
+    <div class="pred-list" id="pred-list"></div>
+  </div>
+
+  <div class="card span2">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+      <div class="lbl" style="margin:0">⚙️ App priority control</div>
+      <span style="font-size:10px;color:var(--t3)" id="ap-table-note">Updates every 5s when AutoPilot is ON</span>
+    </div>
+    <table class="app-tbl">
+      <thead><tr>
+        <th style="width:34%">Application</th>
+        <th style="width:16%">Priority</th>
+        <th style="width:16%">CPU alloc</th>
+        <th style="width:16%">RAM</th>
+        <th style="width:18%;text-align:right">Status</th>
+      </tr></thead>
+      <tbody id="app-tbody"></tbody>
+    </table>
+    <div class="ap-strip" id="ap-strip">
+      <div class="strip-dot"></div>
+      <div class="strip-txt">AutoPilot dynamically adjusting priorities</div>
+      <div class="strip-count">Next update in <span id="strip-n">5</span>s</div>
+    </div>
+  </div>
+
+  <div class="card span3">
+    <div class="lbl">🎛️ Control center</div>
+    <div class="ctrl-row">
+      <div class="ctrl-wrap">
+        <button class="ctrl-btn c-primary" id="ap-btn" onclick="toggleAP()">🤖 AutoPilot ON</button>
+        <div class="ctrl-sub" id="ap-sub">Dynamically adjusting priorities</div>
+      </div>
+      <div class="ctrl-wrap">
+        <button class="ctrl-btn c-danger" id="zl-btn" onclick="toggleZL()">⚡ Zero-Lag Mode</button>
+        <div class="ctrl-sub" id="zl-sub">Suspend selected background processes when supported</div>
+      </div>
+      <div class="ctrl-wrap">
+        <button class="ctrl-btn c-purple" id="focus-btn" onclick="toggleFocusMode()">🎯 Focus Mode</button>
+        <div class="ctrl-sub" id="focus-sub">Boost active work, throttle distractions, and cap Linux RAM/CPU when available</div>
+      </div>
+      <div class="ctrl-wrap">
+        <button class="ctrl-btn c-primary" id="live-btn" onclick="toggleLiveApply()">🖥️ Live OS apply</button>
+        <div class="ctrl-sub" id="live-sub">Real renice / SetPriorityClass, macOS taskpolicy, Win32 affinity, Linux cgroups</div>
+      </div>
+      <div class="ctrl-wrap">
+        <button class="ctrl-btn c-purple" onclick="addRandomTab()">+ Open new tab</button>
+        <div class="ctrl-sub">Demo only when backend is offline</div>
+      </div>
+      <div class="ctrl-wrap">
+        <button class="ctrl-btn c-neutral" onclick="showPrivacy()">🔒 Privacy report</button>
+        <div class="ctrl-sub">On-device · no personal data</div>
+      </div>
+      <div class="ctrl-wrap">
+        <button class="ctrl-btn c-neutral" type="button" onclick="openConsentModal()">🔐 Permissions</button>
+        <div class="ctrl-sub" id="perm-sub">Review consent, signing, and revoke optimization access</div>
+      </div>
+    </div>
+    <div class="profile-panel">
+      <div class="profile-head">
+        <div>
+          <div class="profile-title">Workload priority planner</div>
+          <div class="profile-hint">Enter apps or modes in order from highest to lowest priority. Example: `coding, cursor, chrome, postgres, spotify`</div>
+        </div>
+        <div class="profile-chip" id="profile-effective-intent">Auto intent</div>
+      </div>
+      <textarea id="profile-input" class="profile-textarea" placeholder="coding, cursor, chrome, postgres, spotify"></textarea>
+      <div class="profile-actions">
+        <button class="ctrl-btn c-primary" onclick="saveWorkloadProfile()">Save priority plan</button>
+        <button class="ctrl-btn c-neutral" onclick="clearWorkloadProfile()">Clear plan</button>
+      </div>
+      <div class="profile-status" id="profile-status">No custom priority plan saved. Auto-detected intent rules are active.</div>
+      <div class="profile-chip-row" id="profile-chip-row"></div>
+    </div>
+  </div>
+
+  <div class="card span3">
+    <div class="lbl">✅ Verification</div>
+    <div class="verify-grid">
+      <div class="verify-box">
+        <div class="verify-mode verify-dry" id="verify-mode">Dry-run proof</div>
+        <div class="verify-copy" id="verify-copy">Waiting for a real optimization cycle. This panel will show whether your rules were actually applied or only simulated.</div>
+        <div class="verify-metrics">
+          <div class="verify-metric"><div class="k">Applied</div><div class="v v-teal" id="verify-applied">0</div></div>
+          <div class="verify-metric"><div class="k">Dry-run</div><div class="v v-amber" id="verify-dry-count">0</div></div>
+          <div class="verify-metric"><div class="k">Warnings</div><div class="v v-red" id="verify-warn">0</div></div>
+        </div>
+        <div class="verify-rule" id="verify-rule">Matched rule: waiting for backend</div>
+      </div>
+      <div class="verify-box">
+        <table class="verify-table">
+          <thead>
+            <tr>
+              <th style="width:25%">Process</th>
+              <th style="width:18%">Requested</th>
+              <th style="width:16%">Before</th>
+              <th style="width:16%">After</th>
+              <th style="width:25%">Proof</th>
+            </tr>
+          </thead>
+          <tbody id="verify-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<script>
+const TABS_DB = {
+  chatgpt:  {label:'ChatGPT',favicon:'🤖',url:'chatgpt.com',intent:'Browsing',badge:'AI TOOL\nBROWSING',
+    intents:{Browsing:91,Coding:42,Meeting:10,Gaming:4},
+    decision:'Active AI browsing detected. Allocating stable CPU thread to Chrome renderer. Background tabs throttled.',
+    lastAction:'Boosted Chrome renderer priority — ChatGPT response latency reduced by 38%',
+    apps:[
+      {n:'Chrome (ChatGPT)',f:'🤖',p:'high',cpu:'18%',cpuN:18,ram:'820 MB',st:'Boosted'},
+      {n:'Chrome (other tabs)',f:'🌐',p:'low',cpu:'4%',cpuN:4,ram:'1.1 GB',st:'Throttled'},
+      {n:'VS Code',f:'💻',p:'med',cpu:'9%',cpuN:9,ram:'900 MB',st:'Normal'},
+      {n:'Discord',f:'💬',p:'low',cpu:'3%',cpuN:3,ram:'310 MB',st:'Throttled'},
+      {n:'Spotify',f:'🎵',p:'low',cpu:'2%',cpuN:2,ram:'190 MB',st:'Throttled'},
+    ],
+    preds:['Chrome JS heap may grow — pre-reserve RAM','Idle CPU after AI response — rebalance','Other tabs may reload soon'],
+    predPs:['78%','65%','52%'],
+    stats:{cpu:38,ram:62,gpu:28,tmp:61}},
+
+  youtube:  {label:'YouTube',favicon:'📺',url:'youtube.com',intent:'Media',badge:'VIDEO\nSTREAMING',
+    intents:{Browsing:55,Media:95,Meeting:8,Gaming:15},
+    decision:'Video streaming detected. GPU decoder priority raised. Audio thread protected. CPU-heavy tabs paused.',
+    lastAction:'GPU decode thread boosted +20% — zero dropped frames in 4K playback',
+    apps:[
+      {n:'Chrome (YouTube)',f:'📺',p:'high',cpu:'22%',cpuN:22,ram:'950 MB',st:'Boosted'},
+      {n:'GPU decoder',f:'🖥️',p:'high',cpu:'35%',cpuN:35,ram:'1.2 GB',st:'Protected'},
+      {n:'Chrome (other tabs)',f:'🌐',p:'low',cpu:'3%',cpuN:3,ram:'780 MB',st:'Throttled'},
+      {n:'Background apps',f:'⚙️',p:'low',cpu:'2%',cpuN:2,ram:'400 MB',st:'Suspended'},
+      {n:'Discord',f:'💬',p:'med',cpu:'5%',cpuN:5,ram:'310 MB',st:'Normal'},
+    ],
+    preds:['4K buffer may stall — pre-cache','Ad block CPU spike in ~8s','RAM pressure if 2+ HD tabs open'],
+    predPs:['82%','71%','60%'],
+    stats:{cpu:48,ram:71,gpu:82,tmp:68}},
+
+  zoom:     {label:'Zoom',favicon:'🎥',url:'zoom.us',intent:'Meeting',badge:'MEETING\nACTIVE',
+    intents:{Meeting:97,Browsing:22,Coding:15,Gaming:3},
+    decision:'Video call in progress. Zoom audio/video thread locked to HIGH. All non-essential processes CPU-capped at 5%.',
+    lastAction:'Allocated 800 MHz extra to Zoom audio thread — call latency dropped 55%',
+    apps:[
+      {n:'Zoom',f:'🎥',p:'high',cpu:'24%',cpuN:24,ram:'960 MB',st:'Protected'},
+      {n:'Chrome (Docs)',f:'📄',p:'med',cpu:'10%',cpuN:10,ram:'640 MB',st:'Normal'},
+      {n:'Slack',f:'💬',p:'low',cpu:'3%',cpuN:3,ram:'290 MB',st:'Throttled'},
+      {n:'Chrome (other)',f:'🌐',p:'low',cpu:'2%',cpuN:2,ram:'580 MB',st:'Throttled'},
+      {n:'OneDrive sync',f:'☁️',p:'low',cpu:'1%',cpuN:1,ram:'80 MB',st:'Suspended'},
+    ],
+    preds:['Screen share likely — buffer extra VRAM','Network spike if recording starts','Mic processing may spike'],
+    predPs:['85%','74%','66%'],
+    stats:{cpu:44,ram:68,gpu:32,tmp:63}},
+
+  vscode:   {label:'VS Code',favicon:'💻',url:'vscode.dev',intent:'Coding',badge:'CODING\nIDE ACTIVE',
+    intents:{Coding:96,Browsing:30,Meeting:12,Gaming:5},
+    decision:'IDE session active. Detected unsaved files — LSP thread boosted. Compiler CPU cores pre-allocated. Chrome pinned to low.',
+    lastAction:'Pre-reserved 2 GB RAM for Node.js build — prevented 3 OOM pauses',
+    apps:[
+      {n:'VS Code',f:'💻',p:'high',cpu:'20%',cpuN:20,ram:'1.4 GB',st:'Boosted'},
+      {n:'Node.js (dev server)',f:'⚙️',p:'high',cpu:'28%',cpuN:28,ram:'700 MB',st:'Boosted'},
+      {n:'Chrome (docs)',f:'🌐',p:'med',cpu:'8%',cpuN:8,ram:'660 MB',st:'Normal'},
+      {n:'Terminal',f:'🖥️',p:'med',cpu:'5%',cpuN:5,ram:'120 MB',st:'Normal'},
+      {n:'Teams',f:'📞',p:'low',cpu:'2%',cpuN:2,ram:'240 MB',st:'Throttled'},
+    ],
+    preds:['Build compile spike in ~25s — cores ready','LSP memory may spike on large file','Git push I/O burst expected'],
+    predPs:['89%','72%','58%'],
+    stats:{cpu:55,ram:74,gpu:18,tmp:65}},
+
+  valorant: {label:'Valorant',favicon:'🎮',url:'playvalorant.com',intent:'Gaming',badge:'GAMING\nHIGH PERF',
+    intents:{Gaming:98,Browsing:10,Meeting:5,Coding:3},
+    decision:'Game process detected. GPU + CPU fully dedicated to Valorant. All background processes suspended. Zero-Lag recommended.',
+    lastAction:'Reduced Chrome CPU usage by 40% — freed 1.2 GHz for Valorant render thread',
+    apps:[
+      {n:'Valorant',f:'🎮',p:'high',cpu:'42%',cpuN:42,ram:'3.4 GB',st:'Boosted'},
+      {n:'GPU (render)',f:'🖥️',p:'high',cpu:'88%',cpuN:88,ram:'4.1 GB',st:'Protected'},
+      {n:'Discord (overlay)',f:'💬',p:'med',cpu:'5%',cpuN:5,ram:'380 MB',st:'Normal'},
+      {n:'Chrome',f:'🌐',p:'low',cpu:'3%',cpuN:3,ram:'890 MB',st:'Throttled'},
+      {n:'Background apps',f:'⚙️',p:'low',cpu:'1%',cpuN:1,ram:'200 MB',st:'Suspended'},
+    ],
+    preds:['Frame spike on map load in ~10s','RAM pressure if stream starts','CPU temp rising — throttle bg'],
+    predPs:['93%','80%','75%'],
+    stats:{cpu:72,ram:82,gpu:91,tmp:78}},
+
+  notion:   {label:'Notion',favicon:'📝',url:'notion.so',intent:'Productivity',badge:'PRODUCTIVITY\nDOCS',
+    intents:{Browsing:70,Coding:35,Meeting:20,Gaming:5},
+    decision:'Document editing session. Stable CPU allocation to Chrome. No heavy background load — maintaining balanced distribution.',
+    lastAction:'Balanced resource allocation — no throttling needed in current session',
+    apps:[
+      {n:'Chrome (Notion)',f:'📝',p:'high',cpu:'14%',cpuN:14,ram:'710 MB',st:'Boosted'},
+      {n:'Chrome (other)',f:'🌐',p:'med',cpu:'8%',cpuN:8,ram:'900 MB',st:'Normal'},
+      {n:'Slack',f:'💬',p:'med',cpu:'5%',cpuN:5,ram:'290 MB',st:'Normal'},
+      {n:'Figma',f:'🎨',p:'med',cpu:'10%',cpuN:10,ram:'680 MB',st:'Normal'},
+      {n:'Terminal',f:'🖥️',p:'low',cpu:'2%',cpuN:2,ram:'90 MB',st:'Throttled'},
+    ],
+    preds:['No critical spikes predicted','Figma may open heavy design file','Slack notification burst possible'],
+    predPs:['12%','44%','38%'],
+    stats:{cpu:32,ram:55,gpu:14,tmp:57}},
+};
+
+const EXTRA_TABS = [
+  {key:'figma',   label:'Figma',   favicon:'🎨', url:'figma.com'},
+  {key:'gmail',   label:'Gmail',   favicon:'📧', url:'gmail.com'},
+  {key:'spotify', label:'Spotify', favicon:'🎵', url:'spotify.com'},
+  {key:'twitter', label:'Twitter', favicon:'🐦', url:'twitter.com'},
+  {key:'github',  label:'GitHub',  favicon:'🐙', url:'github.com'},
+  {key:'netflix', label:'Netflix', favicon:'🎬', url:'netflix.com'},
+];
+
+let tabs = [
+  {key:'chatgpt', id:1},
+  {key:'youtube', id:2},
+  {key:'zoom',    id:3},
+  {key:'vscode',  id:4},
+  {key:'valorant',id:5},
+  {key:'notion',  id:6},
+];
+let activeTabId = 1;
+let apOn = true;
+let zlOn = false;
+let apCountdown = 5;
+let apTimer = null;
+let tickerTimer = null;
+let tickerIdx = 0;
+let statsTimer = null;
+let nextTabId = 7;
+let extraIdx = 0;
+let backendSnapshot = null;
+let optimizationInFlight = false;
+let workloadProfile = {priority_apps:[], notes:'', enabled:false, effective_intent:'Browsing'};
+let controlState = {zero_lag_enabled:false, focus_mode_enabled:false, live_apply:true, capabilities:{}};
+const API_BASE = window.location.origin || 'http://127.0.0.1:8000';
+
+const intentColors = {Browsing:'#00f5c4',Coding:'#7c5cfc',Meeting:'#ffb74c',Gaming:'#ff6b6b',Media:'#378ADD',Productivity:'#5DCAA5'};
+
+function getActiveData(){
+  const tab = tabs.find(t=>t.id===activeTabId);
+  return tab ? TABS_DB[tab.key] : null;
+}
+
+function renderTabBar(){
+  const bar = document.getElementById('tabbar');
+  bar.innerHTML = tabs.map(t=>{
+    const d = TABS_DB[t.key];
+    const isActive = t.id===activeTabId;
+    return `<div class="tab-btn${isActive?' active-tab':''}" id="tab-btn-${t.id}" onclick="switchTab(${t.id})">
+      <div class="tab-favicon">${d.favicon}</div>
+      <span>${d.label}</span>
+      ${tabs.length>1?`<span class="tab-close" onclick="closeTab(event,${t.id})">✕</span>`:''}
+    </div>`;
+  }).join('') + `<button class="add-tab-btn" onclick="addRandomTab()" title="Open new tab">＋</button>`;
+  document.getElementById('tab-count-pill').textContent = tabs.length+' demo tabs monitored';
+  document.getElementById('tab-section-label').textContent = 'Demo tabs while backend loads';
+}
+
+function renderIntentBars(data){
+  const list = document.getElementById('intent-list');
+  const intents = data.intents;
+  list.innerHTML = Object.entries(intents).map(([k,v])=>{
+    const col = intentColors[k]||'#888';
+    return `<div class="intent-row">
+      <div class="intent-label">${k}</div>
+      <div class="intent-track"><div class="intent-fill" style="width:${v}%;background:${col}"></div></div>
+      <div class="intent-pct" style="color:${col}">${v}%</div>
+    </div>`;
+  }).join('');
+}
+
+function renderPredictions(data){
+  document.getElementById('pred-list').innerHTML = data.preds.map((p,i)=>`
+    <div class="pred-row">
+      <div class="pred-arrow">→</div>
+      <div class="pred-txt">${p}</div>
+      <div class="pred-prob">${data.predPs[i]}</div>
+    </div>`).join('');
+}
+
+const TICKER_POOLS = {
+  chatgpt:['🔼 Chrome renderer → HIGH','🔽 Background tabs throttled','🔮 AI response RAM pre-reserved','🔽 Spotify CPU capped 3%','🔼 ChatGPT tab protected'],
+  youtube:['🔼 GPU decode → HIGH','🔽 Idle tabs suspended','🔮 Buffer pre-fetched for 4K','🔼 Audio thread protected','🔽 CPU tabs throttled'],
+  zoom:   ['🔼 Zoom audio thread → HIGH','🔽 OneDrive sync paused','🔮 Screen-share VRAM buffered','🔒 Zoom bandwidth locked','🔽 Non-call tabs suspended'],
+  vscode: ['🔼 Node.js build cores reserved','🔽 Teams throttled to 5%','🔮 Compile spike pre-prepared','🔼 LSP thread boosted','🔽 Chrome pinned LOW'],
+  valorant:['🔼 Valorant CPU → DEDICATED','🔽 All background tabs → SUSPEND','🔮 Map-load frame spike ready','🔼 GPU render → 100% alloc','🔽 Chrome CPU → 3% cap'],
+  notion: ['⚖️ Balanced distribution active','🔽 Terminal throttled gently','🔮 No spikes predicted','📊 Monitoring for load changes','⚖️ Figma RAM pre-warmed'],
+};
+
+function getTickerPool(){
+  const tab = tabs.find(t=>t.id===activeTabId);
+  return tab ? (TICKER_POOLS[tab.key]||TICKER_POOLS.notion) : TICKER_POOLS.notion;
+}
+
+function startTicker(){
+  if(tickerTimer) clearInterval(tickerTimer);
+  if(backendSnapshot) return;
+  tickerIdx=0;
+  const pool = getTickerPool();
+  document.getElementById('ticker-line').textContent = '↻ '+pool[0];
+  tickerTimer = setInterval(()=>{
+    if(backendSnapshot) return;
+    tickerIdx = (tickerIdx+1)%pool.length;
+    document.getElementById('ticker-line').textContent = '↻ '+getTickerPool()[tickerIdx];
+  },2800);
+}
+
+function stopTicker(){
+  if(tickerTimer) clearInterval(tickerTimer);
+  document.getElementById('ticker-line').textContent = '⏸ AutoPilot paused — manual control';
+}
+
+function renderAppTable(data, animate){
+  const apps = apOn ? data.apps : data.apps.map(a=>({...a,p:'med',st:'Manual'}));
+  document.getElementById('app-tbody').innerHTML = apps.map(a=>{
+    const p = a.p; const st = apOn?a.st:'Manual';
+    const flash = animate ? (p==='high'?' pop':p==='low'?' dim':'') : '';
+    const stCls = st==='Boosted'?'s-boost':st==='Protected'?'s-prot':st==='Throttled'||st==='Suspended'?'s-thro':'s-norm';
+    const cpuCls = st==='Boosted'?'cpu-boost':st==='Throttled'||st==='Suspended'?'cpu-thro':'';
+    const apTag = apOn?'<span class="ap-tag show">🤖</span>':'';
+    return `<tr class="${flash}">
+      <td><div class="app-name-cell"><div class="app-favicon">${a.f}</div>${a.n}${apTag}</div></td>
+      <td><span class="priority-pill ${p==='high'?'p-high':p==='med'?'p-med':'p-low'}">${p==='high'?'High':p==='med'?'Medium':'Low'}</span></td>
+      <td class="cpu-txt ${cpuCls}">${apOn?a.cpu:'—'}</td>
+      <td class="cpu-txt">${a.ram}</td>
+      <td style="text-align:right"><span class="${stCls} status-txt">${apOn?st:'—'}</span></td>
+    </tr>`;
+  }).join('');
+}
+
+function escapeHtml(value){
+  return String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
+}
+
+function renderBackendTable(snapshot){
+  const rows = snapshot.grouped_apps || snapshot.apps || snapshot.processes || [];
+  document.getElementById('app-tbody').innerHTML = rows.map((proc)=>{
+    const isHigh = proc.focus || proc.level === 'high' || proc.priority === 'High';
+    const isLow = proc.level === 'low' || proc.priority === 'Low';
+    const priorityText = proc.priority || (isHigh ? 'High' : isLow ? 'Low' : 'Normal');
+    const statusText = proc.feature || proc.status || (proc.changed ? 'Updated' : (proc.reason === 'access_denied' ? 'Admin needed' : 'Observed'));
+    return `<tr class="${isHigh?'pop':isLow?'dim':''}">
+      <td><div class="app-name-cell"><div class="app-favicon">${isHigh?'⚡':isLow?'🌙':'🧩'}</div>${escapeHtml(proc.name)}${proc.process_count?` <span class="ap-tag show">${proc.process_count}p</span>`:''}</div></td>
+      <td><span class="priority-pill ${isHigh?'p-high':isLow?'p-low':'p-med'}">${priorityText}</span></td>
+      <td class="cpu-txt ${isHigh?'cpu-boost':isLow?'cpu-thro':''}">${escapeHtml(proc.intent || String(proc.pid || '—'))}</td>
+      <td class="cpu-txt">${proc.memory_mb} MB</td>
+      <td style="text-align:right"><span class="status-txt ${isHigh?'s-boost':proc.reason==='access_denied'?'s-prot':'s-norm'}">${statusText}</span></td>
+    </tr>`;
+  }).join('');
+}
+
+function renderBackendIntent(snapshot){
+  const scores = snapshot.scores || {};
+  const list = document.getElementById('intent-list');
+  const entries = Object.entries(scores);
+  if(!entries.length){
+    list.innerHTML = '<div class="intent-row"><div class="intent-label">Idle</div><div class="intent-track"><div class="intent-fill" style="width:100%;background:#00f5c4"></div></div><div class="intent-pct" style="color:#00f5c4">100%</div></div>';
+    return;
+  }
+  list.innerHTML = entries.map(([k,v])=>{
+    const col = intentColors[k]||'#888';
+    return `<div class="intent-row">
+      <div class="intent-label">${escapeHtml(k)}</div>
+      <div class="intent-track"><div class="intent-fill" style="width:${v}%;background:${col}"></div></div>
+      <div class="intent-pct" style="color:${col}">${v}%</div>
+    </div>`;
+  }).join('');
+}
+
+function renderBackendPredictions(snapshot){
+  const actions = snapshot.actions || [];
+  const top = snapshot.top_processes || [];
+  const rows = [];
+  if(actions.length){
+    rows.push(...actions.slice(0,3).map((action, index)=>({text: action, prob: index===0?'LIVE':'OS'})));
+  }else{
+    rows.push(...top.slice(0,3).map((proc)=>({text: `${proc.name} using ${proc.cpu_percent}% CPU`, prob: 'OBS'})));
+  }
+  document.getElementById('pred-list').innerHTML = rows.map((item)=>`
+    <div class="pred-row">
+      <div class="pred-arrow">→</div>
+      <div class="pred-txt">${escapeHtml(item.text)}</div>
+      <div class="pred-prob">${item.prob}</div>
+    </div>`).join('');
+}
+
+function updateBackendStats(snapshot){
+  const sys = snapshot.system || {};
+  const cpu = Math.round(sys.cpu_total || 0);
+  const ram = Math.round(sys.ram_percent || 0);
+  const gpu = Math.round(sys.gpu_percent || 0);
+  const temp = sys.cpu_temp === 'N/A' ? 0 : Math.round(Number(sys.cpu_temp || 0));
+  document.getElementById('sv-cpu').textContent = cpu+'%';
+  document.getElementById('sb-cpu').style.width = cpu+'%';
+  document.getElementById('sv-ram').textContent = ram+'%';
+  document.getElementById('sb-ram').style.width = ram+'%';
+  document.getElementById('sv-gpu').textContent = gpu+'%';
+  document.getElementById('sb-gpu').style.width = gpu+'%';
+  document.getElementById('sv-tmp').textContent = sys.cpu_temp === 'N/A' ? 'N/A' : temp+'°C';
+  document.getElementById('sb-tmp').style.width = (sys.cpu_temp === 'N/A' ? 8 : Math.min(temp, 99))+'%';
+  renderTrendGraph(sys.history || []);
+}
+
+function renderTrendGraph(history){
+  const width = 320;
+  const height = 88;
+  const pad = 6;
+  const graphHeight = height - pad * 2;
+  const toPoints = (values)=>{
+    if(!values.length){
+      return `0,${height - pad} ${width},${height - pad}`;
+    }
+    return values.map((value, index)=>{
+      const x = values.length === 1 ? width : (index / (values.length - 1)) * width;
+      const y = height - pad - ((Math.max(0, Math.min(100, Number(value) || 0)) / 100) * graphHeight);
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    }).join(' ');
+  };
+
+  const cpu = history.map((item)=>item.cpu_total || 0);
+  const ram = history.map((item)=>item.ram_percent || 0);
+  const gpu = history.map((item)=>item.gpu_percent || 0);
+  document.getElementById('trend-cpu').setAttribute('points', toPoints(cpu));
+  document.getElementById('trend-ram').setAttribute('points', toPoints(ram));
+  document.getElementById('trend-gpu').setAttribute('points', toPoints(gpu));
+  document.getElementById('trend-meta').textContent = history.length
+    ? `CPU ${Math.round(cpu[cpu.length - 1] || 0)}% · RAM ${Math.round(ram[ram.length - 1] || 0)}% · GPU ${Math.round(gpu[gpu.length - 1] || 0)}%`
+    : 'Waiting for backend trend data';
+}
+
+function updateActiveWindow(data){
+  document.getElementById('aw-favicon').textContent = data.favicon||'🌐';
+  document.getElementById('aw-title').textContent = data.label+' — '+data.url.split('.')[0].charAt(0).toUpperCase()+data.url.split('.')[0].slice(1);
+  document.getElementById('aw-sub').textContent = 'Active window · '+data.intent+' intent detected';
+  document.getElementById('aw-badge').textContent = data.badge;
+  document.getElementById('decision-text').textContent = data.decision;
+  document.getElementById('last-action-text').innerHTML = '<strong>'+data.lastAction.split('—')[0].trim()+'</strong>'+(data.lastAction.includes('—')?' — '+data.lastAction.split('—')[1].trim():'');
+}
+
+function updateBackendUI(snapshot){
+  backendSnapshot = snapshot;
+  workloadProfile = snapshot.workload_profile || workloadProfile;
+  controlState = snapshot.controls || controlState;
+  renderBackendIntent(snapshot);
+  renderBackendPredictions(snapshot);
+  updateBackendStats(snapshot);
+  renderBackendAppBar(snapshot);
+  syncControls(snapshot);
+  document.getElementById('aw-favicon').textContent = '🖥️';
+  document.getElementById('aw-title').textContent = snapshot.active_app || 'Unknown active app';
+  document.getElementById('aw-sub').textContent = workloadProfile.enabled && snapshot.detected_intent && snapshot.detected_intent !== snapshot.intent
+    ? `${snapshot.platform} · detected ${snapshot.detected_intent} but using custom ${snapshot.intent} priority plan`
+    : `${snapshot.platform} · ${snapshot.intent || 'Unknown'} detected · ${snapshot.confidence || 0}% confidence`;
+  document.getElementById('aw-badge').textContent = `${String(snapshot.intent || 'REAL').toUpperCase()}\n${snapshot.mode === 'apply' ? 'LIVE' : 'DRY RUN'}`;
+  const focusState = controlState.focus_mode_enabled ? ' Focus Mode is active.' : ' Focus Mode is off.';
+  document.getElementById('decision-text').textContent = snapshot.requires_admin
+    ? 'Real engine is running live. Some actions applied, but elevated privileges are still needed for priority boosts or Linux cgroup limits.'
+    : workloadProfile.enabled
+      ? `Real engine cycle #${snapshot.cycle || 0} completed. Your saved workload plan is shaping priorities, with ${snapshot.intent || 'Unknown'} used as the active optimization profile.${focusState}`
+      : `Real engine cycle #${snapshot.cycle || 0} completed. Intent ${snapshot.intent || 'Unknown'} was detected and matching scheduler rules were applied.${focusState}`;
+  const lastAction = (snapshot.actions && snapshot.actions[0]) || `Mode: ${snapshot.mode || 'observe'}`;
+  document.getElementById('last-action-text').innerHTML =
+    '<strong>'+escapeHtml(snapshot.active_app || 'Unknown')+'</strong> — '+
+    escapeHtml(lastAction);
+  document.getElementById('ticker-line').textContent =
+    '↻ Intent: '+(snapshot.intent || 'Unknown')+' · active app: '+(snapshot.active_app || 'Unknown')+' · app groups: '+(snapshot.grouped_count || snapshot.app_count || snapshot.count || 0);
+  document.getElementById('ap-table-note').textContent = 'Real engine data from /optimize · '+(snapshot.dry_run ? 'dry-run mode' : 'live apply mode')+(controlState.focus_mode_enabled ? ' · focus mode active' : '');
+  document.getElementById('tab-count-pill').textContent = (snapshot.grouped_count || snapshot.app_count || snapshot.count || 0)+' app groups monitored';
+  renderBackendTable(snapshot);
+  renderWorkloadProfile(workloadProfile);
+  renderVerification(snapshot);
+}
+
+function showBackendError(message){
+  backendSnapshot = null;
+  document.getElementById('ap-table-note').textContent = 'Backend offline — showing demo data until Flask starts';
+  document.getElementById('ticker-line').textContent = '⚠ '+message;
+  document.getElementById('tab-section-label').textContent = 'Demo tabs while backend is unavailable';
+}
+
+function renderBackendAppBar(snapshot){
+  const groups = snapshot.grouped_apps || [];
+  const active = String(snapshot.active_app || '').toLowerCase();
+  const bar = document.getElementById('tabbar');
+  document.getElementById('tab-section-label').textContent = 'Observed app groups from the real backend';
+
+  if(!groups.length){
+    bar.innerHTML = '<div class="tab-btn active-tab"><div class="tab-favicon">🖥️</div><span>No app groups detected</span></div>';
+    return;
+  }
+
+  bar.innerHTML = groups.slice(0, 10).map((group)=>{
+    const name = String(group.name || 'Unknown');
+    const isActive = active.includes(name.toLowerCase()) || group.focus;
+    const icon = isActive ? '⚡' : '🧩';
+    const status = group.status || (isActive ? 'Active' : 'Observed');
+    return `<div class="tab-btn${isActive?' active-tab':''}" title="${escapeHtml(name)}">
+      <div class="tab-favicon">${icon}</div>
+      <span>${escapeHtml(name)}</span>
+      <span class="tab-close" style="cursor:default">${escapeHtml(status)}</span>
+    </div>`;
+  }).join('');
+}
+
+function syncControls(snapshot){
+  const controls = snapshot.controls || controlState || {};
+  const capabilities = snapshot.capabilities || controls.capabilities || {};
+  const zeroLagOn = !!controls.zero_lag_enabled;
+  const focusModeOn = !!controls.focus_mode_enabled;
+  zlOn = zeroLagOn;
+  controlState = {...controlState, ...controls, capabilities};
+
+  const btn = document.getElementById('zl-btn');
+  const sub = document.getElementById('zl-sub');
+  btn.textContent = zeroLagOn ? '⚡ Zero-Lag ACTIVE' : '⚡ Zero-Lag Mode';
+  btn.className = 'ctrl-btn ' + (zeroLagOn ? 'c-danger active-z' : 'c-danger');
+
+  if(capabilities.zero_lag_suspend){
+    sub.textContent = zeroLagOn
+      ? 'Selected background processes may be suspended during live cycles'
+      : 'Can suspend selected background processes during live cycles';
+  }else if(capabilities.platform === 'Darwin'){
+    sub.textContent = 'Platform limits remain: tab-level control is not available';
+  }else{
+    sub.textContent = 'Live zero-lag suspend is unavailable on this platform';
+  }
+
+  const focusBtn = document.getElementById('focus-btn');
+  const focusSub = document.getElementById('focus-sub');
+  focusBtn.textContent = focusModeOn ? '🎯 Focus Mode ACTIVE' : '🎯 Focus Mode';
+  focusBtn.className = 'ctrl-btn ' + (focusModeOn ? 'c-purple active-focus' : 'c-purple');
+  if(capabilities.focus_mode){
+    const mac = capabilities.platform === 'Darwin' && capabilities.darwin_taskpolicy;
+    focusSub.textContent = focusModeOn
+      ? (capabilities.memory_limits || capabilities.cpu_isolation
+        ? (mac
+          ? 'Foreground boosted. Background throttled with nice + taskpolicy; RAM soft-cap via taskpolicy when root allows.'
+          : 'Foreground apps are boosted. Background distractions can also get RAM/CPU caps.')
+        : (mac
+          ? 'Foreground boosted; background throttled (nice + macOS taskpolicy).'
+          : 'Foreground apps are boosted and background distractions are throttled. RAM/CPU caps remain Linux-only.'))
+      : (mac
+        ? 'Boost active work; macOS uses renice + taskpolicy for real background throttling when privileges allow.'
+        : 'Boost active work, throttle distractions, and use Linux-only RAM/CPU caps when available');
+  }else{
+    focusSub.textContent = 'Focus Mode is unavailable on this platform';
+  }
+
+  const liveOn = controls.live_apply !== false && controls.dry_run !== true;
+  const liveBtn = document.getElementById('live-btn');
+  const liveSub = document.getElementById('live-sub');
+  if(liveBtn && liveSub){
+    liveBtn.textContent = liveOn ? '🖥️ Live OS ON' : '🖥️ Simulation only';
+    liveBtn.className = 'ctrl-btn ' + (liveOn ? 'c-primary' : 'c-neutral');
+    liveSub.textContent = liveOn
+      ? 'Optimizer changes real process priority & throttling (use sudo / Admin for full effect).'
+      : 'Dry-run: no OS calls. Enable to apply real renice / taskpolicy / affinity / cgroups.';
+  }
+}
+
+async function toggleLiveApply(){
+  const liveOn = controlState.live_apply !== false && controlState.dry_run !== true;
+  try{
+    const res = await fetch(API_BASE + '/controls', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({live_apply: !liveOn})
+    });
+    const data = await res.json().catch(()=>({}));
+    if(res.status === 403 && data.error === 'consent_required'){
+      sessionStorage.removeItem('neurosched_consent_dismissed');
+      openConsentModal();
+      document.getElementById('live-sub').textContent = 'Approve “Allow system optimization” first, then enable live OS apply.';
+      return;
+    }
+    if(!res.ok) throw new Error('Controls update failed with ' + res.status);
+    controlState = data;
+    syncControls({controls:data, capabilities:data.capabilities || {}});
+    syncConsentUi(data);
+    if(apOn){
+      runOptimization();
+    }
+  }catch(err){
+    document.getElementById('live-sub').textContent = 'Could not toggle live mode — backend unavailable.';
+  }
+}
+
+function renderWorkloadProfile(profile){
+  const normalized = profile || {priority_apps:[], enabled:false, effective_intent:'Browsing'};
+  const apps = normalized.priority_apps || [];
+  const input = document.getElementById('profile-input');
+  const status = document.getElementById('profile-status');
+  const chipRow = document.getElementById('profile-chip-row');
+  const intentChip = document.getElementById('profile-effective-intent');
+
+  if(document.activeElement !== input){
+    input.value = apps.join(', ');
+  }
+
+  intentChip.textContent = normalized.enabled
+    ? 'Plan intent: ' + (normalized.effective_intent || 'Custom')
+    : 'Auto intent';
+
+  if(!apps.length){
+    status.textContent = 'No custom priority plan saved. Auto-detected intent rules are active.';
+    chipRow.innerHTML = '';
+    return;
+  }
+
+  status.textContent = 'Saved plan active. Earlier entries get more CPU priority, and the first intent-like entry can override auto detection.';
+  chipRow.innerHTML = apps.map((item, index)=>`<div class="profile-chip">#${index + 1} ${escapeHtml(item)}</div>`).join('');
+}
+
+function renderVerification(snapshot){
+  const verification = snapshot.verification || {};
+  const details = snapshot.action_details || [];
+  const capabilities = snapshot.capabilities || {};
+  const feedback = snapshot.feedback || {};
+  const modeEl = document.getElementById('verify-mode');
+  const copyEl = document.getElementById('verify-copy');
+  const ruleEl = document.getElementById('verify-rule');
+  const bodyEl = document.getElementById('verify-tbody');
+
+  document.getElementById('verify-applied').textContent = String(verification.verified_changes || 0);
+  document.getElementById('verify-dry-count').textContent = String(verification.dry_run_changes || 0);
+  document.getElementById('verify-warn').textContent = String(verification.warnings || 0);
+
+  modeEl.className = 'verify-mode ' + (verification.is_live ? 'verify-live' : 'verify-dry');
+  modeEl.textContent = verification.is_live
+    ? (verification.proof_ready
+      ? (verification.partial_live ? 'Partial live proof' : 'Live apply proof')
+      : 'Live apply attempt')
+    : 'Dry-run proof';
+
+  copyEl.textContent = verification.is_live
+    ? (verification.proof_ready
+      ? (verification.partial_live
+        ? 'The system is applying real OS changes now. Some rows were applied live, while others still need elevated privileges or platform support.'
+        : 'The system is attempting real OS process changes now. Applied rows below prove live priority changes, suspend/resume actions, or Linux cgroup limits.')
+      : 'The system is in live mode, but this cycle did not complete any verified OS changes. Check warning rows for permission or platform limits.')
+    : 'Detection is live, but this cycle stayed in dry-run. Use admin/root privileges for priority boosts and Linux cgroup limits. Tab-level browser control is not implemented.';
+
+  if(feedback.summary){
+    copyEl.textContent += ' ' + feedback.summary;
+  }
+
+  ruleEl.textContent = 'Matched rule: ' + (verification.top_rule || 'none yet') + (capabilities.memory_limits ? ' · Linux RAM caps available' : ' · no per-process RAM caps on this platform') + (capabilities.cpu_isolation ? ' · Linux CPU caps available' : ' · no CPU cgroup caps on this platform') + ' · adaptive throttle level ' + String(feedback.adaptive_aggression || 0);
+
+  if(!details.length){
+    bodyEl.innerHTML = '<tr><td colspan="5" class="cpu-txt">No priority changes were needed in the last cycle.</td></tr>';
+    return;
+  }
+
+  bodyEl.innerHTML = details.slice(0, 8).map((item)=>{
+    const status = item.status || 'observed';
+    const badgeClass = status === 'applied' ? 'vb-live' : status === 'dry_run' ? 'vb-dry' : 'vb-warn';
+    const badgeLabel = status === 'applied' ? 'Applied' : status === 'dry_run' ? 'Dry-run' : 'Warning';
+    const before = item.from_priority ?? 'n/a';
+    const after = item.to_priority ?? (item.target_limit_mb ? `${item.target_limit_mb}MB` : 'n/a');
+    const requested = item.requested_level || (item.target_limit_mb ? 'ram limit' : 'rule');
+    return `<tr>
+      <td>${escapeHtml(item.name || 'unknown')}<div class="ctrl-sub" style="text-align:left;margin-top:4px">pid ${escapeHtml(item.pid || 'n/a')}</div></td>
+      <td>${escapeHtml(requested)}</td>
+      <td>${escapeHtml(before)}</td>
+      <td>${escapeHtml(after)}</td>
+      <td><span class="verify-badge ${badgeClass}">${badgeLabel}</span><div class="ctrl-sub" style="text-align:left;margin-top:4px">${escapeHtml(item.reason || item.message || '')}</div></td>
+    </tr>`;
+  }).join('');
+}
+
+async function loadWorkloadProfile(){
+  try{
+    const res = await fetch(API_BASE + '/profile');
+    if(!res.ok) throw new Error('Profile endpoint returned ' + res.status);
+    const data = await res.json();
+    workloadProfile = data;
+    renderWorkloadProfile(data);
+  }catch(err){
+    document.getElementById('profile-status').textContent = 'Priority planner will appear when the backend is available.';
+  }
+}
+
+function syncConsentUi(ctrl){
+  const pill = document.getElementById('consent-pill');
+  const sub = document.getElementById('perm-sub');
+  if(!pill) return;
+  const skip = !!ctrl.skip_consent_env_active;
+  const stale = !!ctrl.consent_stale;
+  const ok = !!ctrl.optimization_consent && !stale;
+  const required = !!ctrl.consent_required;
+  if(skip){
+    pill.classList.add('hidden');
+    if(sub) sub.textContent = 'NEUROSCHED_SKIP_CONSENT is on — automation mode (not for end users).';
+    return;
+  }
+  if(!required){
+    pill.classList.add('hidden');
+    if(sub) sub.textContent = 'Consent checks disabled in this build.';
+    return;
+  }
+  if(stale){
+    sessionStorage.removeItem('neurosched_consent_dismissed');
+  }
+  if(!ok){
+    pill.classList.remove('hidden');
+    document.getElementById('consent-pill-txt').textContent = stale ? 'Consent outdated · review' : 'Consent required · review';
+    pill.onclick = ()=> openConsentModal();
+    if(sub) sub.textContent = 'Approve once before enabling live OS apply, or revoke access anytime.';
+    const dismissed = sessionStorage.getItem('neurosched_consent_dismissed') === '1';
+    if(!dismissed && (stale || !ctrl.optimization_consent)){
+      openConsentModal();
+    }
+  }else{
+    pill.classList.remove('hidden');
+    document.getElementById('consent-pill-txt').textContent = 'Optimization approved ✓';
+    pill.onclick = ()=> openConsentModal();
+    if(sub) sub.textContent = 'Tap to re-read risks or revoke optimization consent.';
+  }
+}
+
+async function openConsentModal(){
+  const modal = document.getElementById('consent-modal');
+  modal.classList.add('show');
+  modal.setAttribute('aria-hidden','false');
+  try{
+    const r = await fetch(API_BASE + '/permissions');
+    const p = await r.json();
+    document.getElementById('consent-risk-text').textContent = p.risk_summary || 'No risk summary returned.';
+    const t = p.distribution_trust || {};
+    document.getElementById('consent-trust-note').textContent = [t.code_signing, t.privilege_escalation].filter(Boolean).join('\n\n');
+  }catch(_){
+    document.getElementById('consent-risk-text').textContent = 'Could not load permissions from the backend. Is the server running?';
+  }
+}
+
+function hideConsentModal(){
+  document.getElementById('consent-modal').classList.remove('show');
+  document.getElementById('consent-modal').setAttribute('aria-hidden','true');
+}
+
+function closeConsentModal(){
+  hideConsentModal();
+  sessionStorage.setItem('neurosched_consent_dismissed','1');
+}
+
+async function submitOptimizationConsent(){
+  const ack = document.getElementById('consent-ack').checked;
+  if(!ack){
+    alert('Please check the box to confirm you understand the risks.');
+    return;
+  }
+  try{
+    const res = await fetch(API_BASE + '/permissions', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ optimization_consent: true, acknowledge_risks: true, app_build: 'dashboard' })
+    });
+    const data = await res.json().catch(()=>({}));
+    if(!res.ok){
+      alert(data.error || ('Consent save failed: ' + res.status));
+      return;
+    }
+    sessionStorage.removeItem('neurosched_consent_dismissed');
+    document.getElementById('consent-ack').checked = false;
+    hideConsentModal();
+    await loadControls();
+  }catch(err){
+    alert('Could not save consent — backend offline?');
+  }
+}
+
+async function revokeOptimizationConsent(){
+  if(!confirm('Revoke optimization consent and force simulation mode? Live priority changes will stop.')) return;
+  try{
+    const res = await fetch(API_BASE + '/permissions', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ revoke: true })
+    });
+    if(!res.ok) throw new Error(String(res.status));
+    sessionStorage.removeItem('neurosched_consent_dismissed');
+    await loadControls();
+    if(apOn) runOptimization();
+  }catch(_){
+    alert('Could not revoke consent.');
+  }
+}
+
+async function loadControls(){
+  try{
+    const res = await fetch(API_BASE + '/controls');
+    if(!res.ok) throw new Error('Controls endpoint returned ' + res.status);
+    const data = await res.json();
+    controlState = data;
+    syncControls({controls:data, capabilities:data.capabilities || {}});
+    syncConsentUi(data);
+  }catch(err){
+    document.getElementById('zl-sub').textContent = 'Backend control state unavailable';
+  }
+}
+
+async function saveWorkloadProfile(){
+  const raw = document.getElementById('profile-input').value || '';
+  const priorityApps = raw.split(/[\n,]+/).map(item=>item.trim()).filter(Boolean);
+
+  try{
+    const res = await fetch(API_BASE + '/profile', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({priority_apps: priorityApps})
+    });
+    if(!res.ok) throw new Error('Profile save failed with ' + res.status);
+    const data = await res.json();
+    workloadProfile = data;
+    renderWorkloadProfile(data);
+    document.getElementById('profile-status').textContent = priorityApps.length
+      ? 'Priority plan saved. The next optimization cycle will use this order.'
+      : 'Priority plan cleared. Auto-detected intent rules are active.';
+    if(apOn){
+      runOptimization();
+    }
+  }catch(err){
+    document.getElementById('profile-status').textContent = 'Could not save the priority plan because the backend is unavailable.';
+  }
+}
+
+function clearWorkloadProfile(){
+  document.getElementById('profile-input').value = '';
+  saveWorkloadProfile();
+}
+
+function updateStats(data, jitter){
+  const j = jitter ? (Math.random()*8-4) : 0;
+  const s = data.stats;
+  const set = (id,bar,val)=>{
+    const v = Math.max(5,Math.min(99,Math.round(val+j)));
+    document.getElementById(id).textContent = id.includes('tmp') ? v+'°C' : v+'%';
+    document.getElementById(bar).style.width = v+'%';
+  };
+  set('sv-cpu','sb-cpu',s.cpu);
+  set('sv-ram','sb-ram',s.ram);
+  set('sv-gpu','sb-gpu',s.gpu);
+  set('sv-tmp','sb-tmp',s.tmp);
+}
+
+function fullUpdate(animate){
+  if(backendSnapshot){
+    updateBackendUI(backendSnapshot);
+    return;
+  }
+  const data = getActiveData();
+  if(!data) return;
+  renderIntentBars(data);
+  renderPredictions(data);
+  updateActiveWindow(data);
+  renderAppTable(data, animate);
+  updateStats(data, false);
+}
+
+function switchTab(id){
+  activeTabId = id;
+  renderTabBar();
+  fullUpdate(apOn);
+  if(apOn) startTicker(); else stopTicker();
+  resetAPCountdown();
+}
+
+function closeTab(e,id){
+  e.stopPropagation();
+  if(tabs.length<=1) return;
+  tabs = tabs.filter(t=>t.id!==id);
+  if(activeTabId===id) activeTabId = tabs[0].id;
+  renderTabBar();
+  fullUpdate(apOn);
+}
+
+function addRandomTab(){
+  if(backendSnapshot){
+    alert('Backend is live. The app bar now shows real observed app groups, so demo tabs are disabled.');
+    return;
+  }
+  const available = EXTRA_TABS.filter(e=>!tabs.find(t=>t.key===e.key));
+  if(available.length===0){alert('All available tabs are already open!');return;}
+  const pick = available[Math.floor(Math.random()*available.length)];
+  if(!TABS_DB[pick.key]){
+    TABS_DB[pick.key] = {
+      label:pick.label, favicon:pick.favicon, url:pick.url, intent:'Browsing', badge:'BROWSING\nINACTIVE',
+      intents:{Browsing:70,Coding:20,Meeting:10,Gaming:5},
+      decision:'New tab detected. Monitoring resource usage. Low priority assigned until activity increases.',
+      lastAction:'Assigned LOW priority — minimal resource allocation for new tab',
+      apps:[
+        {n:'Chrome ('+pick.label+')',f:pick.favicon,p:'med',cpu:'8%',cpuN:8,ram:'600 MB',st:'Normal'},
+        {n:'Chrome (other)',f:'🌐',p:'low',cpu:'4%',cpuN:4,ram:'900 MB',st:'Throttled'},
+        {n:'Background apps',f:'⚙️',p:'low',cpu:'2%',cpuN:2,ram:'300 MB',st:'Throttled'},
+        {n:'System services',f:'🖥️',p:'med',cpu:'5%',cpuN:5,ram:'200 MB',st:'Normal'},
+        {n:'Antivirus',f:'🛡️',p:'low',cpu:'1%',cpuN:1,ram:'150 MB',st:'Suspended'},
+      ],
+      preds:['Activity may increase soon','No critical events predicted','RAM stable'],
+      predPs:['45%','18%','10%'],
+      stats:{cpu:28,ram:52,gpu:12,tmp:56}
+    };
+  }
+  tabs.push({key:pick.key, id:nextTabId++});
+  renderTabBar();
+}
+
+function resetAPCountdown(){
+  apCountdown=3;
+  if(document.getElementById('strip-n')) document.getElementById('strip-n').textContent=3;
+}
+
+async function runOptimization(){
+  if(optimizationInFlight) return;
+  optimizationInFlight = true;
+  try{
+    const res = await fetch(API_BASE + '/optimize');
+    if(!res.ok) throw new Error('Optimize endpoint returned '+res.status);
+    const data = await res.json();
+    console.log('Active App:', data.active_app);
+    updateBackendUI(data);
+  }catch(err){
+    showBackendError('Waiting for backend at ' + API_BASE);
+    fullUpdate(false);
+  }finally{
+    optimizationInFlight = false;
+  }
+}
+
+function startAPLoop(){
+  if(apTimer) clearInterval(apTimer);
+  apCountdown=3;
+  apTimer = setInterval(()=>{
+    apCountdown--;
+    const el = document.getElementById('strip-n');
+    if(el) el.textContent=apCountdown;
+    if(apCountdown<=0){
+      apCountdown=3;
+      if(apOn){
+        runOptimization();
+      }else{
+        fullUpdate(true);
+      }
+    }
+  },1000);
+}
+
+function stopAPLoop(){
+  if(apTimer) clearInterval(apTimer);
+  apTimer=null;
+}
+
+function toggleAP(){
+  apOn=!apOn;
+  const btn=document.getElementById('ap-btn');
+  const pill=document.getElementById('ap-pill');
+  const dot=document.getElementById('ap-dot');
+  const strip=document.getElementById('ap-strip');
+  btn.textContent=apOn?'🤖 AutoPilot ON':'⏸ AutoPilot OFF';
+  btn.className='ctrl-btn '+(apOn?'c-primary':'c-primary off');
+  document.getElementById('ap-sub').textContent=apOn?'Dynamically adjusting priorities':'All apps at equal priority';
+  pill.className='pill '+(apOn?'pill-on':'pill-off');
+  dot.className='dot '+(apOn?'dot-on':'dot-off');
+  document.getElementById('ap-pill-txt').textContent=apOn?'AutoPilot active':'AutoPilot off';
+  strip.className='ap-strip'+(apOn?'':' hidden');
+  if(apOn){startAPLoop();startTicker();runOptimization();}else{stopAPLoop();stopTicker(); backendSnapshot=null;}
+  fullUpdate(apOn);
+}
+
+async function toggleZL(){
+  const nextState = !zlOn;
+  try{
+    const res = await fetch(API_BASE + '/controls', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({zero_lag_enabled: nextState})
+    });
+    if(!res.ok) throw new Error('Controls update failed with ' + res.status);
+    const data = await res.json();
+    controlState = data;
+    syncControls({controls:data, capabilities:data.capabilities || {}});
+    if(apOn){
+      runOptimization();
+    }
+  }catch(err){
+    document.getElementById('zl-sub').textContent = 'Could not update zero-lag mode because the backend is unavailable.';
+  }
+}
+
+async function toggleFocusMode(){
+  const nextState = !controlState.focus_mode_enabled;
+  try{
+    const res = await fetch(API_BASE + '/controls', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({focus_mode_enabled: nextState})
+    });
+    if(!res.ok) throw new Error('Controls update failed with ' + res.status);
+    const data = await res.json();
+    controlState = data;
+    syncControls({controls:data, capabilities:data.capabilities || {}});
+    if(apOn){
+      runOptimization();
+    }
+  }catch(err){
+    document.getElementById('focus-sub').textContent = 'Could not update Focus Mode because the backend is unavailable.';
+  }
+}
+
+function showPrivacy(){
+  alert('Privacy Report\n\n✓ No cloud processing\n✓ No personal files/messages accessed\n✓ Data collected: tab titles + CPU/RAM usage only\n✓ All data is temporary — auto-deleted after session\n✓ ML inference runs 100% on-device\n✓ Disable at any time');
+}
+
+setInterval(()=>{
+  if(backendSnapshot) return;
+  const d=getActiveData();
+  if(d) updateStats(d,true);
+},1800);
+
+renderTabBar();
+fullUpdate(false);
+renderWorkloadProfile(workloadProfile);
+startAPLoop();
+startTicker();
+loadWorkloadProfile();
+loadControls();
+runOptimization();
+</script>
